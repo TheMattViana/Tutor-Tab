@@ -1,0 +1,6454 @@
+{
+ "rule": "primary = mean over recordings of note-level (chord-tone coverage - non-chord coverage) of the notes each preset decodes at its operating point, all chord-bearing bars; highest wins; within 0.01 of the best = tied -> fewer checkpoints, then higher primary (revised from frame diff at thr 0.5 / at op after 3 non-test recordings showed frame probabilities are not comparable across checkpoints; no test data seen)",
+ "conf_floor": 0.3,
+ "thresholds": [
+  0.2,
+  0.5
+ ],
+ "input": "guitar_plus_other (htdemucs_6s) + tuning_normalize",
+ "presets": {
+  "sep_v2_s0": {
+   "runs": [
+    "sep_v2_bandmix_kong_s0"
+   ],
+   "onset_thr": 0.15,
+   "frame_thr": 0.7,
+   "max_dur_s": 0.35,
+   "source": "config/transcribe.json kong_runs.sep_v2_s0 (current default)",
+   "config_name": "sep_v2_s0"
+  },
+  "mix_v1_kong_s1": {
+   "runs": [
+    "mix_v1_kong_s1"
+   ],
+   "onset_thr": 0.15,
+   "frame_thr": 0.9999,
+   "max_dur_s": 0.3,
+   "source": "config/transcribe.json kong_runs.mix_s1 (= final-dev-summary 0.15/0.9999, cap 0.3 s)",
+   "config_name": "mix_s1"
+  },
+  "sep_v2_mun_s0": {
+   "runs": [
+    "sep_v2_bandmix_mun_kong_s0"
+   ],
+   "onset_thr": 0.175,
+   "frame_thr": 0.7,
+   "max_dur_s": 0.3,
+   "source": "config/transcribe.json kong_runs.sep_v2_mun_s0 (dev E2E sweep, gta-cloud results/kong-mun-dev.json)",
+   "config_name": "sep_v2_mun_s0"
+  },
+  "sep_v2_mun_moises_s0": {
+   "runs": [
+    "sep_v2_bandmix_mun_moises_kong_s0"
+   ],
+   "onset_thr": 0.175,
+   "frame_thr": 0.7,
+   "max_dur_s": 0.3,
+   "source": "config/transcribe.json kong_runs.sep_v2_mun_moises_s0 (MoisesDB noisy-student retrain, op matching sep_v2_mun_s0)",
+   "config_name": "sep_v2_mun_moises_s0"
+  }
+ },
+ "songs": {
+  "gLlLc6WAijM": {
+   "side": "dev",
+   "duration": 224.235,
+   "bars_total": 116,
+   "presets": {
+    "sep_v2_s0": {
+     "all": {
+      "bars": 116,
+      "seconds": 212.24,
+      "thr0.2": {
+       "coverage": 0.0848,
+       "non_chord": 0.0154,
+       "polyphony": 0.413,
+       "diff": 0.0694,
+       "ratio": 5.5218
+      },
+      "thr0.5": {
+       "coverage": 0.0736,
+       "non_chord": 0.0132,
+       "polyphony": 0.3568,
+       "diff": 0.0604,
+       "ratio": 5.5798
+      },
+      "thr0.7": {
+       "coverage": 0.0675,
+       "non_chord": 0.0118,
+       "polyphony": 0.3243,
+       "diff": 0.0556,
+       "ratio": 5.6995
+      },
+      "notes": 1150,
+      "notes_per_s": 5.4184,
+      "groups": 758,
+      "share_groups3": 0.0963,
+      "mean_group": 1.5172,
+      "note_cov": 0.6468,
+      "note_non": 0.2508,
+      "note_diff": 0.396,
+      "chord_tone_share": 0.6261,
+      "op": {
+       "coverage": 0.0675,
+       "non_chord": 0.0118,
+       "polyphony": 0.3243,
+       "diff": 0.0556,
+       "ratio": 5.6995
+      }
+     },
+     "confident": {
+      "bars": 0,
+      "seconds": 0,
+      "thr0.2": {
+       "coverage": 0.0,
+       "non_chord": 0.0,
+       "polyphony": 0.0,
+       "diff": 0.0,
+       "ratio": null
+      },
+      "thr0.5": {
+       "coverage": 0.0,
+       "non_chord": 0.0,
+       "polyphony": 0.0,
+       "diff": 0.0,
+       "ratio": null
+      },
+      "thr0.7": {
+       "coverage": 0.0,
+       "non_chord": 0.0,
+       "polyphony": 0.0,
+       "diff": 0.0,
+       "ratio": null
+      },
+      "notes": 0,
+      "notes_per_s": 0.0,
+      "groups": 0,
+      "share_groups3": 0.0,
+      "mean_group": 0.0,
+      "note_cov": 0.0,
+      "note_non": 0.0,
+      "note_diff": 0.0,
+      "chord_tone_share": 0.0,
+      "op": {
+       "coverage": 0.0,
+       "non_chord": 0.0,
+       "polyphony": 0.0,
+       "diff": 0.0,
+       "ratio": null
+      }
+     },
+     "notes_per_s_song": 5.24,
+     "detector": {
+      "notes_per_s": 5.24,
+      "median_dur_s": 0.0665,
+      "median_dur_uncapped_s": 0.0665,
+      "poly_op": 0.327,
+      "poly_0.5": 0.3599,
+      "onset_p99": 0.5331,
+      "onset_p999": 0.6728,
+      "onset_at_notes_median": 0.3586
+     }
+    },
+    "mix_v1_kong_s1": {
+     "all": {
+      "bars": 116,
+      "seconds": 212.24,
+      "thr0.2": {
+       "coverage": 0.9828,
+       "non_chord": 0.9643,
+       "polyphony": 52.0055,
+       "diff": 0.0185,
+       "ratio": 1.0192
+      },
+      "thr0.5": {
+       "coverage": 0.9749,
+       "non_chord": 0.947,
+       "polyphony": 50.1618,
+       "diff": 0.0279,
+       "ratio": 1.0295
+      },
+      "thr0.9999": {
+       "coverage": 0.5186,
+       "non_chord": 0.4377,
+       "polyphony": 16.5655,
+       "diff": 0.0809,
+       "ratio": 1.1849
+      },
+      "notes": 1387,
+      "notes_per_s": 6.5351,
+      "groups": 815,
+      "share_groups3": 0.1779,
+      "mean_group": 1.7018,
+      "note_cov": 0.7434,
+      "note_non": 0.2814,
+      "note_diff": 0.462,
+      "chord_tone_share": 0.6186,
+      "op": {
+       "coverage": 0.5186,
+       "non_chord": 0.4377,
+       "polyphony": 16.5655,
+       "diff": 0.0809,
+       "ratio": 1.1849
+      }
+     },
+     "confident": {
+      "bars": 0,
+      "seconds": 0,
+      "thr0.2": {
+       "coverage": 0.0,
+       "non_chord": 0.0,
+       "polyphony": 0.0,
+       "diff": 0.0,
+       "ratio": null
+      },
+      "thr0.5": {
+       "coverage": 0.0,
+       "non_chord": 0.0,
+       "polyphony": 0.0,
+       "diff": 0.0,
+       "ratio": null
+      },
+      "thr0.9999": {
+       "coverage": 0.0,
+       "non_chord": 0.0,
+       "polyphony": 0.0,
+       "diff": 0.0,
+       "ratio": null
+      },
+      "notes": 0,
+      "notes_per_s": 0.0,
+      "groups": 0,
+      "share_groups3": 0.0,
+      "mean_group": 0.0,
+      "note_cov": 0.0,
+      "note_non": 0.0,
+      "note_diff": 0.0,
+      "chord_tone_share": 0.0,
+      "op": {
+       "coverage": 0.0,
+       "non_chord": 0.0,
+       "polyphony": 0.0,
+       "diff": 0.0,
+       "ratio": null
+      }
+     },
+     "notes_per_s_song": 6.293,
+     "detector": {
+      "notes_per_s": 6.293,
+      "median_dur_s": 0.1746,
+      "median_dur_uncapped_s": 0.1746,
+      "poly_op": 15.679,
+      "poly_0.5": 47.6568,
+      "onset_p99": 0.5469,
+      "onset_p999": 0.6702,
+      "onset_at_notes_median": 0.3179
+     }
+    },
+    "sep_v2_mun_s0": {
+     "all": {
+      "bars": 116,
+      "seconds": 212.24,
+      "thr0.2": {
+       "coverage": 0.1967,
+       "non_chord": 0.0383,
+       "polyphony": 1.0322,
+       "diff": 0.1584,
+       "ratio": 5.1412
+      },
+      "thr0.5": {
+       "coverage": 0.0904,
+       "non_chord": 0.0161,
+       "polyphony": 0.444,
+       "diff": 0.0743,
+       "ratio": 5.6053
+      },
+      "thr0.7": {
+       "coverage": 0.0473,
+       "non_chord": 0.0073,
+       "polyphony": 0.2164,
+       "diff": 0.04,
+       "ratio": 6.5078
+      },
+      "notes": 1573,
+      "notes_per_s": 7.4114,
+      "groups": 836,
+      "share_groups3": 0.2548,
+      "mean_group": 1.8816,
+      "note_cov": 0.7597,
+      "note_non": 0.3106,
+      "note_diff": 0.4491,
+      "chord_tone_share": 0.6122,
+      "op": {
+       "coverage": 0.0473,
+       "non_chord": 0.0073,
+       "polyphony": 0.2164,
+       "diff": 0.04,
+       "ratio": 6.5078
+      }
+     },
+     "confident": {
+      "bars": 0,
+      "seconds": 0,
+      "thr0.2": {
+       "coverage": 0.0,
+       "non_chord": 0.0,
+       "polyphony": 0.0,
+       "diff": 0.0,
+       "ratio": null
+      },
+      "thr0.5": {
+       "coverage": 0.0,
+       "non_chord": 0.0,
+       "polyphony": 0.0,
+       "diff": 0.0,
+       "ratio": null
+      },
+      "thr0.7": {
+       "coverage": 0.0,
+       "non_chord": 0.0,
+       "polyphony": 0.0,
+       "diff": 0.0,
+       "ratio": null
+      },
+      "notes": 0,
+      "notes_per_s": 0.0,
+      "groups": 0,
+      "share_groups3": 0.0,
+      "mean_group": 0.0,
+      "note_cov": 0.0,
+      "note_non": 0.0,
+      "note_diff": 0.0,
+      "chord_tone_share": 0.0,
+      "op": {
+       "coverage": 0.0,
+       "non_chord": 0.0,
+       "polyphony": 0.0,
+       "diff": 0.0,
+       "ratio": null
+      }
+     },
+     "notes_per_s_song": 7.149,
+     "detector": {
+      "notes_per_s": 7.149,
+      "median_dur_s": 0.0132,
+      "median_dur_uncapped_s": 0.0132,
+      "poly_op": 0.2224,
+      "poly_0.5": 0.4455,
+      "onset_p99": 0.6247,
+      "onset_p999": 0.7815,
+      "onset_at_notes_median": 0.3672
+     }
+    },
+    "sep_v2_mun_moises_s0": {
+     "all": {
+      "bars": 116,
+      "seconds": 212.24,
+      "thr0.2": {
+       "coverage": 0.2311,
+       "non_chord": 0.0423,
+       "polyphony": 1.1789,
+       "diff": 0.1889,
+       "ratio": 5.466
+      },
+      "thr0.5": {
+       "coverage": 0.1109,
+       "non_chord": 0.0207,
+       "polyphony": 0.5432,
+       "diff": 0.0903,
+       "ratio": 5.3607
+      },
+      "thr0.7": {
+       "coverage": 0.0624,
+       "non_chord": 0.0111,
+       "polyphony": 0.2945,
+       "diff": 0.0513,
+       "ratio": 5.6312
+      },
+      "notes": 1426,
+      "notes_per_s": 6.7188,
+      "groups": 832,
+      "share_groups3": 0.1791,
+      "mean_group": 1.7139,
+      "note_cov": 0.7253,
+      "note_non": 0.2987,
+      "note_diff": 0.4266,
+      "chord_tone_share": 0.6094,
+      "op": {
+       "coverage": 0.0624,
+       "non_chord": 0.0111,
+       "polyphony": 0.2945,
+       "diff": 0.0513,
+       "ratio": 5.6312
+      }
+     },
+     "confident": {
+      "bars": 0,
+      "seconds": 0,
+      "thr0.2": {
+       "coverage": 0.0,
+       "non_chord": 0.0,
+       "polyphony": 0.0,
+       "diff": 0.0,
+       "ratio": null
+      },
+      "thr0.5": {
+       "coverage": 0.0,
+       "non_chord": 0.0,
+       "polyphony": 0.0,
+       "diff": 0.0,
+       "ratio": null
+      },
+      "thr0.7": {
+       "coverage": 0.0,
+       "non_chord": 0.0,
+       "polyphony": 0.0,
+       "diff": 0.0,
+       "ratio": null
+      },
+      "notes": 0,
+      "notes_per_s": 0.0,
+      "groups": 0,
+      "share_groups3": 0.0,
+      "mean_group": 0.0,
+      "note_cov": 0.0,
+      "note_non": 0.0,
+      "note_diff": 0.0,
+      "chord_tone_share": 0.0,
+      "op": {
+       "coverage": 0.0,
+       "non_chord": 0.0,
+       "polyphony": 0.0,
+       "diff": 0.0,
+       "ratio": null
+      }
+     },
+     "notes_per_s_song": 6.498,
+     "detector": {
+      "notes_per_s": 6.498,
+      "median_dur_s": 0.0138,
+      "median_dur_uncapped_s": 0.0138,
+      "poly_op": 0.2917,
+      "poly_0.5": 0.5324,
+      "onset_p99": 0.6135,
+      "onset_p999": 0.7621,
+      "onset_at_notes_median": 0.3874
+     }
+    }
+   },
+   "auto_route": "auto_band_guitar_plus_other",
+   "band_ratio": 0.66
+  },
+  "svzR5_UEMTs": {
+   "side": "dev",
+   "duration": 275.11,
+   "bars_total": 89,
+   "presets": {
+    "sep_v2_s0": {
+     "all": {
+      "bars": 89,
+      "seconds": 267.92,
+      "thr0.2": {
+       "coverage": 0.048,
+       "non_chord": 0.0035,
+       "polyphony": 0.1831,
+       "diff": 0.0445,
+       "ratio": 13.5871
+      },
+      "thr0.5": {
+       "coverage": 0.0335,
+       "non_chord": 0.0022,
+       "polyphony": 0.1248,
+       "diff": 0.0313,
+       "ratio": 15.3379
+      },
+      "thr0.7": {
+       "coverage": 0.0271,
+       "non_chord": 0.0018,
+       "polyphony": 0.1014,
+       "diff": 0.0253,
+       "ratio": 15.2804
+      },
+      "notes": 128,
+      "notes_per_s": 0.4778,
+      "groups": 108,
+      "share_groups3": 0.0,
+      "mean_group": 1.1852,
+      "note_cov": 0.2746,
+      "note_non": 0.0315,
+      "note_diff": 0.2432,
+      "chord_tone_share": 0.7812,
+      "op": {
+       "coverage": 0.0271,
+       "non_chord": 0.0018,
+       "polyphony": 0.1014,
+       "diff": 0.0253,
+       "ratio": 15.2804
+      }
+     },
+     "confident": {
+      "bars": 20,
+      "seconds": 60.72,
+      "thr0.2": {
+       "coverage": 0.0215,
+       "non_chord": 0.0006,
+       "polyphony": 0.08,
+       "diff": 0.0209,
+       "ratio": 33.6
+      },
+      "thr0.5": {
+       "coverage": 0.0098,
+       "non_chord": 0.0006,
+       "polyphony": 0.0367,
+       "diff": 0.0092,
+       "ratio": 15.3429
+      },
+      "thr0.7": {
+       "coverage": 0.0056,
+       "non_chord": 0.0005,
+       "polyphony": 0.0214,
+       "diff": 0.0051,
+       "ratio": 10.9286
+      },
+      "notes": 21,
+      "notes_per_s": 0.3458,
+      "groups": 17,
+      "share_groups3": 0.0,
+      "mean_group": 1.2353,
+      "note_cov": 0.1836,
+      "note_non": 0.0222,
+      "note_diff": 0.1614,
+      "chord_tone_share": 0.8095,
+      "op": {
+       "coverage": 0.0056,
+       "non_chord": 0.0005,
+       "polyphony": 0.0214,
+       "diff": 0.0051,
+       "ratio": 10.9286
+      }
+     },
+     "notes_per_s_song": 0.487,
+     "detector": {
+      "notes_per_s": 0.487,
+      "median_dur_s": 0.012,
+      "median_dur_uncapped_s": 0.012,
+      "poly_op": 0.1,
+      "poly_0.5": 0.1229,
+      "onset_p99": 0.2178,
+      "onset_p999": 0.3467,
+      "onset_at_notes_median": 0.2094
+     }
+    },
+    "mix_v1_kong_s1": {
+     "all": {
+      "bars": 89,
+      "seconds": 267.92,
+      "thr0.2": {
+       "coverage": 0.9134,
+       "non_chord": 0.7603,
+       "polyphony": 31.4944,
+       "diff": 0.1531,
+       "ratio": 1.2014
+      },
+      "thr0.5": {
+       "coverage": 0.8021,
+       "non_chord": 0.6095,
+       "polyphony": 23.3567,
+       "diff": 0.1926,
+       "ratio": 1.316
+      },
+      "thr0.9999": {
+       "coverage": 0.0018,
+       "non_chord": 0.002,
+       "polyphony": 0.0236,
+       "diff": -0.0002,
+       "ratio": 0.9193
+      },
+      "notes": 308,
+      "notes_per_s": 1.1496,
+      "groups": 237,
+      "share_groups3": 0.0169,
+      "mean_group": 1.2996,
+      "note_cov": 0.5145,
+      "note_non": 0.0765,
+      "note_diff": 0.4379,
+      "chord_tone_share": 0.7338,
+      "op": {
+       "coverage": 0.0018,
+       "non_chord": 0.002,
+       "polyphony": 0.0236,
+       "diff": -0.0002,
+       "ratio": 0.9193
+      }
+     },
+     "confident": {
+      "bars": 20,
+      "seconds": 60.72,
+      "thr0.2": {
+       "coverage": 0.9516,
+       "non_chord": 0.7923,
+       "polyphony": 29.6823,
+       "diff": 0.1593,
+       "ratio": 1.2011
+      },
+      "thr0.5": {
+       "coverage": 0.8394,
+       "non_chord": 0.5409,
+       "polyphony": 19.8065,
+       "diff": 0.2985,
+       "ratio": 1.5518
+      },
+      "thr0.9999": {
+       "coverage": 0.0,
+       "non_chord": 0.0,
+       "polyphony": 0.0,
+       "diff": 0.0,
+       "ratio": null
+      },
+      "notes": 52,
+      "notes_per_s": 0.8564,
+      "groups": 43,
+      "share_groups3": 0.0,
+      "mean_group": 1.2093,
+      "note_cov": 0.4668,
+      "note_non": 0.0388,
+      "note_diff": 0.428,
+      "chord_tone_share": 0.8462,
+      "op": {
+       "coverage": 0.0,
+       "non_chord": 0.0,
+       "polyphony": 0.0,
+       "diff": 0.0,
+       "ratio": null
+      }
+     },
+     "notes_per_s_song": 1.138,
+     "detector": {
+      "notes_per_s": 1.138,
+      "median_dur_s": 0.0097,
+      "median_dur_uncapped_s": 0.0097,
+      "poly_op": 0.0229,
+      "poly_0.5": 22.7468,
+      "onset_p99": 0.2558,
+      "onset_p999": 0.3236,
+      "onset_at_notes_median": 0.2145
+     }
+    },
+    "sep_v2_mun_s0": {
+     "all": {
+      "bars": 89,
+      "seconds": 267.92,
+      "thr0.2": {
+       "coverage": 0.1415,
+       "non_chord": 0.0143,
+       "polyphony": 0.5903,
+       "diff": 0.1271,
+       "ratio": 9.866
+      },
+      "thr0.5": {
+       "coverage": 0.0592,
+       "non_chord": 0.0062,
+       "polyphony": 0.2443,
+       "diff": 0.0531,
+       "ratio": 9.5884
+      },
+      "thr0.7": {
+       "coverage": 0.0308,
+       "non_chord": 0.003,
+       "polyphony": 0.1251,
+       "diff": 0.0278,
+       "ratio": 10.205
+      },
+      "notes": 604,
+      "notes_per_s": 2.2544,
+      "groups": 394,
+      "share_groups3": 0.0838,
+      "mean_group": 1.533,
+      "note_cov": 0.7143,
+      "note_non": 0.1612,
+      "note_diff": 0.5531,
+      "chord_tone_share": 0.6954,
+      "op": {
+       "coverage": 0.0308,
+       "non_chord": 0.003,
+       "polyphony": 0.1251,
+       "diff": 0.0278,
+       "ratio": 10.205
+      }
+     },
+     "confident": {
+      "bars": 20,
+      "seconds": 60.72,
+      "thr0.2": {
+       "coverage": 0.1374,
+       "non_chord": 0.0044,
+       "polyphony": 0.4544,
+       "diff": 0.1329,
+       "ratio": 31.1452
+      },
+      "thr0.5": {
+       "coverage": 0.0653,
+       "non_chord": 0.0005,
+       "polyphony": 0.2004,
+       "diff": 0.0648,
+       "ratio": 127.3929
+      },
+      "thr0.7": {
+       "coverage": 0.0383,
+       "non_chord": 0.0,
+       "polyphony": 0.115,
+       "diff": 0.0382,
+       "ratio": 2091.0
+      },
+      "notes": 124,
+      "notes_per_s": 2.0422,
+      "groups": 88,
+      "share_groups3": 0.0795,
+      "mean_group": 1.4091,
+      "note_cov": 0.7659,
+      "note_non": 0.1275,
+      "note_diff": 0.6384,
+      "chord_tone_share": 0.7903,
+      "op": {
+       "coverage": 0.0383,
+       "non_chord": 0.0,
+       "polyphony": 0.115,
+       "diff": 0.0382,
+       "ratio": 2091.0
+      }
+     },
+     "notes_per_s_song": 2.217,
+     "detector": {
+      "notes_per_s": 2.217,
+      "median_dur_s": 0.0103,
+      "median_dur_uncapped_s": 0.0103,
+      "poly_op": 0.1224,
+      "poly_0.5": 0.2408,
+      "onset_p99": 0.3999,
+      "onset_p999": 0.5154,
+      "onset_at_notes_median": 0.2982
+     }
+    },
+    "sep_v2_mun_moises_s0": {
+     "all": {
+      "bars": 89,
+      "seconds": 267.92,
+      "thr0.2": {
+       "coverage": 0.2213,
+       "non_chord": 0.0209,
+       "polyphony": 0.9143,
+       "diff": 0.2004,
+       "ratio": 10.5977
+      },
+      "thr0.5": {
+       "coverage": 0.0961,
+       "non_chord": 0.0083,
+       "polyphony": 0.379,
+       "diff": 0.0879,
+       "ratio": 11.6301
+      },
+      "thr0.7": {
+       "coverage": 0.0493,
+       "non_chord": 0.0035,
+       "polyphony": 0.1871,
+       "diff": 0.0458,
+       "ratio": 14.0496
+      },
+      "notes": 262,
+      "notes_per_s": 0.9779,
+      "groups": 206,
+      "share_groups3": 0.0097,
+      "mean_group": 1.2718,
+      "note_cov": 0.4366,
+      "note_non": 0.0571,
+      "note_diff": 0.3795,
+      "chord_tone_share": 0.7557,
+      "op": {
+       "coverage": 0.0493,
+       "non_chord": 0.0035,
+       "polyphony": 0.1871,
+       "diff": 0.0458,
+       "ratio": 14.0496
+      }
+     },
+     "confident": {
+      "bars": 20,
+      "seconds": 60.72,
+      "thr0.2": {
+       "coverage": 0.2042,
+       "non_chord": 0.0026,
+       "polyphony": 0.6464,
+       "diff": 0.2016,
+       "ratio": 79.1277
+      },
+      "thr0.5": {
+       "coverage": 0.0717,
+       "non_chord": 0.0002,
+       "polyphony": 0.2192,
+       "diff": 0.0715,
+       "ratio": 356.1818
+      },
+      "thr0.7": {
+       "coverage": 0.0361,
+       "non_chord": 0.0,
+       "polyphony": 0.1082,
+       "diff": 0.0361,
+       "ratio": null
+      },
+      "notes": 36,
+      "notes_per_s": 0.5929,
+      "groups": 29,
+      "share_groups3": 0.0,
+      "mean_group": 1.2414,
+      "note_cov": 0.3491,
+      "note_non": 0.0277,
+      "note_diff": 0.3215,
+      "chord_tone_share": 0.8611,
+      "op": {
+       "coverage": 0.0361,
+       "non_chord": 0.0,
+       "polyphony": 0.1082,
+       "diff": 0.0361,
+       "ratio": null
+      }
+     },
+     "notes_per_s_song": 0.963,
+     "detector": {
+      "notes_per_s": 0.963,
+      "median_dur_s": 0.0112,
+      "median_dur_uncapped_s": 0.0112,
+      "poly_op": 0.1822,
+      "poly_0.5": 0.3691,
+      "onset_p99": 0.2718,
+      "onset_p999": 0.3626,
+      "onset_at_notes_median": 0.2449
+     }
+    }
+   },
+   "auto_route": "auto_band_guitar_plus_other",
+   "band_ratio": 0.547
+  },
+  "2fLn9Z1G_LE": {
+   "side": "train",
+   "duration": 172.78,
+   "bars_total": 108,
+   "presets": {
+    "sep_v2_s0": {
+     "all": {
+      "bars": 108,
+      "seconds": 171.02,
+      "thr0.2": {
+       "coverage": 0.0042,
+       "non_chord": 0.0,
+       "polyphony": 0.0125,
+       "diff": 0.0042,
+       "ratio": null
+      },
+      "thr0.5": {
+       "coverage": 0.0029,
+       "non_chord": 0.0,
+       "polyphony": 0.0087,
+       "diff": 0.0029,
+       "ratio": null
+      },
+      "thr0.7": {
+       "coverage": 0.0022,
+       "non_chord": 0.0,
+       "polyphony": 0.0067,
+       "diff": 0.0022,
+       "ratio": null
+      },
+      "notes": 13,
+      "notes_per_s": 0.076,
+      "groups": 7,
+      "share_groups3": 0.2857,
+      "mean_group": 1.8571,
+      "note_cov": 0.014,
+      "note_non": 0.005,
+      "note_diff": 0.0089,
+      "chord_tone_share": 0.6923,
+      "op": {
+       "coverage": 0.0022,
+       "non_chord": 0.0,
+       "polyphony": 0.0067,
+       "diff": 0.0022,
+       "ratio": null
+      }
+     },
+     "confident": {
+      "bars": 6,
+      "seconds": 8.26,
+      "thr0.2": {
+       "coverage": 0.0,
+       "non_chord": 0.0,
+       "polyphony": 0.0,
+       "diff": 0.0,
+       "ratio": null
+      },
+      "thr0.5": {
+       "coverage": 0.0,
+       "non_chord": 0.0,
+       "polyphony": 0.0,
+       "diff": 0.0,
+       "ratio": null
+      },
+      "thr0.7": {
+       "coverage": 0.0,
+       "non_chord": 0.0,
+       "polyphony": 0.0,
+       "diff": 0.0,
+       "ratio": null
+      },
+      "notes": 0,
+      "notes_per_s": 0.0,
+      "groups": 0,
+      "share_groups3": 0.0,
+      "mean_group": 0.0,
+      "note_cov": 0.0,
+      "note_non": 0.0,
+      "note_diff": 0.0,
+      "chord_tone_share": 0.0,
+      "op": {
+       "coverage": 0.0,
+       "non_chord": 0.0,
+       "polyphony": 0.0,
+       "diff": 0.0,
+       "ratio": null
+      }
+     },
+     "notes_per_s_song": 0.075,
+     "detector": {
+      "notes_per_s": 0.075,
+      "median_dur_s": 0.011,
+      "median_dur_uncapped_s": 0.011,
+      "poly_op": 0.0066,
+      "poly_0.5": 0.0086,
+      "onset_p99": 0.0687,
+      "onset_p999": 0.2792,
+      "onset_at_notes_median": 0.2446
+     }
+    },
+    "mix_v1_kong_s1": {
+     "all": {
+      "bars": 108,
+      "seconds": 171.02,
+      "thr0.2": {
+       "coverage": 0.7807,
+       "non_chord": 0.7263,
+       "polyphony": 36.5595,
+       "diff": 0.0544,
+       "ratio": 1.0749
+      },
+      "thr0.5": {
+       "coverage": 0.719,
+       "non_chord": 0.669,
+       "polyphony": 33.8394,
+       "diff": 0.05,
+       "ratio": 1.0747
+      },
+      "thr0.9999": {
+       "coverage": 0.3331,
+       "non_chord": 0.2928,
+       "polyphony": 11.6007,
+       "diff": 0.0402,
+       "ratio": 1.1374
+      },
+      "notes": 8,
+      "notes_per_s": 0.0468,
+      "groups": 7,
+      "share_groups3": 0.0,
+      "mean_group": 1.1429,
+      "note_cov": 0.0118,
+      "note_non": 0.0035,
+      "note_diff": 0.0083,
+      "chord_tone_share": 0.625,
+      "op": {
+       "coverage": 0.3331,
+       "non_chord": 0.2928,
+       "polyphony": 11.6007,
+       "diff": 0.0402,
+       "ratio": 1.1374
+      }
+     },
+     "confident": {
+      "bars": 6,
+      "seconds": 8.26,
+      "thr0.2": {
+       "coverage": 0.6538,
+       "non_chord": 0.5253,
+       "polyphony": 30.1308,
+       "diff": 0.1285,
+       "ratio": 1.2446
+      },
+      "thr0.5": {
+       "coverage": 0.5936,
+       "non_chord": 0.5157,
+       "polyphony": 28.9516,
+       "diff": 0.0779,
+       "ratio": 1.151
+      },
+      "thr0.9999": {
+       "coverage": 0.1033,
+       "non_chord": 0.0479,
+       "polyphony": 0.8184,
+       "diff": 0.0554,
+       "ratio": 2.1573
+      },
+      "notes": 0,
+      "notes_per_s": 0.0,
+      "groups": 0,
+      "share_groups3": 0.0,
+      "mean_group": 0.0,
+      "note_cov": 0.0,
+      "note_non": 0.0,
+      "note_diff": 0.0,
+      "chord_tone_share": 0.0,
+      "op": {
+       "coverage": 0.1033,
+       "non_chord": 0.0479,
+       "polyphony": 0.8184,
+       "diff": 0.0554,
+       "ratio": 2.1573
+      }
+     },
+     "notes_per_s_song": 0.046,
+     "detector": {
+      "notes_per_s": 0.046,
+      "median_dur_s": 0.0107,
+      "median_dur_uncapped_s": 0.0107,
+      "poly_op": 11.4825,
+      "poly_0.5": 33.4947,
+      "onset_p99": 0.1025,
+      "onset_p999": 0.1763,
+      "onset_at_notes_median": 0.1804
+     }
+    },
+    "sep_v2_mun_s0": {
+     "all": {
+      "bars": 108,
+      "seconds": 171.02,
+      "thr0.2": {
+       "coverage": 0.0253,
+       "non_chord": 0.0013,
+       "polyphony": 0.1103,
+       "diff": 0.0239,
+       "ratio": 18.7826
+      },
+      "thr0.5": {
+       "coverage": 0.0122,
+       "non_chord": 0.0003,
+       "polyphony": 0.0498,
+       "diff": 0.0119,
+       "ratio": 43.6744
+      },
+      "thr0.7": {
+       "coverage": 0.0084,
+       "non_chord": 0.0,
+       "polyphony": 0.0293,
+       "diff": 0.0084,
+       "ratio": null
+      },
+      "notes": 29,
+      "notes_per_s": 0.1696,
+      "groups": 23,
+      "share_groups3": 0.0435,
+      "mean_group": 1.2609,
+      "note_cov": 0.0412,
+      "note_non": 0.0137,
+      "note_diff": 0.0275,
+      "chord_tone_share": 0.6552,
+      "op": {
+       "coverage": 0.0084,
+       "non_chord": 0.0,
+       "polyphony": 0.0293,
+       "diff": 0.0084,
+       "ratio": null
+      }
+     },
+     "confident": {
+      "bars": 6,
+      "seconds": 8.26,
+      "thr0.2": {
+       "coverage": 0.0,
+       "non_chord": 0.0,
+       "polyphony": 0.0,
+       "diff": 0.0,
+       "ratio": null
+      },
+      "thr0.5": {
+       "coverage": 0.0,
+       "non_chord": 0.0,
+       "polyphony": 0.0,
+       "diff": 0.0,
+       "ratio": null
+      },
+      "thr0.7": {
+       "coverage": 0.0,
+       "non_chord": 0.0,
+       "polyphony": 0.0,
+       "diff": 0.0,
+       "ratio": null
+      },
+      "notes": 0,
+      "notes_per_s": 0.0,
+      "groups": 0,
+      "share_groups3": 0.0,
+      "mean_group": 0.0,
+      "note_cov": 0.0,
+      "note_non": 0.0,
+      "note_diff": 0.0,
+      "chord_tone_share": 0.0,
+      "op": {
+       "coverage": 0.0,
+       "non_chord": 0.0,
+       "polyphony": 0.0,
+       "diff": 0.0,
+       "ratio": null
+      }
+     },
+     "notes_per_s_song": 0.168,
+     "detector": {
+      "notes_per_s": 0.168,
+      "median_dur_s": 0.0091,
+      "median_dur_uncapped_s": 0.0091,
+      "poly_op": 0.029,
+      "poly_0.5": 0.0493,
+      "onset_p99": 0.1727,
+      "onset_p999": 0.3634,
+      "onset_at_notes_median": 0.2812
+     }
+    },
+    "sep_v2_mun_moises_s0": {
+     "all": {
+      "bars": 108,
+      "seconds": 171.02,
+      "thr0.2": {
+       "coverage": 0.0167,
+       "non_chord": 0.0017,
+       "polyphony": 0.0915,
+       "diff": 0.015,
+       "ratio": 9.6045
+      },
+      "thr0.5": {
+       "coverage": 0.0096,
+       "non_chord": 0.0008,
+       "polyphony": 0.0402,
+       "diff": 0.0087,
+       "ratio": 11.5984
+      },
+      "thr0.7": {
+       "coverage": 0.0071,
+       "non_chord": 0.0005,
+       "polyphony": 0.0261,
+       "diff": 0.0066,
+       "ratio": 13.6875
+      },
+      "notes": 13,
+      "notes_per_s": 0.076,
+      "groups": 5,
+      "share_groups3": 0.2,
+      "mean_group": 2.6,
+      "note_cov": 0.0137,
+      "note_non": 0.005,
+      "note_diff": 0.0087,
+      "chord_tone_share": 0.6154,
+      "op": {
+       "coverage": 0.0071,
+       "non_chord": 0.0005,
+       "polyphony": 0.0261,
+       "diff": 0.0066,
+       "ratio": 13.6875
+      }
+     },
+     "confident": {
+      "bars": 6,
+      "seconds": 8.26,
+      "thr0.2": {
+       "coverage": 0.0,
+       "non_chord": 0.0,
+       "polyphony": 0.0,
+       "diff": 0.0,
+       "ratio": null
+      },
+      "thr0.5": {
+       "coverage": 0.0,
+       "non_chord": 0.0,
+       "polyphony": 0.0,
+       "diff": 0.0,
+       "ratio": null
+      },
+      "thr0.7": {
+       "coverage": 0.0,
+       "non_chord": 0.0,
+       "polyphony": 0.0,
+       "diff": 0.0,
+       "ratio": null
+      },
+      "notes": 0,
+      "notes_per_s": 0.0,
+      "groups": 0,
+      "share_groups3": 0.0,
+      "mean_group": 0.0,
+      "note_cov": 0.0,
+      "note_non": 0.0,
+      "note_diff": 0.0,
+      "chord_tone_share": 0.0,
+      "op": {
+       "coverage": 0.0,
+       "non_chord": 0.0,
+       "polyphony": 0.0,
+       "diff": 0.0,
+       "ratio": null
+      }
+     },
+     "notes_per_s_song": 0.075,
+     "detector": {
+      "notes_per_s": 0.075,
+      "median_dur_s": 0.0089,
+      "median_dur_uncapped_s": 0.0089,
+      "poly_op": 0.0259,
+      "poly_0.5": 0.0398,
+      "onset_p99": 0.073,
+      "onset_p999": 0.2659,
+      "onset_at_notes_median": 0.3338
+     }
+    }
+   },
+   "auto_route": "auto_band_guitar_plus_other",
+   "band_ratio": 2.102
+  },
+  "vRcUufCKwOo": {
+   "side": "train",
+   "duration": 182.764,
+   "bars_total": 98,
+   "presets": {
+    "sep_v2_s0": {
+     "all": {
+      "bars": 98,
+      "seconds": 179.1,
+      "thr0.2": {
+       "coverage": 0.035,
+       "non_chord": 0.0093,
+       "polyphony": 0.1888,
+       "diff": 0.0257,
+       "ratio": 3.7655
+      },
+      "thr0.5": {
+       "coverage": 0.0278,
+       "non_chord": 0.0074,
+       "polyphony": 0.1502,
+       "diff": 0.0204,
+       "ratio": 3.7601
+      },
+      "thr0.7": {
+       "coverage": 0.0249,
+       "non_chord": 0.0056,
+       "polyphony": 0.1257,
+       "diff": 0.0193,
+       "ratio": 4.4143
+      },
+      "notes": 410,
+      "notes_per_s": 2.2892,
+      "groups": 376,
+      "share_groups3": 0.008,
+      "mean_group": 1.0904,
+      "note_cov": 0.43,
+      "note_non": 0.1828,
+      "note_diff": 0.2472,
+      "chord_tone_share": 0.5073,
+      "op": {
+       "coverage": 0.0249,
+       "non_chord": 0.0056,
+       "polyphony": 0.1257,
+       "diff": 0.0193,
+       "ratio": 4.4143
+      }
+     },
+     "confident": {
+      "bars": 0,
+      "seconds": 0,
+      "thr0.2": {
+       "coverage": 0.0,
+       "non_chord": 0.0,
+       "polyphony": 0.0,
+       "diff": 0.0,
+       "ratio": null
+      },
+      "thr0.5": {
+       "coverage": 0.0,
+       "non_chord": 0.0,
+       "polyphony": 0.0,
+       "diff": 0.0,
+       "ratio": null
+      },
+      "thr0.7": {
+       "coverage": 0.0,
+       "non_chord": 0.0,
+       "polyphony": 0.0,
+       "diff": 0.0,
+       "ratio": null
+      },
+      "notes": 0,
+      "notes_per_s": 0.0,
+      "groups": 0,
+      "share_groups3": 0.0,
+      "mean_group": 0.0,
+      "note_cov": 0.0,
+      "note_non": 0.0,
+      "note_diff": 0.0,
+      "chord_tone_share": 0.0,
+      "op": {
+       "coverage": 0.0,
+       "non_chord": 0.0,
+       "polyphony": 0.0,
+       "diff": 0.0,
+       "ratio": null
+      }
+     },
+     "notes_per_s_song": 2.243,
+     "detector": {
+      "notes_per_s": 2.243,
+      "median_dur_s": 0.0112,
+      "median_dur_uncapped_s": 0.0112,
+      "poly_op": 0.1232,
+      "poly_0.5": 0.1472,
+      "onset_p99": 0.4058,
+      "onset_p999": 0.4899,
+      "onset_at_notes_median": 0.2976
+     }
+    },
+    "mix_v1_kong_s1": {
+     "all": {
+      "bars": 98,
+      "seconds": 179.1,
+      "thr0.2": {
+       "coverage": 0.85,
+       "non_chord": 0.8111,
+       "polyphony": 42.9526,
+       "diff": 0.0388,
+       "ratio": 1.0479
+      },
+      "thr0.5": {
+       "coverage": 0.8248,
+       "non_chord": 0.7902,
+       "polyphony": 41.0401,
+       "diff": 0.0346,
+       "ratio": 1.0438
+      },
+      "thr0.9999": {
+       "coverage": 0.3109,
+       "non_chord": 0.2179,
+       "polyphony": 6.8299,
+       "diff": 0.093,
+       "ratio": 1.4265
+      },
+      "notes": 368,
+      "notes_per_s": 2.0547,
+      "groups": 344,
+      "share_groups3": 0.0087,
+      "mean_group": 1.0698,
+      "note_cov": 0.3857,
+      "note_non": 0.1637,
+      "note_diff": 0.2219,
+      "chord_tone_share": 0.5136,
+      "op": {
+       "coverage": 0.3109,
+       "non_chord": 0.2179,
+       "polyphony": 6.8299,
+       "diff": 0.093,
+       "ratio": 1.4265
+      }
+     },
+     "confident": {
+      "bars": 0,
+      "seconds": 0,
+      "thr0.2": {
+       "coverage": 0.0,
+       "non_chord": 0.0,
+       "polyphony": 0.0,
+       "diff": 0.0,
+       "ratio": null
+      },
+      "thr0.5": {
+       "coverage": 0.0,
+       "non_chord": 0.0,
+       "polyphony": 0.0,
+       "diff": 0.0,
+       "ratio": null
+      },
+      "thr0.9999": {
+       "coverage": 0.0,
+       "non_chord": 0.0,
+       "polyphony": 0.0,
+       "diff": 0.0,
+       "ratio": null
+      },
+      "notes": 0,
+      "notes_per_s": 0.0,
+      "groups": 0,
+      "share_groups3": 0.0,
+      "mean_group": 0.0,
+      "note_cov": 0.0,
+      "note_non": 0.0,
+      "note_diff": 0.0,
+      "chord_tone_share": 0.0,
+      "op": {
+       "coverage": 0.0,
+       "non_chord": 0.0,
+       "polyphony": 0.0,
+       "diff": 0.0,
+       "ratio": null
+      }
+     },
+     "notes_per_s_song": 2.014,
+     "detector": {
+      "notes_per_s": 2.014,
+      "median_dur_s": 0.0129,
+      "median_dur_uncapped_s": 0.0129,
+      "poly_op": 6.6927,
+      "poly_0.5": 40.2928,
+      "onset_p99": 0.3447,
+      "onset_p999": 0.4453,
+      "onset_at_notes_median": 0.2532
+     }
+    },
+    "sep_v2_mun_s0": {
+     "all": {
+      "bars": 98,
+      "seconds": 179.1,
+      "thr0.2": {
+       "coverage": 0.1254,
+       "non_chord": 0.0281,
+       "polyphony": 0.6361,
+       "diff": 0.0973,
+       "ratio": 4.4577
+      },
+      "thr0.5": {
+       "coverage": 0.0639,
+       "non_chord": 0.0133,
+       "polyphony": 0.3118,
+       "diff": 0.0506,
+       "ratio": 4.805
+      },
+      "thr0.7": {
+       "coverage": 0.0349,
+       "non_chord": 0.0063,
+       "polyphony": 0.1616,
+       "diff": 0.0286,
+       "ratio": 5.5285
+      },
+      "notes": 421,
+      "notes_per_s": 2.3506,
+      "groups": 389,
+      "share_groups3": 0.0103,
+      "mean_group": 1.0823,
+      "note_cov": 0.4229,
+      "note_non": 0.1794,
+      "note_diff": 0.2435,
+      "chord_tone_share": 0.5154,
+      "op": {
+       "coverage": 0.0349,
+       "non_chord": 0.0063,
+       "polyphony": 0.1616,
+       "diff": 0.0286,
+       "ratio": 5.5285
+      }
+     },
+     "confident": {
+      "bars": 0,
+      "seconds": 0,
+      "thr0.2": {
+       "coverage": 0.0,
+       "non_chord": 0.0,
+       "polyphony": 0.0,
+       "diff": 0.0,
+       "ratio": null
+      },
+      "thr0.5": {
+       "coverage": 0.0,
+       "non_chord": 0.0,
+       "polyphony": 0.0,
+       "diff": 0.0,
+       "ratio": null
+      },
+      "thr0.7": {
+       "coverage": 0.0,
+       "non_chord": 0.0,
+       "polyphony": 0.0,
+       "diff": 0.0,
+       "ratio": null
+      },
+      "notes": 0,
+      "notes_per_s": 0.0,
+      "groups": 0,
+      "share_groups3": 0.0,
+      "mean_group": 0.0,
+      "note_cov": 0.0,
+      "note_non": 0.0,
+      "note_diff": 0.0,
+      "chord_tone_share": 0.0,
+      "op": {
+       "coverage": 0.0,
+       "non_chord": 0.0,
+       "polyphony": 0.0,
+       "diff": 0.0,
+       "ratio": null
+      }
+     },
+     "notes_per_s_song": 2.304,
+     "detector": {
+      "notes_per_s": 2.304,
+      "median_dur_s": 0.0122,
+      "median_dur_uncapped_s": 0.0122,
+      "poly_op": 0.1583,
+      "poly_0.5": 0.3055,
+      "onset_p99": 0.4368,
+      "onset_p999": 0.5691,
+      "onset_at_notes_median": 0.3074
+     }
+    },
+    "sep_v2_mun_moises_s0": {
+     "all": {
+      "bars": 98,
+      "seconds": 179.1,
+      "thr0.2": {
+       "coverage": 0.1044,
+       "non_chord": 0.03,
+       "polyphony": 0.5886,
+       "diff": 0.0744,
+       "ratio": 3.4819
+      },
+      "thr0.5": {
+       "coverage": 0.0476,
+       "non_chord": 0.0089,
+       "polyphony": 0.2231,
+       "diff": 0.0386,
+       "ratio": 5.3303
+      },
+      "thr0.7": {
+       "coverage": 0.0198,
+       "non_chord": 0.0035,
+       "polyphony": 0.0905,
+       "diff": 0.0163,
+       "ratio": 5.7097
+      },
+      "notes": 380,
+      "notes_per_s": 2.1217,
+      "groups": 337,
+      "share_groups3": 0.0297,
+      "mean_group": 1.1276,
+      "note_cov": 0.4093,
+      "note_non": 0.1717,
+      "note_diff": 0.2377,
+      "chord_tone_share": 0.5211,
+      "op": {
+       "coverage": 0.0198,
+       "non_chord": 0.0035,
+       "polyphony": 0.0905,
+       "diff": 0.0163,
+       "ratio": 5.7097
+      }
+     },
+     "confident": {
+      "bars": 0,
+      "seconds": 0,
+      "thr0.2": {
+       "coverage": 0.0,
+       "non_chord": 0.0,
+       "polyphony": 0.0,
+       "diff": 0.0,
+       "ratio": null
+      },
+      "thr0.5": {
+       "coverage": 0.0,
+       "non_chord": 0.0,
+       "polyphony": 0.0,
+       "diff": 0.0,
+       "ratio": null
+      },
+      "thr0.7": {
+       "coverage": 0.0,
+       "non_chord": 0.0,
+       "polyphony": 0.0,
+       "diff": 0.0,
+       "ratio": null
+      },
+      "notes": 0,
+      "notes_per_s": 0.0,
+      "groups": 0,
+      "share_groups3": 0.0,
+      "mean_group": 0.0,
+      "note_cov": 0.0,
+      "note_non": 0.0,
+      "note_diff": 0.0,
+      "chord_tone_share": 0.0,
+      "op": {
+       "coverage": 0.0,
+       "non_chord": 0.0,
+       "polyphony": 0.0,
+       "diff": 0.0,
+       "ratio": null
+      }
+     },
+     "notes_per_s_song": 2.079,
+     "detector": {
+      "notes_per_s": 2.079,
+      "median_dur_s": 0.0118,
+      "median_dur_uncapped_s": 0.0118,
+      "poly_op": 0.0886,
+      "poly_0.5": 0.2186,
+      "onset_p99": 0.3848,
+      "onset_p999": 0.5263,
+      "onset_at_notes_median": 0.2848
+     }
+    }
+   },
+   "auto_route": "auto_band_guitar_plus_other",
+   "band_ratio": 1.072
+  },
+  "Ssz3IhhVvKk": {
+   "side": "train",
+   "duration": 209.467,
+   "bars_total": 87,
+   "presets": {
+    "sep_v2_s0": {
+     "all": {
+      "bars": 87,
+      "seconds": 140.32,
+      "thr0.2": {
+       "coverage": 0.0675,
+       "non_chord": 0.0092,
+       "polyphony": 0.293,
+       "diff": 0.0583,
+       "ratio": 7.3426
+      },
+      "thr0.5": {
+       "coverage": 0.0593,
+       "non_chord": 0.0078,
+       "polyphony": 0.2538,
+       "diff": 0.0515,
+       "ratio": 7.5688
+      },
+      "thr0.7": {
+       "coverage": 0.0545,
+       "non_chord": 0.0071,
+       "polyphony": 0.2312,
+       "diff": 0.0474,
+       "ratio": 7.7109
+      },
+      "notes": 659,
+      "notes_per_s": 4.6964,
+      "groups": 457,
+      "share_groups3": 0.0919,
+      "mean_group": 1.442,
+      "note_cov": 0.7895,
+      "note_non": 0.1936,
+      "note_diff": 0.5959,
+      "chord_tone_share": 0.6601,
+      "op": {
+       "coverage": 0.0545,
+       "non_chord": 0.0071,
+       "polyphony": 0.2312,
+       "diff": 0.0474,
+       "ratio": 7.7109
+      }
+     },
+     "confident": {
+      "bars": 0,
+      "seconds": 0,
+      "thr0.2": {
+       "coverage": 0.0,
+       "non_chord": 0.0,
+       "polyphony": 0.0,
+       "diff": 0.0,
+       "ratio": null
+      },
+      "thr0.5": {
+       "coverage": 0.0,
+       "non_chord": 0.0,
+       "polyphony": 0.0,
+       "diff": 0.0,
+       "ratio": null
+      },
+      "thr0.7": {
+       "coverage": 0.0,
+       "non_chord": 0.0,
+       "polyphony": 0.0,
+       "diff": 0.0,
+       "ratio": null
+      },
+      "notes": 0,
+      "notes_per_s": 0.0,
+      "groups": 0,
+      "share_groups3": 0.0,
+      "mean_group": 0.0,
+      "note_cov": 0.0,
+      "note_non": 0.0,
+      "note_diff": 0.0,
+      "chord_tone_share": 0.0,
+      "op": {
+       "coverage": 0.0,
+       "non_chord": 0.0,
+       "polyphony": 0.0,
+       "diff": 0.0,
+       "ratio": null
+      }
+     },
+     "notes_per_s_song": 3.499,
+     "detector": {
+      "notes_per_s": 3.499,
+      "median_dur_s": 0.0645,
+      "median_dur_uncapped_s": 0.0645,
+      "poly_op": 0.2214,
+      "poly_0.5": 0.2451,
+      "onset_p99": 0.4956,
+      "onset_p999": 0.6099,
+      "onset_at_notes_median": 0.3779
+     }
+    },
+    "mix_v1_kong_s1": {
+     "all": {
+      "bars": 87,
+      "seconds": 140.32,
+      "thr0.2": {
+       "coverage": 0.959,
+       "non_chord": 0.908,
+       "polyphony": 44.4898,
+       "diff": 0.051,
+       "ratio": 1.0561
+      },
+      "thr0.5": {
+       "coverage": 0.931,
+       "non_chord": 0.85,
+       "polyphony": 39.9248,
+       "diff": 0.0811,
+       "ratio": 1.0954
+      },
+      "thr0.9999": {
+       "coverage": 0.0819,
+       "non_chord": 0.0268,
+       "polyphony": 0.551,
+       "diff": 0.0551,
+       "ratio": 3.0559
+      },
+      "notes": 680,
+      "notes_per_s": 4.8461,
+      "groups": 484,
+      "share_groups3": 0.0764,
+      "mean_group": 1.405,
+      "note_cov": 0.8161,
+      "note_non": 0.2087,
+      "note_diff": 0.6075,
+      "chord_tone_share": 0.6544,
+      "op": {
+       "coverage": 0.0819,
+       "non_chord": 0.0268,
+       "polyphony": 0.551,
+       "diff": 0.0551,
+       "ratio": 3.0559
+      }
+     },
+     "confident": {
+      "bars": 0,
+      "seconds": 0,
+      "thr0.2": {
+       "coverage": 0.0,
+       "non_chord": 0.0,
+       "polyphony": 0.0,
+       "diff": 0.0,
+       "ratio": null
+      },
+      "thr0.5": {
+       "coverage": 0.0,
+       "non_chord": 0.0,
+       "polyphony": 0.0,
+       "diff": 0.0,
+       "ratio": null
+      },
+      "thr0.9999": {
+       "coverage": 0.0,
+       "non_chord": 0.0,
+       "polyphony": 0.0,
+       "diff": 0.0,
+       "ratio": null
+      },
+      "notes": 0,
+      "notes_per_s": 0.0,
+      "groups": 0,
+      "share_groups3": 0.0,
+      "mean_group": 0.0,
+      "note_cov": 0.0,
+      "note_non": 0.0,
+      "note_diff": 0.0,
+      "chord_tone_share": 0.0,
+      "op": {
+       "coverage": 0.0,
+       "non_chord": 0.0,
+       "polyphony": 0.0,
+       "diff": 0.0,
+       "ratio": null
+      }
+     },
+     "notes_per_s_song": 3.752,
+     "detector": {
+      "notes_per_s": 3.752,
+      "median_dur_s": 0.0112,
+      "median_dur_uncapped_s": 0.0112,
+      "poly_op": 0.3743,
+      "poly_0.5": 29.414,
+      "onset_p99": 0.4667,
+      "onset_p999": 0.594,
+      "onset_at_notes_median": 0.317
+     }
+    },
+    "sep_v2_mun_s0": {
+     "all": {
+      "bars": 87,
+      "seconds": 140.32,
+      "thr0.2": {
+       "coverage": 0.1893,
+       "non_chord": 0.0282,
+       "polyphony": 0.8642,
+       "diff": 0.1611,
+       "ratio": 6.7137
+      },
+      "thr0.5": {
+       "coverage": 0.0879,
+       "non_chord": 0.0139,
+       "polyphony": 0.3979,
+       "diff": 0.0741,
+       "ratio": 6.3364
+      },
+      "thr0.7": {
+       "coverage": 0.0451,
+       "non_chord": 0.0069,
+       "polyphony": 0.1998,
+       "diff": 0.0381,
+       "ratio": 6.5013
+      },
+      "notes": 799,
+      "notes_per_s": 5.6941,
+      "groups": 493,
+      "share_groups3": 0.1744,
+      "mean_group": 1.6207,
+      "note_cov": 0.8454,
+      "note_non": 0.2322,
+      "note_diff": 0.6132,
+      "chord_tone_share": 0.6546,
+      "op": {
+       "coverage": 0.0451,
+       "non_chord": 0.0069,
+       "polyphony": 0.1998,
+       "diff": 0.0381,
+       "ratio": 6.5013
+      }
+     },
+     "confident": {
+      "bars": 0,
+      "seconds": 0,
+      "thr0.2": {
+       "coverage": 0.0,
+       "non_chord": 0.0,
+       "polyphony": 0.0,
+       "diff": 0.0,
+       "ratio": null
+      },
+      "thr0.5": {
+       "coverage": 0.0,
+       "non_chord": 0.0,
+       "polyphony": 0.0,
+       "diff": 0.0,
+       "ratio": null
+      },
+      "thr0.7": {
+       "coverage": 0.0,
+       "non_chord": 0.0,
+       "polyphony": 0.0,
+       "diff": 0.0,
+       "ratio": null
+      },
+      "notes": 0,
+      "notes_per_s": 0.0,
+      "groups": 0,
+      "share_groups3": 0.0,
+      "mean_group": 0.0,
+      "note_cov": 0.0,
+      "note_non": 0.0,
+      "note_diff": 0.0,
+      "chord_tone_share": 0.0,
+      "op": {
+       "coverage": 0.0,
+       "non_chord": 0.0,
+       "polyphony": 0.0,
+       "diff": 0.0,
+       "ratio": null
+      }
+     },
+     "notes_per_s_song": 4.368,
+     "detector": {
+      "notes_per_s": 4.368,
+      "median_dur_s": 0.0149,
+      "median_dur_uncapped_s": 0.0149,
+      "poly_op": 0.328,
+      "poly_0.5": 0.5302,
+      "onset_p99": 0.5437,
+      "onset_p999": 0.6764,
+      "onset_at_notes_median": 0.3884
+     }
+    },
+    "sep_v2_mun_moises_s0": {
+     "all": {
+      "bars": 87,
+      "seconds": 140.32,
+      "thr0.2": {
+       "coverage": 0.2229,
+       "non_chord": 0.0324,
+       "polyphony": 1.0379,
+       "diff": 0.1905,
+       "ratio": 6.8761
+      },
+      "thr0.5": {
+       "coverage": 0.1126,
+       "non_chord": 0.016,
+       "polyphony": 0.4882,
+       "diff": 0.0966,
+       "ratio": 7.0299
+      },
+      "thr0.7": {
+       "coverage": 0.0653,
+       "non_chord": 0.0086,
+       "polyphony": 0.2741,
+       "diff": 0.0567,
+       "ratio": 7.6011
+      },
+      "notes": 767,
+      "notes_per_s": 5.4661,
+      "groups": 501,
+      "share_groups3": 0.1178,
+      "mean_group": 1.5309,
+      "note_cov": 0.8226,
+      "note_non": 0.2276,
+      "note_diff": 0.595,
+      "chord_tone_share": 0.6493,
+      "op": {
+       "coverage": 0.0653,
+       "non_chord": 0.0086,
+       "polyphony": 0.2741,
+       "diff": 0.0567,
+       "ratio": 7.6011
+      }
+     },
+     "confident": {
+      "bars": 0,
+      "seconds": 0,
+      "thr0.2": {
+       "coverage": 0.0,
+       "non_chord": 0.0,
+       "polyphony": 0.0,
+       "diff": 0.0,
+       "ratio": null
+      },
+      "thr0.5": {
+       "coverage": 0.0,
+       "non_chord": 0.0,
+       "polyphony": 0.0,
+       "diff": 0.0,
+       "ratio": null
+      },
+      "thr0.7": {
+       "coverage": 0.0,
+       "non_chord": 0.0,
+       "polyphony": 0.0,
+       "diff": 0.0,
+       "ratio": null
+      },
+      "notes": 0,
+      "notes_per_s": 0.0,
+      "groups": 0,
+      "share_groups3": 0.0,
+      "mean_group": 0.0,
+      "note_cov": 0.0,
+      "note_non": 0.0,
+      "note_diff": 0.0,
+      "chord_tone_share": 0.0,
+      "op": {
+       "coverage": 0.0,
+       "non_chord": 0.0,
+       "polyphony": 0.0,
+       "diff": 0.0,
+       "ratio": null
+      }
+     },
+     "notes_per_s_song": 4.239,
+     "detector": {
+      "notes_per_s": 4.239,
+      "median_dur_s": 0.0602,
+      "median_dur_uncapped_s": 0.0602,
+      "poly_op": 0.2604,
+      "poly_0.5": 0.4714,
+      "onset_p99": 0.6037,
+      "onset_p999": 0.7269,
+      "onset_at_notes_median": 0.4278
+     }
+    }
+   },
+   "auto_route": "auto_band_guitar_plus_other",
+   "band_ratio": 0.714
+  },
+  "zVOuRQPPdoo": {
+   "side": "train",
+   "duration": 215.829,
+   "bars_total": 93,
+   "presets": {
+    "sep_v2_s0": {
+     "all": {
+      "bars": 93,
+      "seconds": 211.78,
+      "thr0.2": {
+       "coverage": 0.0146,
+       "non_chord": 0.0025,
+       "polyphony": 0.0668,
+       "diff": 0.0121,
+       "ratio": 5.7817
+      },
+      "thr0.5": {
+       "coverage": 0.0106,
+       "non_chord": 0.002,
+       "polyphony": 0.0497,
+       "diff": 0.0086,
+       "ratio": 5.3537
+      },
+      "thr0.7": {
+       "coverage": 0.0081,
+       "non_chord": 0.0017,
+       "polyphony": 0.0397,
+       "diff": 0.0064,
+       "ratio": 4.8281
+      },
+      "notes": 232,
+      "notes_per_s": 1.0955,
+      "groups": 177,
+      "share_groups3": 0.0508,
+      "mean_group": 1.3107,
+      "note_cov": 0.2567,
+      "note_non": 0.113,
+      "note_diff": 0.1437,
+      "chord_tone_share": 0.4526,
+      "op": {
+       "coverage": 0.0081,
+       "non_chord": 0.0017,
+       "polyphony": 0.0397,
+       "diff": 0.0064,
+       "ratio": 4.8281
+      }
+     },
+     "confident": {
+      "bars": 0,
+      "seconds": 0,
+      "thr0.2": {
+       "coverage": 0.0,
+       "non_chord": 0.0,
+       "polyphony": 0.0,
+       "diff": 0.0,
+       "ratio": null
+      },
+      "thr0.5": {
+       "coverage": 0.0,
+       "non_chord": 0.0,
+       "polyphony": 0.0,
+       "diff": 0.0,
+       "ratio": null
+      },
+      "thr0.7": {
+       "coverage": 0.0,
+       "non_chord": 0.0,
+       "polyphony": 0.0,
+       "diff": 0.0,
+       "ratio": null
+      },
+      "notes": 0,
+      "notes_per_s": 0.0,
+      "groups": 0,
+      "share_groups3": 0.0,
+      "mean_group": 0.0,
+      "note_cov": 0.0,
+      "note_non": 0.0,
+      "note_diff": 0.0,
+      "chord_tone_share": 0.0,
+      "op": {
+       "coverage": 0.0,
+       "non_chord": 0.0,
+       "polyphony": 0.0,
+       "diff": 0.0,
+       "ratio": null
+      }
+     },
+     "notes_per_s_song": 1.075,
+     "detector": {
+      "notes_per_s": 1.075,
+      "median_dur_s": 0.0107,
+      "median_dur_uncapped_s": 0.0107,
+      "poly_op": 0.0389,
+      "poly_0.5": 0.0487,
+      "onset_p99": 0.2937,
+      "onset_p999": 0.4383,
+      "onset_at_notes_median": 0.2373
+     }
+    },
+    "mix_v1_kong_s1": {
+     "all": {
+      "bars": 93,
+      "seconds": 211.78,
+      "thr0.2": {
+       "coverage": 0.9983,
+       "non_chord": 0.9903,
+       "polyphony": 54.4018,
+       "diff": 0.008,
+       "ratio": 1.0081
+      },
+      "thr0.5": {
+       "coverage": 0.989,
+       "non_chord": 0.9832,
+       "polyphony": 53.1117,
+       "diff": 0.0058,
+       "ratio": 1.0059
+      },
+      "thr0.9999": {
+       "coverage": 0.4706,
+       "non_chord": 0.4042,
+       "polyphony": 14.0028,
+       "diff": 0.0664,
+       "ratio": 1.1644
+      },
+      "notes": 178,
+      "notes_per_s": 0.8405,
+      "groups": 165,
+      "share_groups3": 0.0,
+      "mean_group": 1.0788,
+      "note_cov": 0.2269,
+      "note_non": 0.0854,
+      "note_diff": 0.1416,
+      "chord_tone_share": 0.4888,
+      "op": {
+       "coverage": 0.4706,
+       "non_chord": 0.4042,
+       "polyphony": 14.0028,
+       "diff": 0.0664,
+       "ratio": 1.1644
+      }
+     },
+     "confident": {
+      "bars": 0,
+      "seconds": 0,
+      "thr0.2": {
+       "coverage": 0.0,
+       "non_chord": 0.0,
+       "polyphony": 0.0,
+       "diff": 0.0,
+       "ratio": null
+      },
+      "thr0.5": {
+       "coverage": 0.0,
+       "non_chord": 0.0,
+       "polyphony": 0.0,
+       "diff": 0.0,
+       "ratio": null
+      },
+      "thr0.9999": {
+       "coverage": 0.0,
+       "non_chord": 0.0,
+       "polyphony": 0.0,
+       "diff": 0.0,
+       "ratio": null
+      },
+      "notes": 0,
+      "notes_per_s": 0.0,
+      "groups": 0,
+      "share_groups3": 0.0,
+      "mean_group": 0.0,
+      "note_cov": 0.0,
+      "note_non": 0.0,
+      "note_diff": 0.0,
+      "chord_tone_share": 0.0,
+      "op": {
+       "coverage": 0.0,
+       "non_chord": 0.0,
+       "polyphony": 0.0,
+       "diff": 0.0,
+       "ratio": null
+      }
+     },
+     "notes_per_s_song": 0.825,
+     "detector": {
+      "notes_per_s": 0.825,
+      "median_dur_s": 0.2939,
+      "median_dur_uncapped_s": 0.2939,
+      "poly_op": 13.74,
+      "poly_0.5": 52.2203,
+      "onset_p99": 0.2211,
+      "onset_p999": 0.283,
+      "onset_at_notes_median": 0.1885
+     }
+    },
+    "sep_v2_mun_s0": {
+     "all": {
+      "bars": 93,
+      "seconds": 211.78,
+      "thr0.2": {
+       "coverage": 0.1234,
+       "non_chord": 0.0238,
+       "polyphony": 0.608,
+       "diff": 0.0996,
+       "ratio": 5.184
+      },
+      "thr0.5": {
+       "coverage": 0.0454,
+       "non_chord": 0.0069,
+       "polyphony": 0.2049,
+       "diff": 0.0385,
+       "ratio": 6.5514
+      },
+      "thr0.7": {
+       "coverage": 0.0192,
+       "non_chord": 0.0025,
+       "polyphony": 0.0806,
+       "diff": 0.0168,
+       "ratio": 7.8064
+      },
+      "notes": 262,
+      "notes_per_s": 1.2371,
+      "groups": 215,
+      "share_groups3": 0.0326,
+      "mean_group": 1.2186,
+      "note_cov": 0.3198,
+      "note_non": 0.1194,
+      "note_diff": 0.2004,
+      "chord_tone_share": 0.4809,
+      "op": {
+       "coverage": 0.0192,
+       "non_chord": 0.0025,
+       "polyphony": 0.0806,
+       "diff": 0.0168,
+       "ratio": 7.8064
+      }
+     },
+     "confident": {
+      "bars": 0,
+      "seconds": 0,
+      "thr0.2": {
+       "coverage": 0.0,
+       "non_chord": 0.0,
+       "polyphony": 0.0,
+       "diff": 0.0,
+       "ratio": null
+      },
+      "thr0.5": {
+       "coverage": 0.0,
+       "non_chord": 0.0,
+       "polyphony": 0.0,
+       "diff": 0.0,
+       "ratio": null
+      },
+      "thr0.7": {
+       "coverage": 0.0,
+       "non_chord": 0.0,
+       "polyphony": 0.0,
+       "diff": 0.0,
+       "ratio": null
+      },
+      "notes": 0,
+      "notes_per_s": 0.0,
+      "groups": 0,
+      "share_groups3": 0.0,
+      "mean_group": 0.0,
+      "note_cov": 0.0,
+      "note_non": 0.0,
+      "note_diff": 0.0,
+      "chord_tone_share": 0.0,
+      "op": {
+       "coverage": 0.0,
+       "non_chord": 0.0,
+       "polyphony": 0.0,
+       "diff": 0.0,
+       "ratio": null
+      }
+     },
+     "notes_per_s_song": 1.214,
+     "detector": {
+      "notes_per_s": 1.214,
+      "median_dur_s": 0.0101,
+      "median_dur_uncapped_s": 0.0101,
+      "poly_op": 0.0791,
+      "poly_0.5": 0.2011,
+      "onset_p99": 0.2999,
+      "onset_p999": 0.4294,
+      "onset_at_notes_median": 0.2359
+     }
+    },
+    "sep_v2_mun_moises_s0": {
+     "all": {
+      "bars": 93,
+      "seconds": 211.78,
+      "thr0.2": {
+       "coverage": 0.034,
+       "non_chord": 0.0099,
+       "polyphony": 0.1953,
+       "diff": 0.0242,
+       "ratio": 3.4518
+      },
+      "thr0.5": {
+       "coverage": 0.0042,
+       "non_chord": 0.0011,
+       "polyphony": 0.0233,
+       "diff": 0.0031,
+       "ratio": 3.7746
+      },
+      "thr0.7": {
+       "coverage": 0.0005,
+       "non_chord": 0.0001,
+       "polyphony": 0.0025,
+       "diff": 0.0004,
+       "ratio": 5.1
+      },
+      "notes": 147,
+      "notes_per_s": 0.6941,
+      "groups": 98,
+      "share_groups3": 0.1327,
+      "mean_group": 1.5,
+      "note_cov": 0.1787,
+      "note_non": 0.0675,
+      "note_diff": 0.1113,
+      "chord_tone_share": 0.483,
+      "op": {
+       "coverage": 0.0005,
+       "non_chord": 0.0001,
+       "polyphony": 0.0025,
+       "diff": 0.0004,
+       "ratio": 5.1
+      }
+     },
+     "confident": {
+      "bars": 0,
+      "seconds": 0,
+      "thr0.2": {
+       "coverage": 0.0,
+       "non_chord": 0.0,
+       "polyphony": 0.0,
+       "diff": 0.0,
+       "ratio": null
+      },
+      "thr0.5": {
+       "coverage": 0.0,
+       "non_chord": 0.0,
+       "polyphony": 0.0,
+       "diff": 0.0,
+       "ratio": null
+      },
+      "thr0.7": {
+       "coverage": 0.0,
+       "non_chord": 0.0,
+       "polyphony": 0.0,
+       "diff": 0.0,
+       "ratio": null
+      },
+      "notes": 0,
+      "notes_per_s": 0.0,
+      "groups": 0,
+      "share_groups3": 0.0,
+      "mean_group": 0.0,
+      "note_cov": 0.0,
+      "note_non": 0.0,
+      "note_diff": 0.0,
+      "chord_tone_share": 0.0,
+      "op": {
+       "coverage": 0.0,
+       "non_chord": 0.0,
+       "polyphony": 0.0,
+       "diff": 0.0,
+       "ratio": null
+      }
+     },
+     "notes_per_s_song": 0.681,
+     "detector": {
+      "notes_per_s": 0.681,
+      "median_dur_s": 0.0101,
+      "median_dur_uncapped_s": 0.0101,
+      "poly_op": 0.0025,
+      "poly_0.5": 0.0229,
+      "onset_p99": 0.2377,
+      "onset_p999": 0.4093,
+      "onset_at_notes_median": 0.2323
+     }
+    }
+   },
+   "auto_route": "auto_band_guitar_plus_other",
+   "band_ratio": 1.785
+  },
+  "pRbEJ32Bnts": {
+   "side": "train",
+   "duration": 228.693,
+   "bars_total": 84,
+   "presets": {
+    "sep_v2_s0": {
+     "all": {
+      "bars": 84,
+      "seconds": 207.82,
+      "thr0.2": {
+       "coverage": 0.0778,
+       "non_chord": 0.0078,
+       "polyphony": 0.3394,
+       "diff": 0.07,
+       "ratio": 9.9268
+      },
+      "thr0.5": {
+       "coverage": 0.0644,
+       "non_chord": 0.0067,
+       "polyphony": 0.2817,
+       "diff": 0.0577,
+       "ratio": 9.5794
+      },
+      "thr0.7": {
+       "coverage": 0.056,
+       "non_chord": 0.0059,
+       "polyphony": 0.2457,
+       "diff": 0.0501,
+       "ratio": 9.4353
+      },
+      "notes": 604,
+      "notes_per_s": 2.9064,
+      "groups": 374,
+      "share_groups3": 0.1952,
+      "mean_group": 1.615,
+      "note_cov": 0.7102,
+      "note_non": 0.1824,
+      "note_diff": 0.5278,
+      "chord_tone_share": 0.7119,
+      "op": {
+       "coverage": 0.056,
+       "non_chord": 0.0059,
+       "polyphony": 0.2457,
+       "diff": 0.0501,
+       "ratio": 9.4353
+      }
+     },
+     "confident": {
+      "bars": 1,
+      "seconds": 2.64,
+      "thr0.2": {
+       "coverage": 0.0808,
+       "non_chord": 0.021,
+       "polyphony": 0.4811,
+       "diff": 0.0598,
+       "ratio": 3.84
+      },
+      "thr0.5": {
+       "coverage": 0.0644,
+       "non_chord": 0.0202,
+       "polyphony": 0.4091,
+       "diff": 0.0442,
+       "ratio": 3.1875
+      },
+      "thr0.7": {
+       "coverage": 0.0568,
+       "non_chord": 0.0189,
+       "polyphony": 0.375,
+       "diff": 0.0379,
+       "ratio": 3.0
+      },
+      "notes": 20,
+      "notes_per_s": 7.5758,
+      "groups": 7,
+      "share_groups3": 0.7143,
+      "mean_group": 2.8571,
+      "note_cov": 1.0,
+      "note_non": 0.5556,
+      "note_diff": 0.4444,
+      "chord_tone_share": 0.65,
+      "op": {
+       "coverage": 0.0568,
+       "non_chord": 0.0189,
+       "polyphony": 0.375,
+       "diff": 0.0379,
+       "ratio": 3.0
+      }
+     },
+     "notes_per_s_song": 2.755,
+     "detector": {
+      "notes_per_s": 2.755,
+      "median_dur_s": 0.0136,
+      "median_dur_uncapped_s": 0.0136,
+      "poly_op": 0.2301,
+      "poly_0.5": 0.2636,
+      "onset_p99": 0.5036,
+      "onset_p999": 0.6489,
+      "onset_at_notes_median": 0.3485
+     }
+    },
+    "mix_v1_kong_s1": {
+     "all": {
+      "bars": 84,
+      "seconds": 207.82,
+      "thr0.2": {
+       "coverage": 0.7434,
+       "non_chord": 0.3175,
+       "polyphony": 14.0708,
+       "diff": 0.4259,
+       "ratio": 2.3416
+      },
+      "thr0.5": {
+       "coverage": 0.6081,
+       "non_chord": 0.2343,
+       "polyphony": 10.6721,
+       "diff": 0.3738,
+       "ratio": 2.5956
+      },
+      "thr0.9999": {
+       "coverage": 0.0098,
+       "non_chord": 0.0036,
+       "polyphony": 0.0665,
+       "diff": 0.0062,
+       "ratio": 2.7246
+      },
+      "notes": 1004,
+      "notes_per_s": 4.8311,
+      "groups": 479,
+      "share_groups3": 0.334,
+      "mean_group": 2.096,
+      "note_cov": 0.8736,
+      "note_non": 0.2634,
+      "note_diff": 0.6102,
+      "chord_tone_share": 0.7331,
+      "op": {
+       "coverage": 0.0098,
+       "non_chord": 0.0036,
+       "polyphony": 0.0665,
+       "diff": 0.0062,
+       "ratio": 2.7246
+      }
+     },
+     "confident": {
+      "bars": 1,
+      "seconds": 2.64,
+      "thr0.2": {
+       "coverage": 0.6944,
+       "non_chord": 0.1797,
+       "polyphony": 5.4091,
+       "diff": 0.5147,
+       "ratio": 3.8642
+      },
+      "thr0.5": {
+       "coverage": 0.5871,
+       "non_chord": 0.0745,
+       "polyphony": 3.0189,
+       "diff": 0.5126,
+       "ratio": 7.8814
+      },
+      "thr0.9999": {
+       "coverage": 0.0,
+       "non_chord": 0.0,
+       "polyphony": 0.0,
+       "diff": 0.0,
+       "ratio": null
+      },
+      "notes": 18,
+      "notes_per_s": 6.8182,
+      "groups": 7,
+      "share_groups3": 0.5714,
+      "mean_group": 2.5714,
+      "note_cov": 1.0,
+      "note_non": 0.5556,
+      "note_diff": 0.4444,
+      "chord_tone_share": 0.6667,
+      "op": {
+       "coverage": 0.0,
+       "non_chord": 0.0,
+       "polyphony": 0.0,
+       "diff": 0.0,
+       "ratio": null
+      }
+     },
+     "notes_per_s_song": 4.517,
+     "detector": {
+      "notes_per_s": 4.517,
+      "median_dur_s": 0.0102,
+      "median_dur_uncapped_s": 0.0102,
+      "poly_op": 0.0796,
+      "poly_0.5": 10.8927,
+      "onset_p99": 0.526,
+      "onset_p999": 0.7583,
+      "onset_at_notes_median": 0.3193
+     }
+    },
+    "sep_v2_mun_s0": {
+     "all": {
+      "bars": 84,
+      "seconds": 207.82,
+      "thr0.2": {
+       "coverage": 0.2212,
+       "non_chord": 0.024,
+       "polyphony": 1.0858,
+       "diff": 0.1972,
+       "ratio": 9.2015
+      },
+      "thr0.5": {
+       "coverage": 0.1132,
+       "non_chord": 0.0116,
+       "polyphony": 0.5126,
+       "diff": 0.1016,
+       "ratio": 9.7618
+      },
+      "thr0.7": {
+       "coverage": 0.06,
+       "non_chord": 0.0061,
+       "polyphony": 0.2639,
+       "diff": 0.0539,
+       "ratio": 9.8104
+      },
+      "notes": 1397,
+      "notes_per_s": 6.7222,
+      "groups": 539,
+      "share_groups3": 0.5046,
+      "mean_group": 2.5918,
+      "note_cov": 0.9326,
+      "note_non": 0.3184,
+      "note_diff": 0.6142,
+      "chord_tone_share": 0.728,
+      "op": {
+       "coverage": 0.06,
+       "non_chord": 0.0061,
+       "polyphony": 0.2639,
+       "diff": 0.0539,
+       "ratio": 9.8104
+      }
+     },
+     "confident": {
+      "bars": 1,
+      "seconds": 2.64,
+      "thr0.2": {
+       "coverage": 0.2601,
+       "non_chord": 0.0463,
+       "polyphony": 1.3182,
+       "diff": 0.2138,
+       "ratio": 5.6182
+      },
+      "thr0.5": {
+       "coverage": 0.1061,
+       "non_chord": 0.0219,
+       "polyphony": 0.5303,
+       "diff": 0.0842,
+       "ratio": 4.8462
+      },
+      "thr0.7": {
+       "coverage": 0.0644,
+       "non_chord": 0.0147,
+       "polyphony": 0.3295,
+       "diff": 0.0497,
+       "ratio": 4.3714
+      },
+      "notes": 22,
+      "notes_per_s": 8.3333,
+      "groups": 8,
+      "share_groups3": 0.75,
+      "mean_group": 2.75,
+      "note_cov": 1.0,
+      "note_non": 0.5556,
+      "note_diff": 0.4444,
+      "chord_tone_share": 0.6818,
+      "op": {
+       "coverage": 0.0644,
+       "non_chord": 0.0147,
+       "polyphony": 0.3295,
+       "diff": 0.0497,
+       "ratio": 4.3714
+      }
+     },
+     "notes_per_s_song": 6.235,
+     "detector": {
+      "notes_per_s": 6.235,
+      "median_dur_s": 0.0123,
+      "median_dur_uncapped_s": 0.0123,
+      "poly_op": 0.2799,
+      "poly_0.5": 0.5178,
+      "onset_p99": 0.6484,
+      "onset_p999": 0.78,
+      "onset_at_notes_median": 0.4111
+     }
+    },
+    "sep_v2_mun_moises_s0": {
+     "all": {
+      "bars": 84,
+      "seconds": 207.82,
+      "thr0.2": {
+       "coverage": 0.3188,
+       "non_chord": 0.0298,
+       "polyphony": 1.5538,
+       "diff": 0.289,
+       "ratio": 10.7027
+      },
+      "thr0.5": {
+       "coverage": 0.1658,
+       "non_chord": 0.0145,
+       "polyphony": 0.7327,
+       "diff": 0.1513,
+       "ratio": 11.4478
+      },
+      "thr0.7": {
+       "coverage": 0.0932,
+       "non_chord": 0.0074,
+       "polyphony": 0.3859,
+       "diff": 0.0857,
+       "ratio": 12.5289
+      },
+      "notes": 1082,
+      "notes_per_s": 5.2064,
+      "groups": 506,
+      "share_groups3": 0.3478,
+      "mean_group": 2.1383,
+      "note_cov": 0.878,
+      "note_non": 0.2831,
+      "note_diff": 0.5949,
+      "chord_tone_share": 0.7237,
+      "op": {
+       "coverage": 0.0932,
+       "non_chord": 0.0074,
+       "polyphony": 0.3859,
+       "diff": 0.0857,
+       "ratio": 12.5289
+      }
+     },
+     "confident": {
+      "bars": 1,
+      "seconds": 2.64,
+      "thr0.2": {
+       "coverage": 0.2109,
+       "non_chord": 0.0455,
+       "polyphony": 1.1477,
+       "diff": 0.1654,
+       "ratio": 4.6389
+      },
+      "thr0.5": {
+       "coverage": 0.1061,
+       "non_chord": 0.024,
+       "polyphony": 0.5341,
+       "diff": 0.0821,
+       "ratio": 4.4211
+      },
+      "thr0.7": {
+       "coverage": 0.053,
+       "non_chord": 0.0168,
+       "polyphony": 0.3106,
+       "diff": 0.0362,
+       "ratio": 3.15
+      },
+      "notes": 21,
+      "notes_per_s": 7.9545,
+      "groups": 8,
+      "share_groups3": 0.5,
+      "mean_group": 2.625,
+      "note_cov": 1.0,
+      "note_non": 0.5556,
+      "note_diff": 0.4444,
+      "chord_tone_share": 0.6667,
+      "op": {
+       "coverage": 0.053,
+       "non_chord": 0.0168,
+       "polyphony": 0.3106,
+       "diff": 0.0362,
+       "ratio": 3.15
+      }
+     },
+     "notes_per_s_song": 4.867,
+     "detector": {
+      "notes_per_s": 4.867,
+      "median_dur_s": 0.0134,
+      "median_dur_uncapped_s": 0.0134,
+      "poly_op": 0.3601,
+      "poly_0.5": 0.681,
+      "onset_p99": 0.6208,
+      "onset_p999": 0.7722,
+      "onset_at_notes_median": 0.3859
+     }
+    }
+   },
+   "auto_route": "auto_band_guitar_plus_other",
+   "band_ratio": 1.449
+  },
+  "-DQdB7dTm1A": {
+   "side": "train",
+   "duration": 300.397,
+   "bars_total": 140,
+   "presets": {
+    "sep_v2_s0": {
+     "all": {
+      "bars": 140,
+      "seconds": 296.68,
+      "thr0.2": {
+       "coverage": 0.0865,
+       "non_chord": 0.0158,
+       "polyphony": 0.5281,
+       "diff": 0.0708,
+       "ratio": 5.48
+      },
+      "thr0.5": {
+       "coverage": 0.0752,
+       "non_chord": 0.0145,
+       "polyphony": 0.4635,
+       "diff": 0.0607,
+       "ratio": 5.1907
+      },
+      "thr0.7": {
+       "coverage": 0.0684,
+       "non_chord": 0.0137,
+       "polyphony": 0.423,
+       "diff": 0.0548,
+       "ratio": 5.0055
+      },
+      "notes": 637,
+      "notes_per_s": 2.1471,
+      "groups": 338,
+      "share_groups3": 0.284,
+      "mean_group": 1.8846,
+      "note_cov": 0.3943,
+      "note_non": 0.1164,
+      "note_diff": 0.2779,
+      "chord_tone_share": 0.5918,
+      "op": {
+       "coverage": 0.0684,
+       "non_chord": 0.0137,
+       "polyphony": 0.423,
+       "diff": 0.0548,
+       "ratio": 5.0055
+      }
+     },
+     "confident": {
+      "bars": 36,
+      "seconds": 70.28,
+      "thr0.2": {
+       "coverage": 0.065,
+       "non_chord": 0.0017,
+       "polyphony": 0.2666,
+       "diff": 0.0633,
+       "ratio": 37.7064
+      },
+      "thr0.5": {
+       "coverage": 0.0516,
+       "non_chord": 0.0017,
+       "polyphony": 0.2144,
+       "diff": 0.0498,
+       "ratio": 30.1944
+      },
+      "thr0.7": {
+       "coverage": 0.0415,
+       "non_chord": 0.0017,
+       "polyphony": 0.1779,
+       "diff": 0.0398,
+       "ratio": 24.7642
+      },
+      "notes": 63,
+      "notes_per_s": 0.8964,
+      "groups": 36,
+      "share_groups3": 0.1944,
+      "mean_group": 1.75,
+      "note_cov": 0.3221,
+      "note_non": 0.0086,
+      "note_diff": 0.3136,
+      "chord_tone_share": 0.9524,
+      "op": {
+       "coverage": 0.0415,
+       "non_chord": 0.0017,
+       "polyphony": 0.1779,
+       "diff": 0.0398,
+       "ratio": 24.7642
+      }
+     },
+     "notes_per_s_song": 2.121,
+     "detector": {
+      "notes_per_s": 2.121,
+      "median_dur_s": 0.0149,
+      "median_dur_uncapped_s": 0.0149,
+      "poly_op": 0.4178,
+      "poly_0.5": 0.4578,
+      "onset_p99": 0.5721,
+      "onset_p999": 0.7583,
+      "onset_at_notes_median": 0.3425
+     }
+    },
+    "mix_v1_kong_s1": {
+     "all": {
+      "bars": 140,
+      "seconds": 296.68,
+      "thr0.2": {
+       "coverage": 0.9178,
+       "non_chord": 0.8758,
+       "polyphony": 45.9647,
+       "diff": 0.042,
+       "ratio": 1.048
+      },
+      "thr0.5": {
+       "coverage": 0.8968,
+       "non_chord": 0.8391,
+       "polyphony": 43.8788,
+       "diff": 0.0576,
+       "ratio": 1.0687
+      },
+      "thr0.9999": {
+       "coverage": 0.5521,
+       "non_chord": 0.5089,
+       "polyphony": 21.4589,
+       "diff": 0.0432,
+       "ratio": 1.0848
+      },
+      "notes": 632,
+      "notes_per_s": 2.1302,
+      "groups": 435,
+      "share_groups3": 0.1264,
+      "mean_group": 1.4529,
+      "note_cov": 0.4361,
+      "note_non": 0.1253,
+      "note_diff": 0.3107,
+      "chord_tone_share": 0.5886,
+      "op": {
+       "coverage": 0.5521,
+       "non_chord": 0.5089,
+       "polyphony": 21.4589,
+       "diff": 0.0432,
+       "ratio": 1.0848
+      }
+     },
+     "confident": {
+      "bars": 36,
+      "seconds": 70.28,
+      "thr0.2": {
+       "coverage": 1.0,
+       "non_chord": 0.9997,
+       "polyphony": 54.8897,
+       "diff": 0.0003,
+       "ratio": 1.0003
+      },
+      "thr0.5": {
+       "coverage": 0.9998,
+       "non_chord": 0.9957,
+       "polyphony": 53.4779,
+       "diff": 0.0041,
+       "ratio": 1.0041
+      },
+      "thr0.9999": {
+       "coverage": 0.5878,
+       "non_chord": 0.5281,
+       "polyphony": 17.4317,
+       "diff": 0.0597,
+       "ratio": 1.113
+      },
+      "notes": 63,
+      "notes_per_s": 0.8964,
+      "groups": 45,
+      "share_groups3": 0.0889,
+      "mean_group": 1.4,
+      "note_cov": 0.3372,
+      "note_non": 0.0147,
+      "note_diff": 0.3225,
+      "chord_tone_share": 0.9206,
+      "op": {
+       "coverage": 0.5878,
+       "non_chord": 0.5281,
+       "polyphony": 17.4317,
+       "diff": 0.0597,
+       "ratio": 1.113
+      }
+     },
+     "notes_per_s_song": 2.104,
+     "detector": {
+      "notes_per_s": 2.104,
+      "median_dur_s": 0.013,
+      "median_dur_uncapped_s": 0.013,
+      "poly_op": 21.1932,
+      "poly_0.5": 43.5394,
+      "onset_p99": 0.3841,
+      "onset_p999": 0.5434,
+      "onset_at_notes_median": 0.2455
+     }
+    },
+    "sep_v2_mun_s0": {
+     "all": {
+      "bars": 140,
+      "seconds": 296.68,
+      "thr0.2": {
+       "coverage": 0.1783,
+       "non_chord": 0.0247,
+       "polyphony": 0.9203,
+       "diff": 0.1537,
+       "ratio": 7.2343
+      },
+      "thr0.5": {
+       "coverage": 0.073,
+       "non_chord": 0.0127,
+       "polyphony": 0.3861,
+       "diff": 0.0603,
+       "ratio": 5.7419
+      },
+      "thr0.7": {
+       "coverage": 0.0334,
+       "non_chord": 0.0076,
+       "polyphony": 0.1863,
+       "diff": 0.0259,
+       "ratio": 4.4191
+      },
+      "notes": 1239,
+      "notes_per_s": 4.1762,
+      "groups": 597,
+      "share_groups3": 0.3467,
+      "mean_group": 2.0754,
+      "note_cov": 0.573,
+      "note_non": 0.1459,
+      "note_diff": 0.4271,
+      "chord_tone_share": 0.7078,
+      "op": {
+       "coverage": 0.0334,
+       "non_chord": 0.0076,
+       "polyphony": 0.1863,
+       "diff": 0.0259,
+       "ratio": 4.4191
+      }
+     },
+     "confident": {
+      "bars": 36,
+      "seconds": 70.28,
+      "thr0.2": {
+       "coverage": 0.1762,
+       "non_chord": 0.0035,
+       "polyphony": 0.6736,
+       "diff": 0.1727,
+       "ratio": 49.7545
+      },
+      "thr0.5": {
+       "coverage": 0.0416,
+       "non_chord": 0.001,
+       "polyphony": 0.1497,
+       "diff": 0.0406,
+       "ratio": 39.9091
+      },
+      "thr0.7": {
+       "coverage": 0.0083,
+       "non_chord": 0.0004,
+       "polyphony": 0.0289,
+       "diff": 0.0079,
+       "ratio": 21.75
+      },
+      "notes": 269,
+      "notes_per_s": 3.8275,
+      "groups": 121,
+      "share_groups3": 0.405,
+      "mean_group": 2.2231,
+      "note_cov": 0.6089,
+      "note_non": 0.0334,
+      "note_diff": 0.5755,
+      "chord_tone_share": 0.9219,
+      "op": {
+       "coverage": 0.0083,
+       "non_chord": 0.0004,
+       "polyphony": 0.0289,
+       "diff": 0.0079,
+       "ratio": 21.75
+      }
+     },
+     "notes_per_s_song": 4.125,
+     "detector": {
+      "notes_per_s": 4.125,
+      "median_dur_s": 0.0111,
+      "median_dur_uncapped_s": 0.0111,
+      "poly_op": 0.184,
+      "poly_0.5": 0.3813,
+      "onset_p99": 0.603,
+      "onset_p999": 0.7615,
+      "onset_at_notes_median": 0.3433
+     }
+    },
+    "sep_v2_mun_moises_s0": {
+     "all": {
+      "bars": 140,
+      "seconds": 296.68,
+      "thr0.2": {
+       "coverage": 0.1634,
+       "non_chord": 0.0228,
+       "polyphony": 0.8617,
+       "diff": 0.1407,
+       "ratio": 7.1808
+      },
+      "thr0.5": {
+       "coverage": 0.0832,
+       "non_chord": 0.0116,
+       "polyphony": 0.4141,
+       "diff": 0.0716,
+       "ratio": 7.1582
+      },
+      "thr0.7": {
+       "coverage": 0.0468,
+       "non_chord": 0.007,
+       "polyphony": 0.225,
+       "diff": 0.0398,
+       "ratio": 6.6491
+      },
+      "notes": 1079,
+      "notes_per_s": 3.6369,
+      "groups": 534,
+      "share_groups3": 0.3427,
+      "mean_group": 2.0206,
+      "note_cov": 0.5375,
+      "note_non": 0.1354,
+      "note_diff": 0.4021,
+      "chord_tone_share": 0.7118,
+      "op": {
+       "coverage": 0.0468,
+       "non_chord": 0.007,
+       "polyphony": 0.225,
+       "diff": 0.0398,
+       "ratio": 6.6491
+      }
+     },
+     "confident": {
+      "bars": 36,
+      "seconds": 70.28,
+      "thr0.2": {
+       "coverage": 0.1499,
+       "non_chord": 0.0015,
+       "polyphony": 0.567,
+       "diff": 0.1484,
+       "ratio": 100.883
+      },
+      "thr0.5": {
+       "coverage": 0.057,
+       "non_chord": 0.0004,
+       "polyphony": 0.1958,
+       "diff": 0.0566,
+       "ratio": 133.5556
+      },
+      "thr0.7": {
+       "coverage": 0.0234,
+       "non_chord": 0.0001,
+       "polyphony": 0.0743,
+       "diff": 0.0233,
+       "ratio": 164.6667
+      },
+      "notes": 219,
+      "notes_per_s": 3.1161,
+      "groups": 98,
+      "share_groups3": 0.4082,
+      "mean_group": 2.2347,
+      "note_cov": 0.5396,
+      "note_non": 0.0301,
+      "note_diff": 0.5095,
+      "chord_tone_share": 0.9361,
+      "op": {
+       "coverage": 0.0234,
+       "non_chord": 0.0001,
+       "polyphony": 0.0743,
+       "diff": 0.0233,
+       "ratio": 164.6667
+      }
+     },
+     "notes_per_s_song": 3.592,
+     "detector": {
+      "notes_per_s": 3.592,
+      "median_dur_s": 0.0129,
+      "median_dur_uncapped_s": 0.0129,
+      "poly_op": 0.2222,
+      "poly_0.5": 0.409,
+      "onset_p99": 0.555,
+      "onset_p999": 0.7342,
+      "onset_at_notes_median": 0.3338
+     }
+    }
+   },
+   "auto_route": "auto_band_guitar_plus_other",
+   "band_ratio": 0.602
+  },
+  "ycLCPLQcuuE": {
+   "side": "train",
+   "duration": 393.648,
+   "bars_total": 177,
+   "presets": {
+    "sep_v2_s0": {
+     "all": {
+      "bars": 177,
+      "seconds": 385.14,
+      "thr0.2": {
+       "coverage": 0.0205,
+       "non_chord": 0.0064,
+       "polyphony": 0.1399,
+       "diff": 0.0141,
+       "ratio": 3.1896
+      },
+      "thr0.5": {
+       "coverage": 0.015,
+       "non_chord": 0.0056,
+       "polyphony": 0.1102,
+       "diff": 0.0094,
+       "ratio": 2.6592
+      },
+      "thr0.7": {
+       "coverage": 0.0134,
+       "non_chord": 0.0051,
+       "polyphony": 0.098,
+       "diff": 0.0083,
+       "ratio": 2.6365
+      },
+      "notes": 112,
+      "notes_per_s": 0.2908,
+      "groups": 60,
+      "share_groups3": 0.2167,
+      "mean_group": 1.8667,
+      "note_cov": 0.056,
+      "note_non": 0.018,
+      "note_diff": 0.038,
+      "chord_tone_share": 0.4375,
+      "op": {
+       "coverage": 0.0134,
+       "non_chord": 0.0051,
+       "polyphony": 0.098,
+       "diff": 0.0083,
+       "ratio": 2.6365
+      }
+     },
+     "confident": {
+      "bars": 0,
+      "seconds": 0,
+      "thr0.2": {
+       "coverage": 0.0,
+       "non_chord": 0.0,
+       "polyphony": 0.0,
+       "diff": 0.0,
+       "ratio": null
+      },
+      "thr0.5": {
+       "coverage": 0.0,
+       "non_chord": 0.0,
+       "polyphony": 0.0,
+       "diff": 0.0,
+       "ratio": null
+      },
+      "thr0.7": {
+       "coverage": 0.0,
+       "non_chord": 0.0,
+       "polyphony": 0.0,
+       "diff": 0.0,
+       "ratio": null
+      },
+      "notes": 0,
+      "notes_per_s": 0.0,
+      "groups": 0,
+      "share_groups3": 0.0,
+      "mean_group": 0.0,
+      "note_cov": 0.0,
+      "note_non": 0.0,
+      "note_diff": 0.0,
+      "chord_tone_share": 0.0,
+      "op": {
+       "coverage": 0.0,
+       "non_chord": 0.0,
+       "polyphony": 0.0,
+       "diff": 0.0,
+       "ratio": null
+      }
+     },
+     "notes_per_s_song": 0.285,
+     "detector": {
+      "notes_per_s": 0.285,
+      "median_dur_s": 0.0138,
+      "median_dur_uncapped_s": 0.0138,
+      "poly_op": 0.0959,
+      "poly_0.5": 0.1078,
+      "onset_p99": 0.1626,
+      "onset_p999": 0.4103,
+      "onset_at_notes_median": 0.2507
+     }
+    },
+    "mix_v1_kong_s1": {
+     "all": {
+      "bars": 177,
+      "seconds": 385.14,
+      "thr0.2": {
+       "coverage": 0.9487,
+       "non_chord": 0.9321,
+       "polyphony": 50.1529,
+       "diff": 0.0167,
+       "ratio": 1.0179
+      },
+      "thr0.5": {
+       "coverage": 0.9366,
+       "non_chord": 0.9045,
+       "polyphony": 48.239,
+       "diff": 0.0321,
+       "ratio": 1.0355
+      },
+      "thr0.9999": {
+       "coverage": 0.5095,
+       "non_chord": 0.4589,
+       "polyphony": 17.8603,
+       "diff": 0.0506,
+       "ratio": 1.1103
+      },
+      "notes": 166,
+      "notes_per_s": 0.431,
+      "groups": 159,
+      "share_groups3": 0.0,
+      "mean_group": 1.044,
+      "note_cov": 0.1354,
+      "note_non": 0.0323,
+      "note_diff": 0.1031,
+      "chord_tone_share": 0.6205,
+      "op": {
+       "coverage": 0.5095,
+       "non_chord": 0.4589,
+       "polyphony": 17.8603,
+       "diff": 0.0506,
+       "ratio": 1.1103
+      }
+     },
+     "confident": {
+      "bars": 0,
+      "seconds": 0,
+      "thr0.2": {
+       "coverage": 0.0,
+       "non_chord": 0.0,
+       "polyphony": 0.0,
+       "diff": 0.0,
+       "ratio": null
+      },
+      "thr0.5": {
+       "coverage": 0.0,
+       "non_chord": 0.0,
+       "polyphony": 0.0,
+       "diff": 0.0,
+       "ratio": null
+      },
+      "thr0.9999": {
+       "coverage": 0.0,
+       "non_chord": 0.0,
+       "polyphony": 0.0,
+       "diff": 0.0,
+       "ratio": null
+      },
+      "notes": 0,
+      "notes_per_s": 0.0,
+      "groups": 0,
+      "share_groups3": 0.0,
+      "mean_group": 0.0,
+      "note_cov": 0.0,
+      "note_non": 0.0,
+      "note_diff": 0.0,
+      "chord_tone_share": 0.0,
+      "op": {
+       "coverage": 0.0,
+       "non_chord": 0.0,
+       "polyphony": 0.0,
+       "diff": 0.0,
+       "ratio": null
+      }
+     },
+     "notes_per_s_song": 0.422,
+     "detector": {
+      "notes_per_s": 0.422,
+      "median_dur_s": 0.0131,
+      "median_dur_uncapped_s": 0.0131,
+      "poly_op": 17.4742,
+      "poly_0.5": 47.2435,
+      "onset_p99": 0.2407,
+      "onset_p999": 0.3572,
+      "onset_at_notes_median": 0.215
+     }
+    },
+    "sep_v2_mun_s0": {
+     "all": {
+      "bars": 177,
+      "seconds": 385.14,
+      "thr0.2": {
+       "coverage": 0.0751,
+       "non_chord": 0.0157,
+       "polyphony": 0.4476,
+       "diff": 0.0594,
+       "ratio": 4.7712
+      },
+      "thr0.5": {
+       "coverage": 0.0356,
+       "non_chord": 0.0058,
+       "polyphony": 0.1796,
+       "diff": 0.0297,
+       "ratio": 6.0994
+      },
+      "thr0.7": {
+       "coverage": 0.0211,
+       "non_chord": 0.0028,
+       "polyphony": 0.0962,
+       "diff": 0.0183,
+       "ratio": 7.4254
+      },
+      "notes": 414,
+      "notes_per_s": 1.0749,
+      "groups": 313,
+      "share_groups3": 0.0735,
+      "mean_group": 1.3227,
+      "note_cov": 0.2323,
+      "note_non": 0.072,
+      "note_diff": 0.1603,
+      "chord_tone_share": 0.6159,
+      "op": {
+       "coverage": 0.0211,
+       "non_chord": 0.0028,
+       "polyphony": 0.0962,
+       "diff": 0.0183,
+       "ratio": 7.4254
+      }
+     },
+     "confident": {
+      "bars": 0,
+      "seconds": 0,
+      "thr0.2": {
+       "coverage": 0.0,
+       "non_chord": 0.0,
+       "polyphony": 0.0,
+       "diff": 0.0,
+       "ratio": null
+      },
+      "thr0.5": {
+       "coverage": 0.0,
+       "non_chord": 0.0,
+       "polyphony": 0.0,
+       "diff": 0.0,
+       "ratio": null
+      },
+      "thr0.7": {
+       "coverage": 0.0,
+       "non_chord": 0.0,
+       "polyphony": 0.0,
+       "diff": 0.0,
+       "ratio": null
+      },
+      "notes": 0,
+      "notes_per_s": 0.0,
+      "groups": 0,
+      "share_groups3": 0.0,
+      "mean_group": 0.0,
+      "note_cov": 0.0,
+      "note_non": 0.0,
+      "note_diff": 0.0,
+      "chord_tone_share": 0.0,
+      "op": {
+       "coverage": 0.0,
+       "non_chord": 0.0,
+       "polyphony": 0.0,
+       "diff": 0.0,
+       "ratio": null
+      }
+     },
+     "notes_per_s_song": 1.052,
+     "detector": {
+      "notes_per_s": 1.052,
+      "median_dur_s": 0.0118,
+      "median_dur_uncapped_s": 0.0118,
+      "poly_op": 0.0941,
+      "poly_0.5": 0.1758,
+      "onset_p99": 0.3697,
+      "onset_p999": 0.5264,
+      "onset_at_notes_median": 0.2804
+     }
+    },
+    "sep_v2_mun_moises_s0": {
+     "all": {
+      "bars": 177,
+      "seconds": 385.14,
+      "thr0.2": {
+       "coverage": 0.032,
+       "non_chord": 0.0056,
+       "polyphony": 0.1588,
+       "diff": 0.0264,
+       "ratio": 5.6805
+      },
+      "thr0.5": {
+       "coverage": 0.0149,
+       "non_chord": 0.0016,
+       "polyphony": 0.0662,
+       "diff": 0.0132,
+       "ratio": 9.2147
+      },
+      "thr0.7": {
+       "coverage": 0.0092,
+       "non_chord": 0.0007,
+       "polyphony": 0.0337,
+       "diff": 0.0085,
+       "ratio": 13.6609
+      },
+      "notes": 163,
+      "notes_per_s": 0.4232,
+      "groups": 146,
+      "share_groups3": 0.0205,
+      "mean_group": 1.1164,
+      "note_cov": 0.1185,
+      "note_non": 0.0303,
+      "note_diff": 0.0882,
+      "chord_tone_share": 0.6442,
+      "op": {
+       "coverage": 0.0092,
+       "non_chord": 0.0007,
+       "polyphony": 0.0337,
+       "diff": 0.0085,
+       "ratio": 13.6609
+      }
+     },
+     "confident": {
+      "bars": 0,
+      "seconds": 0,
+      "thr0.2": {
+       "coverage": 0.0,
+       "non_chord": 0.0,
+       "polyphony": 0.0,
+       "diff": 0.0,
+       "ratio": null
+      },
+      "thr0.5": {
+       "coverage": 0.0,
+       "non_chord": 0.0,
+       "polyphony": 0.0,
+       "diff": 0.0,
+       "ratio": null
+      },
+      "thr0.7": {
+       "coverage": 0.0,
+       "non_chord": 0.0,
+       "polyphony": 0.0,
+       "diff": 0.0,
+       "ratio": null
+      },
+      "notes": 0,
+      "notes_per_s": 0.0,
+      "groups": 0,
+      "share_groups3": 0.0,
+      "mean_group": 0.0,
+      "note_cov": 0.0,
+      "note_non": 0.0,
+      "note_diff": 0.0,
+      "chord_tone_share": 0.0,
+      "op": {
+       "coverage": 0.0,
+       "non_chord": 0.0,
+       "polyphony": 0.0,
+       "diff": 0.0,
+       "ratio": null
+      }
+     },
+     "notes_per_s_song": 0.414,
+     "detector": {
+      "notes_per_s": 0.414,
+      "median_dur_s": 0.0117,
+      "median_dur_uncapped_s": 0.0117,
+      "poly_op": 0.0329,
+      "poly_0.5": 0.0648,
+      "onset_p99": 0.2468,
+      "onset_p999": 0.4145,
+      "onset_at_notes_median": 0.2524
+     }
+    }
+   },
+   "auto_route": "auto_band_guitar_plus_other",
+   "band_ratio": 0.282
+  },
+  "uSquiIVLhrQ": {
+   "side": "train",
+   "duration": 422.069,
+   "bars_total": 214,
+   "presets": {
+    "sep_v2_s0": {
+     "all": {
+      "bars": 214,
+      "seconds": 416.64,
+      "thr0.2": {
+       "coverage": 0.015,
+       "non_chord": 0.0017,
+       "polyphony": 0.0638,
+       "diff": 0.0133,
+       "ratio": 8.8626
+      },
+      "thr0.5": {
+       "coverage": 0.0119,
+       "non_chord": 0.0013,
+       "polyphony": 0.0504,
+       "diff": 0.0106,
+       "ratio": 9.0855
+      },
+      "thr0.7": {
+       "coverage": 0.0102,
+       "non_chord": 0.0011,
+       "polyphony": 0.0432,
+       "diff": 0.009,
+       "ratio": 9.0
+      },
+      "notes": 512,
+      "notes_per_s": 1.2289,
+      "groups": 398,
+      "share_groups3": 0.0829,
+      "mean_group": 1.2864,
+      "note_cov": 0.2464,
+      "note_non": 0.053,
+      "note_diff": 0.1934,
+      "chord_tone_share": 0.7109,
+      "op": {
+       "coverage": 0.0102,
+       "non_chord": 0.0011,
+       "polyphony": 0.0432,
+       "diff": 0.009,
+       "ratio": 9.0
+      }
+     },
+     "confident": {
+      "bars": 8,
+      "seconds": 17.18,
+      "thr0.2": {
+       "coverage": 0.1203,
+       "non_chord": 0.0,
+       "polyphony": 0.4261,
+       "diff": 0.1203,
+       "ratio": null
+      },
+      "thr0.5": {
+       "coverage": 0.099,
+       "non_chord": 0.0,
+       "polyphony": 0.3492,
+       "diff": 0.099,
+       "ratio": null
+      },
+      "thr0.7": {
+       "coverage": 0.0902,
+       "non_chord": 0.0,
+       "polyphony": 0.319,
+       "diff": 0.0902,
+       "ratio": null
+      },
+      "notes": 122,
+      "notes_per_s": 7.1013,
+      "groups": 47,
+      "share_groups3": 0.5745,
+      "mean_group": 2.5957,
+      "note_cov": 0.662,
+      "note_non": 0.0135,
+      "note_diff": 0.6486,
+      "chord_tone_share": 0.9918,
+      "op": {
+       "coverage": 0.0902,
+       "non_chord": 0.0,
+       "polyphony": 0.319,
+       "diff": 0.0902,
+       "ratio": null
+      }
+     },
+     "notes_per_s_song": 1.215,
+     "detector": {
+      "notes_per_s": 1.215,
+      "median_dur_s": 0.0123,
+      "median_dur_uncapped_s": 0.0123,
+      "poly_op": 0.0427,
+      "poly_0.5": 0.0497,
+      "onset_p99": 0.3735,
+      "onset_p999": 0.6862,
+      "onset_at_notes_median": 0.291
+     }
+    },
+    "mix_v1_kong_s1": {
+     "all": {
+      "bars": 214,
+      "seconds": 416.64,
+      "thr0.2": {
+       "coverage": 1.0,
+       "non_chord": 1.0,
+       "polyphony": 55.2827,
+       "diff": 0.0,
+       "ratio": 1.0
+      },
+      "thr0.5": {
+       "coverage": 1.0,
+       "non_chord": 0.9992,
+       "polyphony": 54.7725,
+       "diff": 0.0008,
+       "ratio": 1.0008
+      },
+      "thr0.9999": {
+       "coverage": 0.8608,
+       "non_chord": 0.8444,
+       "polyphony": 38.9015,
+       "diff": 0.0163,
+       "ratio": 1.0193
+      },
+      "notes": 624,
+      "notes_per_s": 1.4977,
+      "groups": 508,
+      "share_groups3": 0.063,
+      "mean_group": 1.2283,
+      "note_cov": 0.2932,
+      "note_non": 0.0593,
+      "note_diff": 0.2339,
+      "chord_tone_share": 0.7276,
+      "op": {
+       "coverage": 0.8608,
+       "non_chord": 0.8444,
+       "polyphony": 38.9015,
+       "diff": 0.0163,
+       "ratio": 1.0193
+      }
+     },
+     "confident": {
+      "bars": 8,
+      "seconds": 17.18,
+      "thr0.2": {
+       "coverage": 1.0,
+       "non_chord": 1.0,
+       "polyphony": 52.8248,
+       "diff": 0.0,
+       "ratio": 1.0
+      },
+      "thr0.5": {
+       "coverage": 1.0,
+       "non_chord": 0.9977,
+       "polyphony": 49.8504,
+       "diff": 0.0023,
+       "ratio": 1.0023
+      },
+      "thr0.9999": {
+       "coverage": 0.648,
+       "non_chord": 0.2872,
+       "polyphony": 11.8172,
+       "diff": 0.3608,
+       "ratio": 2.2562
+      },
+      "notes": 128,
+      "notes_per_s": 7.4505,
+      "groups": 52,
+      "share_groups3": 0.4808,
+      "mean_group": 2.4615,
+      "note_cov": 0.7454,
+      "note_non": 0.0135,
+      "note_diff": 0.732,
+      "chord_tone_share": 0.9922,
+      "op": {
+       "coverage": 0.648,
+       "non_chord": 0.2872,
+       "polyphony": 11.8172,
+       "diff": 0.3608,
+       "ratio": 2.2562
+      }
+     },
+     "notes_per_s_song": 1.478,
+     "detector": {
+      "notes_per_s": 1.478,
+      "median_dur_s": 0.2913,
+      "median_dur_uncapped_s": 0.2913,
+      "poly_op": 38.401,
+      "poly_0.5": 54.3633,
+      "onset_p99": 0.3469,
+      "onset_p999": 0.5163,
+      "onset_at_notes_median": 0.2497
+     }
+    },
+    "sep_v2_mun_s0": {
+     "all": {
+      "bars": 214,
+      "seconds": 416.64,
+      "thr0.2": {
+       "coverage": 0.0814,
+       "non_chord": 0.0091,
+       "polyphony": 0.3428,
+       "diff": 0.0722,
+       "ratio": 8.9072
+      },
+      "thr0.5": {
+       "coverage": 0.0282,
+       "non_chord": 0.0031,
+       "polyphony": 0.1149,
+       "diff": 0.025,
+       "ratio": 8.9923
+      },
+      "thr0.7": {
+       "coverage": 0.0117,
+       "non_chord": 0.0011,
+       "polyphony": 0.0458,
+       "diff": 0.0106,
+       "ratio": 10.3138
+      },
+      "notes": 1011,
+      "notes_per_s": 2.4266,
+      "groups": 745,
+      "share_groups3": 0.0846,
+      "mean_group": 1.357,
+      "note_cov": 0.3792,
+      "note_non": 0.0772,
+      "note_diff": 0.3021,
+      "chord_tone_share": 0.7557,
+      "op": {
+       "coverage": 0.0117,
+       "non_chord": 0.0011,
+       "polyphony": 0.0458,
+       "diff": 0.0106,
+       "ratio": 10.3138
+      }
+     },
+     "confident": {
+      "bars": 8,
+      "seconds": 17.18,
+      "thr0.2": {
+       "coverage": 0.2965,
+       "non_chord": 0.0001,
+       "polyphony": 0.9802,
+       "diff": 0.2963,
+       "ratio": 2292.0
+      },
+      "thr0.5": {
+       "coverage": 0.1284,
+       "non_chord": 0.0,
+       "polyphony": 0.4022,
+       "diff": 0.1284,
+       "ratio": null
+      },
+      "thr0.7": {
+       "coverage": 0.0679,
+       "non_chord": 0.0,
+       "polyphony": 0.2037,
+       "diff": 0.0679,
+       "ratio": null
+      },
+      "notes": 161,
+      "notes_per_s": 9.3714,
+      "groups": 60,
+      "share_groups3": 0.6,
+      "mean_group": 2.6833,
+      "note_cov": 0.7031,
+      "note_non": 0.0135,
+      "note_diff": 0.6897,
+      "chord_tone_share": 0.9938,
+      "op": {
+       "coverage": 0.0679,
+       "non_chord": 0.0,
+       "polyphony": 0.2037,
+       "diff": 0.0679,
+       "ratio": null
+      }
+     },
+     "notes_per_s_song": 2.395,
+     "detector": {
+      "notes_per_s": 2.395,
+      "median_dur_s": 0.0113,
+      "median_dur_uncapped_s": 0.0113,
+      "poly_op": 0.0452,
+      "poly_0.5": 0.1135,
+      "onset_p99": 0.5244,
+      "onset_p999": 0.6653,
+      "onset_at_notes_median": 0.3186
+     }
+    },
+    "sep_v2_mun_moises_s0": {
+     "all": {
+      "bars": 214,
+      "seconds": 416.64,
+      "thr0.2": {
+       "coverage": 0.085,
+       "non_chord": 0.0083,
+       "polyphony": 0.351,
+       "diff": 0.0767,
+       "ratio": 10.261
+      },
+      "thr0.5": {
+       "coverage": 0.0335,
+       "non_chord": 0.0026,
+       "polyphony": 0.1281,
+       "diff": 0.0309,
+       "ratio": 13.0405
+      },
+      "thr0.7": {
+       "coverage": 0.0127,
+       "non_chord": 0.0009,
+       "polyphony": 0.0473,
+       "diff": 0.0118,
+       "ratio": 14.3133
+      },
+      "notes": 661,
+      "notes_per_s": 1.5865,
+      "groups": 481,
+      "share_groups3": 0.1123,
+      "mean_group": 1.3742,
+      "note_cov": 0.2751,
+      "note_non": 0.0497,
+      "note_diff": 0.2254,
+      "chord_tone_share": 0.7685,
+      "op": {
+       "coverage": 0.0127,
+       "non_chord": 0.0009,
+       "polyphony": 0.0473,
+       "diff": 0.0118,
+       "ratio": 14.3133
+      }
+     },
+     "confident": {
+      "bars": 8,
+      "seconds": 17.18,
+      "thr0.2": {
+       "coverage": 0.3477,
+       "non_chord": 0.0001,
+       "polyphony": 1.3044,
+       "diff": 0.3476,
+       "ratio": 5376.0
+      },
+      "thr0.5": {
+       "coverage": 0.1865,
+       "non_chord": 0.0,
+       "polyphony": 0.6286,
+       "diff": 0.1865,
+       "ratio": null
+      },
+      "thr0.7": {
+       "coverage": 0.1067,
+       "non_chord": 0.0,
+       "polyphony": 0.3417,
+       "diff": 0.1067,
+       "ratio": null
+      },
+      "notes": 163,
+      "notes_per_s": 9.4878,
+      "groups": 60,
+      "share_groups3": 0.6333,
+      "mean_group": 2.7167,
+      "note_cov": 0.7454,
+      "note_non": 0.0137,
+      "note_diff": 0.7317,
+      "chord_tone_share": 0.9939,
+      "op": {
+       "coverage": 0.1067,
+       "non_chord": 0.0,
+       "polyphony": 0.3417,
+       "diff": 0.1067,
+       "ratio": null
+      }
+     },
+     "notes_per_s_song": 1.566,
+     "detector": {
+      "notes_per_s": 1.566,
+      "median_dur_s": 0.012,
+      "median_dur_uncapped_s": 0.012,
+      "poly_op": 0.0467,
+      "poly_0.5": 0.1264,
+      "onset_p99": 0.4183,
+      "onset_p999": 0.7134,
+      "onset_at_notes_median": 0.2877
+     }
+    }
+   },
+   "auto_route": "auto_band_guitar_plus_other",
+   "band_ratio": 0.427
+  },
+  "4rYcyh2GOrk": {
+   "side": "train",
+   "duration": 520.406,
+   "bars_total": 231,
+   "presets": {
+    "sep_v2_s0": {
+     "all": {
+      "bars": 231,
+      "seconds": 516.8,
+      "thr0.2": {
+       "coverage": 0.0636,
+       "non_chord": 0.0112,
+       "polyphony": 0.3365,
+       "diff": 0.0523,
+       "ratio": 5.6681
+      },
+      "thr0.5": {
+       "coverage": 0.0493,
+       "non_chord": 0.0087,
+       "polyphony": 0.2579,
+       "diff": 0.0406,
+       "ratio": 5.6785
+      },
+      "thr0.7": {
+       "coverage": 0.0424,
+       "non_chord": 0.0075,
+       "polyphony": 0.2201,
+       "diff": 0.0349,
+       "ratio": 5.6561
+      },
+      "notes": 691,
+      "notes_per_s": 1.3371,
+      "groups": 491,
+      "share_groups3": 0.1202,
+      "mean_group": 1.4073,
+      "note_cov": 0.2961,
+      "note_non": 0.104,
+      "note_diff": 0.1921,
+      "chord_tone_share": 0.5818,
+      "op": {
+       "coverage": 0.0424,
+       "non_chord": 0.0075,
+       "polyphony": 0.2201,
+       "diff": 0.0349,
+       "ratio": 5.6561
+      }
+     },
+     "confident": {
+      "bars": 0,
+      "seconds": 0,
+      "thr0.2": {
+       "coverage": 0.0,
+       "non_chord": 0.0,
+       "polyphony": 0.0,
+       "diff": 0.0,
+       "ratio": null
+      },
+      "thr0.5": {
+       "coverage": 0.0,
+       "non_chord": 0.0,
+       "polyphony": 0.0,
+       "diff": 0.0,
+       "ratio": null
+      },
+      "thr0.7": {
+       "coverage": 0.0,
+       "non_chord": 0.0,
+       "polyphony": 0.0,
+       "diff": 0.0,
+       "ratio": null
+      },
+      "notes": 0,
+      "notes_per_s": 0.0,
+      "groups": 0,
+      "share_groups3": 0.0,
+      "mean_group": 0.0,
+      "note_cov": 0.0,
+      "note_non": 0.0,
+      "note_diff": 0.0,
+      "chord_tone_share": 0.0,
+      "op": {
+       "coverage": 0.0,
+       "non_chord": 0.0,
+       "polyphony": 0.0,
+       "diff": 0.0,
+       "ratio": null
+      }
+     },
+     "notes_per_s_song": 1.33,
+     "detector": {
+      "notes_per_s": 1.33,
+      "median_dur_s": 0.0125,
+      "median_dur_uncapped_s": 0.0125,
+      "poly_op": 0.2186,
+      "poly_0.5": 0.2561,
+      "onset_p99": 0.3799,
+      "onset_p999": 0.4978,
+      "onset_at_notes_median": 0.2843
+     }
+    },
+    "mix_v1_kong_s1": {
+     "all": {
+      "bars": 231,
+      "seconds": 516.8,
+      "thr0.2": {
+       "coverage": 0.9019,
+       "non_chord": 0.7887,
+       "polyphony": 39.5693,
+       "diff": 0.1132,
+       "ratio": 1.1435
+      },
+      "thr0.5": {
+       "coverage": 0.8302,
+       "non_chord": 0.7102,
+       "polyphony": 35.4146,
+       "diff": 0.12,
+       "ratio": 1.169
+      },
+      "thr0.9999": {
+       "coverage": 0.2539,
+       "non_chord": 0.2215,
+       "polyphony": 7.8862,
+       "diff": 0.0324,
+       "ratio": 1.1463
+      },
+      "notes": 331,
+      "notes_per_s": 0.6405,
+      "groups": 301,
+      "share_groups3": 0.0166,
+      "mean_group": 1.0997,
+      "note_cov": 0.2036,
+      "note_non": 0.046,
+      "note_diff": 0.1576,
+      "chord_tone_share": 0.6767,
+      "op": {
+       "coverage": 0.2539,
+       "non_chord": 0.2215,
+       "polyphony": 7.8862,
+       "diff": 0.0324,
+       "ratio": 1.1463
+      }
+     },
+     "confident": {
+      "bars": 0,
+      "seconds": 0,
+      "thr0.2": {
+       "coverage": 0.0,
+       "non_chord": 0.0,
+       "polyphony": 0.0,
+       "diff": 0.0,
+       "ratio": null
+      },
+      "thr0.5": {
+       "coverage": 0.0,
+       "non_chord": 0.0,
+       "polyphony": 0.0,
+       "diff": 0.0,
+       "ratio": null
+      },
+      "thr0.9999": {
+       "coverage": 0.0,
+       "non_chord": 0.0,
+       "polyphony": 0.0,
+       "diff": 0.0,
+       "ratio": null
+      },
+      "notes": 0,
+      "notes_per_s": 0.0,
+      "groups": 0,
+      "share_groups3": 0.0,
+      "mean_group": 0.0,
+      "note_cov": 0.0,
+      "note_non": 0.0,
+      "note_diff": 0.0,
+      "chord_tone_share": 0.0,
+      "op": {
+       "coverage": 0.0,
+       "non_chord": 0.0,
+       "polyphony": 0.0,
+       "diff": 0.0,
+       "ratio": null
+      }
+     },
+     "notes_per_s_song": 0.636,
+     "detector": {
+      "notes_per_s": 0.636,
+      "median_dur_s": 0.0109,
+      "median_dur_uncapped_s": 0.0109,
+      "poly_op": 7.8315,
+      "poly_0.5": 35.194,
+      "onset_p99": 0.2288,
+      "onset_p999": 0.3176,
+      "onset_at_notes_median": 0.2009
+     }
+    },
+    "sep_v2_mun_s0": {
+     "all": {
+      "bars": 231,
+      "seconds": 516.8,
+      "thr0.2": {
+       "coverage": 0.1391,
+       "non_chord": 0.0248,
+       "polyphony": 0.7818,
+       "diff": 0.1142,
+       "ratio": 5.6
+      },
+      "thr0.5": {
+       "coverage": 0.0651,
+       "non_chord": 0.0108,
+       "polyphony": 0.3201,
+       "diff": 0.0542,
+       "ratio": 6.0054
+      },
+      "thr0.7": {
+       "coverage": 0.0286,
+       "non_chord": 0.0061,
+       "polyphony": 0.1442,
+       "diff": 0.0225,
+       "ratio": 4.6911
+      },
+      "notes": 1015,
+      "notes_per_s": 1.964,
+      "groups": 709,
+      "share_groups3": 0.1298,
+      "mean_group": 1.4316,
+      "note_cov": 0.3742,
+      "note_non": 0.1277,
+      "note_diff": 0.2465,
+      "chord_tone_share": 0.6187,
+      "op": {
+       "coverage": 0.0286,
+       "non_chord": 0.0061,
+       "polyphony": 0.1442,
+       "diff": 0.0225,
+       "ratio": 4.6911
+      }
+     },
+     "confident": {
+      "bars": 0,
+      "seconds": 0,
+      "thr0.2": {
+       "coverage": 0.0,
+       "non_chord": 0.0,
+       "polyphony": 0.0,
+       "diff": 0.0,
+       "ratio": null
+      },
+      "thr0.5": {
+       "coverage": 0.0,
+       "non_chord": 0.0,
+       "polyphony": 0.0,
+       "diff": 0.0,
+       "ratio": null
+      },
+      "thr0.7": {
+       "coverage": 0.0,
+       "non_chord": 0.0,
+       "polyphony": 0.0,
+       "diff": 0.0,
+       "ratio": null
+      },
+      "notes": 0,
+      "notes_per_s": 0.0,
+      "groups": 0,
+      "share_groups3": 0.0,
+      "mean_group": 0.0,
+      "note_cov": 0.0,
+      "note_non": 0.0,
+      "note_diff": 0.0,
+      "chord_tone_share": 0.0,
+      "op": {
+       "coverage": 0.0,
+       "non_chord": 0.0,
+       "polyphony": 0.0,
+       "diff": 0.0,
+       "ratio": null
+      }
+     },
+     "notes_per_s_song": 1.95,
+     "detector": {
+      "notes_per_s": 1.95,
+      "median_dur_s": 0.0111,
+      "median_dur_uncapped_s": 0.0111,
+      "poly_op": 0.1432,
+      "poly_0.5": 0.3179,
+      "onset_p99": 0.4225,
+      "onset_p999": 0.5512,
+      "onset_at_notes_median": 0.302
+     }
+    },
+    "sep_v2_mun_moises_s0": {
+     "all": {
+      "bars": 231,
+      "seconds": 516.8,
+      "thr0.2": {
+       "coverage": 0.0512,
+       "non_chord": 0.007,
+       "polyphony": 0.2351,
+       "diff": 0.0441,
+       "ratio": 7.2624
+      },
+      "thr0.5": {
+       "coverage": 0.0138,
+       "non_chord": 0.0013,
+       "polyphony": 0.0538,
+       "diff": 0.0125,
+       "ratio": 10.9623
+      },
+      "thr0.7": {
+       "coverage": 0.0041,
+       "non_chord": 0.0003,
+       "polyphony": 0.0151,
+       "diff": 0.0038,
+       "ratio": 13.7609
+      },
+      "notes": 460,
+      "notes_per_s": 0.8901,
+      "groups": 329,
+      "share_groups3": 0.1185,
+      "mean_group": 1.3982,
+      "note_cov": 0.2473,
+      "note_non": 0.065,
+      "note_diff": 0.1823,
+      "chord_tone_share": 0.6696,
+      "op": {
+       "coverage": 0.0041,
+       "non_chord": 0.0003,
+       "polyphony": 0.0151,
+       "diff": 0.0038,
+       "ratio": 13.7609
+      }
+     },
+     "confident": {
+      "bars": 0,
+      "seconds": 0,
+      "thr0.2": {
+       "coverage": 0.0,
+       "non_chord": 0.0,
+       "polyphony": 0.0,
+       "diff": 0.0,
+       "ratio": null
+      },
+      "thr0.5": {
+       "coverage": 0.0,
+       "non_chord": 0.0,
+       "polyphony": 0.0,
+       "diff": 0.0,
+       "ratio": null
+      },
+      "thr0.7": {
+       "coverage": 0.0,
+       "non_chord": 0.0,
+       "polyphony": 0.0,
+       "diff": 0.0,
+       "ratio": null
+      },
+      "notes": 0,
+      "notes_per_s": 0.0,
+      "groups": 0,
+      "share_groups3": 0.0,
+      "mean_group": 0.0,
+      "note_cov": 0.0,
+      "note_non": 0.0,
+      "note_diff": 0.0,
+      "chord_tone_share": 0.0,
+      "op": {
+       "coverage": 0.0,
+       "non_chord": 0.0,
+       "polyphony": 0.0,
+       "diff": 0.0,
+       "ratio": null
+      }
+     },
+     "notes_per_s_song": 0.886,
+     "detector": {
+      "notes_per_s": 0.886,
+      "median_dur_s": 0.0104,
+      "median_dur_uncapped_s": 0.0104,
+      "poly_op": 0.015,
+      "poly_0.5": 0.0534,
+      "onset_p99": 0.2774,
+      "onset_p999": 0.4108,
+      "onset_at_notes_median": 0.2391
+     }
+    }
+   },
+   "auto_route": "auto_band_guitar_plus_other",
+   "band_ratio": 0.467
+  },
+  "PDLFoKwTtk4": {
+   "side": "train",
+   "duration": 524.701,
+   "bars_total": 145,
+   "presets": {
+    "sep_v2_s0": {
+     "all": {
+      "bars": 145,
+      "seconds": 505.82,
+      "thr0.2": {
+       "coverage": 0.0379,
+       "non_chord": 0.0079,
+       "polyphony": 0.2064,
+       "diff": 0.03,
+       "ratio": 4.8076
+      },
+      "thr0.5": {
+       "coverage": 0.0323,
+       "non_chord": 0.0066,
+       "polyphony": 0.1751,
+       "diff": 0.0257,
+       "ratio": 4.8675
+      },
+      "thr0.7": {
+       "coverage": 0.0292,
+       "non_chord": 0.0059,
+       "polyphony": 0.1565,
+       "diff": 0.0233,
+       "ratio": 4.9633
+      },
+      "notes": 1264,
+      "notes_per_s": 2.4989,
+      "groups": 885,
+      "share_groups3": 0.1401,
+      "mean_group": 1.4282,
+      "note_cov": 0.6179,
+      "note_non": 0.1782,
+      "note_diff": 0.4397,
+      "chord_tone_share": 0.6519,
+      "op": {
+       "coverage": 0.0292,
+       "non_chord": 0.0059,
+       "polyphony": 0.1565,
+       "diff": 0.0233,
+       "ratio": 4.9633
+      }
+     },
+     "confident": {
+      "bars": 8,
+      "seconds": 25.1,
+      "thr0.2": {
+       "coverage": 0.0269,
+       "non_chord": 0.0056,
+       "polyphony": 0.1406,
+       "diff": 0.0213,
+       "ratio": 4.7847
+      },
+      "thr0.5": {
+       "coverage": 0.0226,
+       "non_chord": 0.0048,
+       "polyphony": 0.1183,
+       "diff": 0.0177,
+       "ratio": 4.6735
+      },
+      "thr0.7": {
+       "coverage": 0.0192,
+       "non_chord": 0.0043,
+       "polyphony": 0.1032,
+       "diff": 0.0149,
+       "ratio": 4.4235
+      },
+      "notes": 50,
+      "notes_per_s": 1.992,
+      "groups": 37,
+      "share_groups3": 0.1351,
+      "mean_group": 1.3514,
+      "note_cov": 0.7243,
+      "note_non": 0.1232,
+      "note_diff": 0.6011,
+      "chord_tone_share": 0.7,
+      "op": {
+       "coverage": 0.0192,
+       "non_chord": 0.0043,
+       "polyphony": 0.1032,
+       "diff": 0.0149,
+       "ratio": 4.4235
+      }
+     },
+     "notes_per_s_song": 2.432,
+     "detector": {
+      "notes_per_s": 2.432,
+      "median_dur_s": 0.0143,
+      "median_dur_uncapped_s": 0.0143,
+      "poly_op": 0.152,
+      "poly_0.5": 0.1702,
+      "onset_p99": 0.4986,
+      "onset_p999": 0.6831,
+      "onset_at_notes_median": 0.3425
+     }
+    },
+    "mix_v1_kong_s1": {
+     "all": {
+      "bars": 145,
+      "seconds": 505.82,
+      "thr0.2": {
+       "coverage": 0.8165,
+       "non_chord": 0.6251,
+       "polyphony": 30.304,
+       "diff": 0.1914,
+       "ratio": 1.3062
+      },
+      "thr0.5": {
+       "coverage": 0.7468,
+       "non_chord": 0.561,
+       "polyphony": 26.7571,
+       "diff": 0.1859,
+       "ratio": 1.3313
+      },
+      "thr0.9999": {
+       "coverage": 0.2494,
+       "non_chord": 0.241,
+       "polyphony": 11.8304,
+       "diff": 0.0084,
+       "ratio": 1.035
+      },
+      "notes": 1375,
+      "notes_per_s": 2.7184,
+      "groups": 932,
+      "share_groups3": 0.1373,
+      "mean_group": 1.4753,
+      "note_cov": 0.6499,
+      "note_non": 0.1906,
+      "note_diff": 0.4593,
+      "chord_tone_share": 0.6611,
+      "op": {
+       "coverage": 0.2494,
+       "non_chord": 0.241,
+       "polyphony": 11.8304,
+       "diff": 0.0084,
+       "ratio": 1.035
+      }
+     },
+     "confident": {
+      "bars": 8,
+      "seconds": 25.1,
+      "thr0.2": {
+       "coverage": 0.8935,
+       "non_chord": 0.6503,
+       "polyphony": 33.3968,
+       "diff": 0.2432,
+       "ratio": 1.374
+      },
+      "thr0.5": {
+       "coverage": 0.8705,
+       "non_chord": 0.6036,
+       "polyphony": 30.3271,
+       "diff": 0.2669,
+       "ratio": 1.4421
+      },
+      "thr0.9999": {
+       "coverage": 0.1598,
+       "non_chord": 0.1487,
+       "polyphony": 7.7753,
+       "diff": 0.0111,
+       "ratio": 1.0744
+      },
+      "notes": 60,
+      "notes_per_s": 2.3904,
+      "groups": 40,
+      "share_groups3": 0.15,
+      "mean_group": 1.5,
+      "note_cov": 0.711,
+      "note_non": 0.1866,
+      "note_diff": 0.5244,
+      "chord_tone_share": 0.6833,
+      "op": {
+       "coverage": 0.1598,
+       "non_chord": 0.1487,
+       "polyphony": 7.7753,
+       "diff": 0.0111,
+       "ratio": 1.0744
+      }
+     },
+     "notes_per_s_song": 2.659,
+     "detector": {
+      "notes_per_s": 2.659,
+      "median_dur_s": 0.0117,
+      "median_dur_uncapped_s": 0.0117,
+      "poly_op": 11.4045,
+      "poly_0.5": 25.9747,
+      "onset_p99": 0.4583,
+      "onset_p999": 0.6609,
+      "onset_at_notes_median": 0.3008
+     }
+    },
+    "sep_v2_mun_s0": {
+     "all": {
+      "bars": 145,
+      "seconds": 505.82,
+      "thr0.2": {
+       "coverage": 0.1332,
+       "non_chord": 0.0204,
+       "polyphony": 0.6961,
+       "diff": 0.1128,
+       "ratio": 6.5403
+      },
+      "thr0.5": {
+       "coverage": 0.0648,
+       "non_chord": 0.0102,
+       "polyphony": 0.3343,
+       "diff": 0.0546,
+       "ratio": 6.3536
+      },
+      "thr0.7": {
+       "coverage": 0.0364,
+       "non_chord": 0.0056,
+       "polyphony": 0.1802,
+       "diff": 0.0308,
+       "ratio": 6.5339
+      },
+      "notes": 1327,
+      "notes_per_s": 2.6235,
+      "groups": 888,
+      "share_groups3": 0.1532,
+      "mean_group": 1.4944,
+      "note_cov": 0.6549,
+      "note_non": 0.1838,
+      "note_diff": 0.4711,
+      "chord_tone_share": 0.6692,
+      "op": {
+       "coverage": 0.0364,
+       "non_chord": 0.0056,
+       "polyphony": 0.1802,
+       "diff": 0.0308,
+       "ratio": 6.5339
+      }
+     },
+     "confident": {
+      "bars": 8,
+      "seconds": 25.1,
+      "thr0.2": {
+       "coverage": 0.1733,
+       "non_chord": 0.0133,
+       "polyphony": 0.7673,
+       "diff": 0.16,
+       "ratio": 13.0416
+      },
+      "thr0.5": {
+       "coverage": 0.0633,
+       "non_chord": 0.0063,
+       "polyphony": 0.292,
+       "diff": 0.057,
+       "ratio": 9.9983
+      },
+      "thr0.7": {
+       "coverage": 0.0356,
+       "non_chord": 0.0036,
+       "polyphony": 0.1697,
+       "diff": 0.032,
+       "ratio": 9.7842
+      },
+      "notes": 58,
+      "notes_per_s": 2.3108,
+      "groups": 42,
+      "share_groups3": 0.0952,
+      "mean_group": 1.381,
+      "note_cov": 0.6876,
+      "note_non": 0.1547,
+      "note_diff": 0.533,
+      "chord_tone_share": 0.7241,
+      "op": {
+       "coverage": 0.0356,
+       "non_chord": 0.0036,
+       "polyphony": 0.1697,
+       "diff": 0.032,
+       "ratio": 9.7842
+      }
+     },
+     "notes_per_s_song": 2.569,
+     "detector": {
+      "notes_per_s": 2.569,
+      "median_dur_s": 0.0127,
+      "median_dur_uncapped_s": 0.0127,
+      "poly_op": 0.1829,
+      "poly_0.5": 0.3332,
+      "onset_p99": 0.4966,
+      "onset_p999": 0.6941,
+      "onset_at_notes_median": 0.3281
+     }
+    },
+    "sep_v2_mun_moises_s0": {
+     "all": {
+      "bars": 145,
+      "seconds": 505.82,
+      "thr0.2": {
+       "coverage": 0.1393,
+       "non_chord": 0.0236,
+       "polyphony": 0.7343,
+       "diff": 0.1157,
+       "ratio": 5.894
+      },
+      "thr0.5": {
+       "coverage": 0.0674,
+       "non_chord": 0.012,
+       "polyphony": 0.3511,
+       "diff": 0.0554,
+       "ratio": 5.6282
+      },
+      "thr0.7": {
+       "coverage": 0.0377,
+       "non_chord": 0.0066,
+       "polyphony": 0.1929,
+       "diff": 0.0311,
+       "ratio": 5.7199
+      },
+      "notes": 1461,
+      "notes_per_s": 2.8884,
+      "groups": 905,
+      "share_groups3": 0.1812,
+      "mean_group": 1.6144,
+      "note_cov": 0.6776,
+      "note_non": 0.1916,
+      "note_diff": 0.486,
+      "chord_tone_share": 0.6742,
+      "op": {
+       "coverage": 0.0377,
+       "non_chord": 0.0066,
+       "polyphony": 0.1929,
+       "diff": 0.0311,
+       "ratio": 5.7199
+      }
+     },
+     "confident": {
+      "bars": 8,
+      "seconds": 25.1,
+      "thr0.2": {
+       "coverage": 0.1451,
+       "non_chord": 0.0159,
+       "polyphony": 0.7247,
+       "diff": 0.1292,
+       "ratio": 9.137
+      },
+      "thr0.5": {
+       "coverage": 0.0885,
+       "non_chord": 0.0093,
+       "polyphony": 0.4096,
+       "diff": 0.0793,
+       "ratio": 9.5706
+      },
+      "thr0.7": {
+       "coverage": 0.0464,
+       "non_chord": 0.0056,
+       "polyphony": 0.2255,
+       "diff": 0.0408,
+       "ratio": 8.2618
+      },
+      "notes": 62,
+      "notes_per_s": 2.4701,
+      "groups": 37,
+      "share_groups3": 0.1892,
+      "mean_group": 1.6757,
+      "note_cov": 0.7477,
+      "note_non": 0.1363,
+      "note_diff": 0.6113,
+      "chord_tone_share": 0.7581,
+      "op": {
+       "coverage": 0.0464,
+       "non_chord": 0.0056,
+       "polyphony": 0.2255,
+       "diff": 0.0408,
+       "ratio": 8.2618
+      }
+     },
+     "notes_per_s_song": 2.805,
+     "detector": {
+      "notes_per_s": 2.805,
+      "median_dur_s": 0.0148,
+      "median_dur_uncapped_s": 0.0148,
+      "poly_op": 0.1882,
+      "poly_0.5": 0.3434,
+      "onset_p99": 0.5139,
+      "onset_p999": 0.7656,
+      "onset_at_notes_median": 0.345
+     }
+    }
+   },
+   "auto_route": "auto_band_guitar_plus_other",
+   "band_ratio": 1.247
+  }
+ },
+ "summary": {
+  "sep_v2_s0": {
+   "all.recordings": 12,
+   "all.thr0.2.coverage": {
+    "mean": 0.0463,
+    "ci95": [
+     0.0307,
+     0.0622
+    ],
+    "min": 0.0042,
+    "max": 0.0865
+   },
+   "all.thr0.2.non_chord": {
+    "mean": 0.0076,
+    "ci95": [
+     0.005,
+     0.0104
+    ],
+    "min": 0.0,
+    "max": 0.0158
+   },
+   "all.thr0.2.diff": {
+    "mean": 0.0387,
+    "ci95": [
+     0.0252,
+     0.0524
+    ],
+    "min": 0.0042,
+    "max": 0.0708
+   },
+   "all.thr0.2.polyphony": {
+    "mean": 0.2309,
+    "ci95": [
+     0.1517,
+     0.317
+    ],
+    "min": 0.0125,
+    "max": 0.5281
+   },
+   "all.thr0.5.coverage": {
+    "mean": 0.038,
+    "ci95": [
+     0.0244,
+     0.0518
+    ],
+    "min": 0.0029,
+    "max": 0.0752
+   },
+   "all.thr0.5.non_chord": {
+    "mean": 0.0063,
+    "ci95": [
+     0.0041,
+     0.0089
+    ],
+    "min": 0.0,
+    "max": 0.0145
+   },
+   "all.thr0.5.diff": {
+    "mean": 0.0316,
+    "ci95": [
+     0.02,
+     0.0436
+    ],
+    "min": 0.0029,
+    "max": 0.0607
+   },
+   "all.thr0.5.polyphony": {
+    "mean": 0.1902,
+    "ci95": [
+     0.1214,
+     0.2669
+    ],
+    "min": 0.0087,
+    "max": 0.4635
+   },
+   "all.op.coverage": {
+    "mean": 0.0337,
+    "ci95": [
+     0.0213,
+     0.0465
+    ],
+    "min": 0.0022,
+    "max": 0.0684
+   },
+   "all.op.non_chord": {
+    "mean": 0.0056,
+    "ci95": [
+     0.0035,
+     0.008
+    ],
+    "min": 0.0,
+    "max": 0.0137
+   },
+   "all.op.diff": {
+    "mean": 0.028,
+    "ci95": [
+     0.0175,
+     0.0389
+    ],
+    "min": 0.0022,
+    "max": 0.0556
+   },
+   "all.op.polyphony": {
+    "mean": 0.168,
+    "ci95": [
+     0.1051,
+     0.2386
+    ],
+    "min": 0.0067,
+    "max": 0.423
+   },
+   "all.notes_per_s": {
+    "mean": 2.0385,
+    "ci95": [
+     1.2101,
+     3.0022
+    ]
+   },
+   "all.share_groups3": {
+    "mean": 0.131,
+    "ci95": [
+     0.0812,
+     0.1836
+    ]
+   },
+   "all.note_cov": {
+    "mean": 0.3944,
+    "ci95": [
+     0.2614,
+     0.5298
+    ]
+   },
+   "all.note_non": {
+    "mean": 0.1191,
+    "ci95": [
+     0.0777,
+     0.1622
+    ]
+   },
+   "all.note_diff": {
+    "mean": 0.2753,
+    "ci95": [
+     0.1797,
+     0.374
+    ]
+   },
+   "all.chord_tone_share": {
+    "mean": 0.6171,
+    "ci95": [
+     0.5591,
+     0.6712
+    ]
+   },
+   "confident.recordings": 6,
+   "confident.thr0.2.coverage": {
+    "mean": 0.0524,
+    "ci95": [
+     0.0215,
+     0.0847
+    ],
+    "min": 0.0,
+    "max": 0.1203
+   },
+   "confident.thr0.2.non_chord": {
+    "mean": 0.0048,
+    "ci95": [
+     0.0004,
+     0.0115
+    ],
+    "min": 0.0,
+    "max": 0.021
+   },
+   "confident.thr0.2.diff": {
+    "mean": 0.0476,
+    "ci95": [
+     0.0176,
+     0.0807
+    ],
+    "min": 0.0,
+    "max": 0.1203
+   },
+   "confident.thr0.2.polyphony": {
+    "mean": 0.2324,
+    "ci95": [
+     0.0945,
+     0.3703
+    ],
+    "min": 0.0,
+    "max": 0.4811
+   },
+   "confident.thr0.5.coverage": {
+    "mean": 0.0412,
+    "ci95": [
+     0.0156,
+     0.0688
+    ],
+    "min": 0.0,
+    "max": 0.099
+   },
+   "confident.thr0.5.non_chord": {
+    "mean": 0.0045,
+    "ci95": [
+     0.0004,
+     0.011
+    ],
+    "min": 0.0,
+    "max": 0.0202
+   },
+   "confident.thr0.5.diff": {
+    "mean": 0.0366,
+    "ci95": [
+     0.0129,
+     0.0652
+    ],
+    "min": 0.0,
+    "max": 0.099
+   },
+   "confident.thr0.5.polyphony": {
+    "mean": 0.188,
+    "ci95": [
+     0.0677,
+     0.3082
+    ],
+    "min": 0.0,
+    "max": 0.4091
+   },
+   "confident.op.coverage": {
+    "mean": 0.0355,
+    "ci95": [
+     0.012,
+     0.0615
+    ],
+    "min": 0.0,
+    "max": 0.0902
+   },
+   "confident.op.non_chord": {
+    "mean": 0.0042,
+    "ci95": [
+     0.0004,
+     0.0103
+    ],
+    "min": 0.0,
+    "max": 0.0189
+   },
+   "confident.op.diff": {
+    "mean": 0.0313,
+    "ci95": [
+     0.01,
+     0.0566
+    ],
+    "min": 0.0,
+    "max": 0.0902
+   },
+   "confident.op.polyphony": {
+    "mean": 0.1661,
+    "ci95": [
+     0.0552,
+     0.2787
+    ],
+    "min": 0.0,
+    "max": 0.375
+   },
+   "confident.notes_per_s": {
+    "mean": 2.9852,
+    "ci95": [
+     0.5967,
+     5.3611
+    ]
+   },
+   "confident.share_groups3": {
+    "mean": 0.2697,
+    "ci95": [
+     0.0549,
+     0.4944
+    ]
+   },
+   "confident.note_cov": {
+    "mean": 0.482,
+    "ci95": [
+     0.2176,
+     0.7617
+    ]
+   },
+   "confident.note_non": {
+    "mean": 0.1205,
+    "ci95": [
+     0.0082,
+     0.3028
+    ]
+   },
+   "confident.note_diff": {
+    "mean": 0.3615,
+    "ci95": [
+     0.1793,
+     0.535
+    ]
+   },
+   "confident.chord_tone_share": {
+    "mean": 0.6839,
+    "ci95": [
+     0.3865,
+     0.8996
+    ]
+   },
+   "detector.notes_per_s": {
+    "mean": 1.8964,
+    "ci95": [
+     1.1723,
+     2.7366
+    ],
+    "median": 1.7255
+   },
+   "detector.median_dur_s": {
+    "mean": 0.0214,
+    "ci95": [
+     0.0123,
+     0.0346
+    ],
+    "median": 0.013
+   },
+   "detector.median_dur_uncapped_s": {
+    "mean": 0.0214,
+    "ci95": [
+     0.0123,
+     0.0346
+    ],
+    "median": 0.013
+   },
+   "detector.poly_op": {
+    "mean": 0.1645,
+    "ci95": [
+     0.1023,
+     0.2347
+    ],
+    "median": 0.1376
+   },
+   "detector.poly_0.5": {
+    "mean": 0.1865,
+    "ci95": [
+     0.1184,
+     0.2626
+    ],
+    "median": 0.1587
+   },
+   "detector.onset_p99": {
+    "mean": 0.3754,
+    "ci95": [
+     0.2868,
+     0.4574
+    ],
+    "median": 0.3929
+   },
+   "detector.onset_p999": {
+    "mean": 0.5434,
+    "ci95": [
+     0.4635,
+     0.6247
+    ],
+    "median": 0.5538
+   },
+   "detector.onset_at_notes_median": {
+    "mean": 0.2987,
+    "ci95": [
+     0.2707,
+     0.3282
+    ],
+    "median": 0.2943
+   }
+  },
+  "mix_v1_kong_s1": {
+   "all.recordings": 12,
+   "all.thr0.2.coverage": {
+    "mean": 0.901,
+    "ci95": [
+     0.8547,
+     0.9442
+    ],
+    "min": 0.7434,
+    "max": 1.0
+   },
+   "all.thr0.2.non_chord": {
+    "mean": 0.8083,
+    "ci95": [
+     0.6913,
+     0.8978
+    ],
+    "min": 0.3175,
+    "max": 1.0
+   },
+   "all.thr0.2.diff": {
+    "mean": 0.0927,
+    "ci95": [
+     0.04,
+     0.169
+    ],
+    "min": 0.0,
+    "max": 0.4259
+   },
+   "all.thr0.2.polyphony": {
+    "mean": 41.4373,
+    "ci95": [
+     34.7729,
+     47.2344
+    ],
+    "min": 14.0708,
+    "max": 55.2827
+   },
+   "all.thr0.5.coverage": {
+    "mean": 0.8549,
+    "ci95": [
+     0.7887,
+     0.9153
+    ],
+    "min": 0.6081,
+    "max": 1.0
+   },
+   "all.thr0.5.non_chord": {
+    "mean": 0.7581,
+    "ci95": [
+     0.6324,
+     0.8621
+    ],
+    "min": 0.2343,
+    "max": 0.9992
+   },
+   "all.thr0.5.diff": {
+    "mean": 0.0969,
+    "ci95": [
+     0.0476,
+     0.1621
+    ],
+    "min": 0.0008,
+    "max": 0.3738
+   },
+   "all.thr0.5.polyphony": {
+    "mean": 38.4307,
+    "ci95": [
+     31.1379,
+     45.079
+    ],
+    "min": 10.6721,
+    "max": 54.7725
+   },
+   "all.op.coverage": {
+    "mean": 0.346,
+    "ci95": [
+     0.215,
+     0.4841
+    ],
+    "min": 0.0018,
+    "max": 0.8608
+   },
+   "all.op.non_chord": {
+    "mean": 0.305,
+    "ci95": [
+     0.18,
+     0.4398
+    ],
+    "min": 0.002,
+    "max": 0.8444
+   },
+   "all.op.diff": {
+    "mean": 0.041,
+    "ci95": [
+     0.0255,
+     0.0576
+    ],
+    "min": -0.0002,
+    "max": 0.093
+   },
+   "all.op.polyphony": {
+    "mean": 12.2981,
+    "ci95": [
+     6.9062,
+     18.4744
+    ],
+    "min": 0.0236,
+    "max": 38.9015
+   },
+   "all.notes_per_s": {
+    "mean": 2.3101,
+    "ci95": [
+     1.293,
+     3.4635
+    ]
+   },
+   "all.share_groups3": {
+    "mean": 0.0798,
+    "ci95": [
+     0.0327,
+     0.1403
+    ]
+   },
+   "all.note_cov": {
+    "mean": 0.4408,
+    "ci95": [
+     0.2943,
+     0.5905
+    ]
+   },
+   "all.note_non": {
+    "mean": 0.128,
+    "ci95": [
+     0.081,
+     0.1798
+    ]
+   },
+   "all.note_diff": {
+    "mean": 0.3128,
+    "ci95": [
+     0.2079,
+     0.4212
+    ]
+   },
+   "all.chord_tone_share": {
+    "mean": 0.6368,
+    "ci95": [
+     0.5934,
+     0.6773
+    ]
+   },
+   "confident.recordings": 6,
+   "confident.thr0.2.coverage": {
+    "mean": 0.8655,
+    "ci95": [
+     0.7569,
+     0.9742
+    ],
+    "min": 0.6538,
+    "max": 1.0
+   },
+   "confident.thr0.2.non_chord": {
+    "mean": 0.6912,
+    "ci95": [
+     0.4531,
+     0.907
+    ],
+    "min": 0.1797,
+    "max": 1.0
+   },
+   "confident.thr0.2.diff": {
+    "mean": 0.1743,
+    "ci95": [
+     0.053,
+     0.3245
+    ],
+    "min": 0.0,
+    "max": 0.5147
+   },
+   "confident.thr0.2.polyphony": {
+    "mean": 34.3889,
+    "ci95": [
+     21.7407,
+     46.5639
+    ],
+    "min": 5.4091,
+    "max": 54.8897
+   },
+   "confident.thr0.5.coverage": {
+    "mean": 0.8151,
+    "ci95": [
+     0.6796,
+     0.9464
+    ],
+    "min": 0.5871,
+    "max": 1.0
+   },
+   "confident.thr0.5.non_chord": {
+    "mean": 0.6214,
+    "ci95": [
+     0.3812,
+     0.8549
+    ],
+    "min": 0.0745,
+    "max": 0.9977
+   },
+   "confident.thr0.5.diff": {
+    "mean": 0.1937,
+    "ci95": [
+     0.0589,
+     0.3512
+    ],
+    "min": 0.0023,
+    "max": 0.5126
+   },
+   "confident.thr0.5.polyphony": {
+    "mean": 30.9054,
+    "ci95": [
+     17.4825,
+     44.3225
+    ],
+    "min": 3.0189,
+    "max": 53.4779
+   },
+   "confident.op.coverage": {
+    "mean": 0.2498,
+    "ci95": [
+     0.0533,
+     0.4558
+    ],
+    "min": 0.0,
+    "max": 0.648
+   },
+   "confident.op.non_chord": {
+    "mean": 0.1686,
+    "ci95": [
+     0.0407,
+     0.3367
+    ],
+    "min": 0.0,
+    "max": 0.5281
+   },
+   "confident.op.diff": {
+    "mean": 0.0812,
+    "ci95": [
+     0.0111,
+     0.1933
+    ],
+    "min": 0.0,
+    "max": 0.3608
+   },
+   "confident.op.polyphony": {
+    "mean": 6.3071,
+    "ci95": [
+     1.5653,
+     11.9813
+    ],
+    "min": 0.0,
+    "max": 17.4317
+   },
+   "confident.notes_per_s": {
+    "mean": 3.0686,
+    "ci95": [
+     0.8333,
+     5.305
+    ]
+   },
+   "confident.share_groups3": {
+    "mean": 0.2152,
+    "ci95": [
+     0.0398,
+     0.3957
+    ]
+   },
+   "confident.note_cov": {
+    "mean": 0.5434,
+    "ci95": [
+     0.2798,
+     0.7852
+    ]
+   },
+   "confident.note_non": {
+    "mean": 0.1349,
+    "ci95": [
+     0.012,
+     0.3136
+    ]
+   },
+   "confident.note_diff": {
+    "mean": 0.4085,
+    "ci95": [
+     0.2194,
+     0.5785
+    ]
+   },
+   "confident.chord_tone_share": {
+    "mean": 0.6848,
+    "ci95": [
+     0.3904,
+     0.9017
+    ]
+   },
+   "detector.notes_per_s": {
+    "mean": 2.157,
+    "ci95": [
+     1.2345,
+     3.2411
+    ],
+    "median": 1.746
+   },
+   "detector.median_dur_s": {
+    "mean": 0.0719,
+    "ci95": [
+     0.0118,
+     0.1423
+    ],
+    "median": 0.0123
+   },
+   "detector.median_dur_uncapped_s": {
+    "mean": 0.0719,
+    "ci95": [
+     0.0118,
+     0.1423
+    ],
+    "median": 0.0123
+   },
+   "detector.poly_op": {
+    "mean": 12.0313,
+    "ci95": [
+     6.6941,
+     18.0863
+    ],
+    "median": 11.4435
+   },
+   "detector.poly_0.5": {
+    "mean": 36.9194,
+    "ci95": [
+     29.8532,
+     43.6436
+    ],
+    "median": 37.7434
+   },
+   "detector.onset_p99": {
+    "mean": 0.3435,
+    "ci95": [
+     0.2717,
+     0.4198
+    ],
+    "median": 0.3458
+   },
+   "detector.onset_p999": {
+    "mean": 0.4705,
+    "ci95": [
+     0.3768,
+     0.5682
+    ],
+    "median": 0.4808
+   },
+   "detector.onset_at_notes_median": {
+    "mean": 0.2502,
+    "ci95": [
+     0.2232,
+     0.2793
+    ],
+    "median": 0.2476
+   }
+  },
+  "sep_v2_mun_s0": {
+   "all.recordings": 12,
+   "all.thr0.2.coverage": {
+    "mean": 0.1358,
+    "ci95": [
+     0.1044,
+     0.1642
+    ],
+    "min": 0.0253,
+    "max": 0.2212
+   },
+   "all.thr0.2.non_chord": {
+    "mean": 0.0211,
+    "ci95": [
+     0.0156,
+     0.0262
+    ],
+    "min": 0.0013,
+    "max": 0.0383
+   },
+   "all.thr0.2.diff": {
+    "mean": 0.1147,
+    "ci95": [
+     0.0876,
+     0.1402
+    ],
+    "min": 0.0239,
+    "max": 0.1972
+   },
+   "all.thr0.2.polyphony": {
+    "mean": 0.6763,
+    "ci95": [
+     0.5197,
+     0.8254
+    ],
+    "min": 0.1103,
+    "max": 1.0858
+   },
+   "all.thr0.5.coverage": {
+    "mean": 0.0616,
+    "ci95": [
+     0.0459,
+     0.0763
+    ],
+    "min": 0.0122,
+    "max": 0.1132
+   },
+   "all.thr0.5.non_chord": {
+    "mean": 0.0092,
+    "ci95": [
+     0.0066,
+     0.0117
+    ],
+    "min": 0.0003,
+    "max": 0.0161
+   },
+   "all.thr0.5.diff": {
+    "mean": 0.0523,
+    "ci95": [
+     0.0391,
+     0.0654
+    ],
+    "min": 0.0119,
+    "max": 0.1016
+   },
+   "all.thr0.5.polyphony": {
+    "mean": 0.2917,
+    "ci95": [
+     0.217,
+     0.3629
+    ],
+    "min": 0.0498,
+    "max": 0.5126
+   },
+   "all.op.coverage": {
+    "mean": 0.0314,
+    "ci95": [
+     0.0235,
+     0.0391
+    ],
+    "min": 0.0084,
+    "max": 0.06
+   },
+   "all.op.non_chord": {
+    "mean": 0.0046,
+    "ci95": [
+     0.0032,
+     0.0059
+    ],
+    "min": 0.0,
+    "max": 0.0076
+   },
+   "all.op.diff": {
+    "mean": 0.0268,
+    "ci95": [
+     0.02,
+     0.0337
+    ],
+    "min": 0.0084,
+    "max": 0.0539
+   },
+   "all.op.polyphony": {
+    "mean": 0.1441,
+    "ci95": [
+     0.1054,
+     0.1807
+    ],
+    "min": 0.0293,
+    "max": 0.2639
+   },
+   "all.notes_per_s": {
+    "mean": 3.1754,
+    "ci95": [
+     2.0137,
+     4.49
+    ]
+   },
+   "all.share_groups3": {
+    "mean": 0.1576,
+    "ci95": [
+     0.0876,
+     0.246
+    ]
+   },
+   "all.note_cov": {
+    "mean": 0.5208,
+    "ci95": [
+     0.3728,
+     0.6638
+    ]
+   },
+   "all.note_non": {
+    "mean": 0.1618,
+    "ci95": [
+     0.1126,
+     0.2124
+    ]
+   },
+   "all.note_diff": {
+    "mean": 0.359,
+    "ci95": [
+     0.2578,
+     0.4619
+    ]
+   },
+   "all.chord_tone_share": {
+    "mean": 0.6424,
+    "ci95": [
+     0.5969,
+     0.6823
+    ]
+   },
+   "confident.recordings": 6,
+   "confident.thr0.2.coverage": {
+    "mean": 0.1739,
+    "ci95": [
+     0.0951,
+     0.2434
+    ],
+    "min": 0.0,
+    "max": 0.2965
+   },
+   "confident.thr0.2.non_chord": {
+    "mean": 0.0113,
+    "ci95": [
+     0.0013,
+     0.026
+    ],
+    "min": 0.0,
+    "max": 0.0463
+   },
+   "confident.thr0.2.diff": {
+    "mean": 0.1626,
+    "ci95": [
+     0.0863,
+     0.2303
+    ],
+    "min": 0.0,
+    "max": 0.2963
+   },
+   "confident.thr0.2.polyphony": {
+    "mean": 0.6989,
+    "ci95": [
+     0.3514,
+     1.0105
+    ],
+    "min": 0.0,
+    "max": 1.3182
+   },
+   "confident.thr0.5.coverage": {
+    "mean": 0.0674,
+    "ci95": [
+     0.0349,
+     0.0996
+    ],
+    "min": 0.0,
+    "max": 0.1284
+   },
+   "confident.thr0.5.non_chord": {
+    "mean": 0.005,
+    "ci95": [
+     0.0003,
+     0.0121
+    ],
+    "min": 0.0,
+    "max": 0.0219
+   },
+   "confident.thr0.5.diff": {
+    "mean": 0.0625,
+    "ci95": [
+     0.0311,
+     0.0944
+    ],
+    "min": 0.0,
+    "max": 0.1284
+   },
+   "confident.thr0.5.polyphony": {
+    "mean": 0.2624,
+    "ci95": [
+     0.1252,
+     0.4022
+    ],
+    "min": 0.0,
+    "max": 0.5303
+   },
+   "confident.op.coverage": {
+    "mean": 0.0357,
+    "ci95": [
+     0.0151,
+     0.0563
+    ],
+    "min": 0.0,
+    "max": 0.0679
+   },
+   "confident.op.non_chord": {
+    "mean": 0.0031,
+    "ci95": [
+     0.0001,
+     0.008
+    ],
+    "min": 0.0,
+    "max": 0.0147
+   },
+   "confident.op.diff": {
+    "mean": 0.0326,
+    "ci95": [
+     0.0143,
+     0.0509
+    ],
+    "min": 0.0,
+    "max": 0.0679
+   },
+   "confident.op.polyphony": {
+    "mean": 0.1411,
+    "ci95": [
+     0.0571,
+     0.2318
+    ],
+    "min": 0.0,
+    "max": 0.3295
+   },
+   "confident.notes_per_s": {
+    "mean": 4.3142,
+    "ci95": [
+     1.7038,
+     6.9246
+    ]
+   },
+   "confident.share_groups3": {
+    "mean": 0.3216,
+    "ci95": [
+     0.1099,
+     0.5526
+    ]
+   },
+   "confident.note_cov": {
+    "mean": 0.6276,
+    "ci95": [
+     0.3464,
+     0.836
+    ]
+   },
+   "confident.note_non": {
+    "mean": 0.1474,
+    "ci95": [
+     0.028,
+     0.3248
+    ]
+   },
+   "confident.note_diff": {
+    "mean": 0.4802,
+    "ci95": [
+     0.2778,
+     0.6274
+    ]
+   },
+   "confident.chord_tone_share": {
+    "mean": 0.6853,
+    "ci95": [
+     0.3929,
+     0.8921
+    ]
+   },
+   "detector.notes_per_s": {
+    "mean": 2.9788,
+    "ci95": [
+     1.9151,
+     4.2024
+    ],
+    "median": 2.3495
+   },
+   "detector.median_dur_s": {
+    "mean": 0.0117,
+    "ci95": [
+     0.0109,
+     0.0125
+    ],
+    "median": 0.0115
+   },
+   "detector.median_dur_uncapped_s": {
+    "mean": 0.0117,
+    "ci95": [
+     0.0109,
+     0.0125
+    ],
+    "median": 0.0115
+   },
+   "detector.poly_op": {
+    "mean": 0.1557,
+    "ci95": [
+     0.1083,
+     0.2055
+    ],
+    "median": 0.1507
+   },
+   "detector.poly_0.5": {
+    "mean": 0.301,
+    "ci95": [
+     0.2186,
+     0.3821
+    ],
+    "median": 0.3117
+   },
+   "detector.onset_p99": {
+    "mean": 0.4619,
+    "ci95": [
+     0.3849,
+     0.5362
+    ],
+    "median": 0.4667
+   },
+   "detector.onset_p999": {
+    "mean": 0.6095,
+    "ci95": [
+     0.5367,
+     0.6814
+    ],
+    "median": 0.6172
+   },
+   "detector.onset_at_notes_median": {
+    "mean": 0.3218,
+    "ci95": [
+     0.2972,
+     0.3485
+    ],
+    "median": 0.313
+   }
+  },
+  "sep_v2_mun_moises_s0": {
+   "all.recordings": 12,
+   "all.thr0.2.coverage": {
+    "mean": 0.135,
+    "ci95": [
+     0.0847,
+     0.1888
+    ],
+    "min": 0.0167,
+    "max": 0.3188
+   },
+   "all.thr0.2.non_chord": {
+    "mean": 0.0195,
+    "ci95": [
+     0.0129,
+     0.0265
+    ],
+    "min": 0.0017,
+    "max": 0.0423
+   },
+   "all.thr0.2.diff": {
+    "mean": 0.1155,
+    "ci95": [
+     0.0713,
+     0.164
+    ],
+    "min": 0.015,
+    "max": 0.289
+   },
+   "all.thr0.2.polyphony": {
+    "mean": 0.6584,
+    "ci95": [
+     0.4224,
+     0.9164
+    ],
+    "min": 0.0915,
+    "max": 1.5538
+   },
+   "all.thr0.5.coverage": {
+    "mean": 0.0633,
+    "ci95": [
+     0.0375,
+     0.0923
+    ],
+    "min": 0.0042,
+    "max": 0.1658
+   },
+   "all.thr0.5.non_chord": {
+    "mean": 0.0083,
+    "ci95": [
+     0.0048,
+     0.0121
+    ],
+    "min": 0.0008,
+    "max": 0.0207
+   },
+   "all.thr0.5.diff": {
+    "mean": 0.055,
+    "ci95": [
+     0.0321,
+     0.0807
+    ],
+    "min": 0.0031,
+    "max": 0.1513
+   },
+   "all.thr0.5.polyphony": {
+    "mean": 0.2869,
+    "ci95": [
+     0.1707,
+     0.4156
+    ],
+    "min": 0.0233,
+    "max": 0.7327
+   },
+   "all.op.coverage": {
+    "mean": 0.034,
+    "ci95": [
+     0.0191,
+     0.0507
+    ],
+    "min": 0.0005,
+    "max": 0.0932
+   },
+   "all.op.non_chord": {
+    "mean": 0.0042,
+    "ci95": [
+     0.0022,
+     0.0063
+    ],
+    "min": 0.0001,
+    "max": 0.0111
+   },
+   "all.op.diff": {
+    "mean": 0.0298,
+    "ci95": [
+     0.0167,
+     0.045
+    ],
+    "min": 0.0004,
+    "max": 0.0857
+   },
+   "all.op.polyphony": {
+    "mean": 0.1479,
+    "ci95": [
+     0.0828,
+     0.22
+    ],
+    "min": 0.0025,
+    "max": 0.3859
+   },
+   "all.notes_per_s": {
+    "mean": 2.5572,
+    "ci95": [
+     1.4394,
+     3.8413
+    ]
+   },
+   "all.share_groups3": {
+    "mean": 0.1493,
+    "ci95": [
+     0.0931,
+     0.2131
+    ]
+   },
+   "all.note_cov": {
+    "mean": 0.4434,
+    "ci95": [
+     0.2942,
+     0.5948
+    ]
+   },
+   "all.note_non": {
+    "mean": 0.1319,
+    "ci95": [
+     0.0808,
+     0.1888
+    ]
+   },
+   "all.note_diff": {
+    "mean": 0.3115,
+    "ci95": [
+     0.2088,
+     0.4176
+    ]
+   },
+   "all.chord_tone_share": {
+    "mean": 0.6522,
+    "ci95": [
+     0.6034,
+     0.6967
+    ]
+   },
+   "confident.recordings": 6,
+   "confident.thr0.2.coverage": {
+    "mean": 0.1763,
+    "ci95": [
+     0.0922,
+     0.2582
+    ],
+    "min": 0.0,
+    "max": 0.3477
+   },
+   "confident.thr0.2.non_chord": {
+    "mean": 0.0109,
+    "ci95": [
+     0.0007,
+     0.0258
+    ],
+    "min": 0.0,
+    "max": 0.0455
+   },
+   "confident.thr0.2.diff": {
+    "mean": 0.1654,
+    "ci95": [
+     0.0827,
+     0.2509
+    ],
+    "min": 0.0,
+    "max": 0.3476
+   },
+   "confident.thr0.2.polyphony": {
+    "mean": 0.7317,
+    "ci95": [
+     0.3935,
+     1.0588
+    ],
+    "min": 0.0,
+    "max": 1.3044
+   },
+   "confident.thr0.5.coverage": {
+    "mean": 0.085,
+    "ci95": [
+     0.0419,
+     0.1319
+    ],
+    "min": 0.0,
+    "max": 0.1865
+   },
+   "confident.thr0.5.non_chord": {
+    "mean": 0.0056,
+    "ci95": [
+     0.0001,
+     0.0136
+    ],
+    "min": 0.0,
+    "max": 0.024
+   },
+   "confident.thr0.5.diff": {
+    "mean": 0.0793,
+    "ci95": [
+     0.0383,
+     0.1283
+    ],
+    "min": 0.0,
+    "max": 0.1865
+   },
+   "confident.thr0.5.polyphony": {
+    "mean": 0.3312,
+    "ci95": [
+     0.1661,
+     0.4924
+    ],
+    "min": 0.0,
+    "max": 0.6286
+   },
+   "confident.op.coverage": {
+    "mean": 0.0443,
+    "ci95": [
+     0.0215,
+     0.0721
+    ],
+    "min": 0.0,
+    "max": 0.1067
+   },
+   "confident.op.non_chord": {
+    "mean": 0.0037,
+    "ci95": [
+     0.0,
+     0.0093
+    ],
+    "min": 0.0,
+    "max": 0.0168
+   },
+   "confident.op.diff": {
+    "mean": 0.0405,
+    "ci95": [
+     0.0188,
+     0.0701
+    ],
+    "min": 0.0,
+    "max": 0.1067
+   },
+   "confident.op.polyphony": {
+    "mean": 0.1767,
+    "ci95": [
+     0.0788,
+     0.273
+    ],
+    "min": 0.0,
+    "max": 0.3417
+   },
+   "confident.notes_per_s": {
+    "mean": 3.9369,
+    "ci95": [
+     1.1375,
+     6.6878
+    ]
+   },
+   "confident.share_groups3": {
+    "mean": 0.2885,
+    "ci95": [
+     0.0996,
+     0.4773
+    ]
+   },
+   "confident.note_cov": {
+    "mean": 0.5636,
+    "ci95": [
+     0.283,
+     0.807
+    ]
+   },
+   "confident.note_non": {
+    "mean": 0.1272,
+    "ci95": [
+     0.0146,
+     0.3074
+    ]
+   },
+   "confident.note_diff": {
+    "mean": 0.4364,
+    "ci95": [
+     0.2404,
+     0.6062
+    ]
+   },
+   "confident.chord_tone_share": {
+    "mean": 0.7027,
+    "ci95": [
+     0.4031,
+     0.9105
+    ]
+   },
+   "detector.notes_per_s": {
+    "mean": 2.3887,
+    "ci95": [
+     1.3916,
+     3.564
+    ],
+    "median": 1.8225
+   },
+   "detector.median_dur_s": {
+    "mean": 0.0159,
+    "ci95": [
+     0.0112,
+     0.0243
+    ],
+    "median": 0.0119
+   },
+   "detector.median_dur_uncapped_s": {
+    "mean": 0.0159,
+    "ci95": [
+     0.0112,
+     0.0243
+    ],
+    "median": 0.0119
+   },
+   "detector.poly_op": {
+    "mean": 0.143,
+    "ci95": [
+     0.0808,
+     0.2121
+    ],
+    "median": 0.1354
+   },
+   "detector.poly_0.5": {
+    "mean": 0.2777,
+    "ci95": [
+     0.1664,
+     0.3992
+    ],
+    "median": 0.281
+   },
+   "detector.onset_p99": {
+    "mean": 0.4014,
+    "ci95": [
+     0.3045,
+     0.4969
+    ],
+    "median": 0.4015
+   },
+   "detector.onset_p999": {
+    "mean": 0.572,
+    "ci95": [
+     0.4747,
+     0.6723
+    ],
+    "median": 0.6199
+   },
+   "detector.onset_at_notes_median": {
+    "mean": 0.3129,
+    "ci95": [
+     0.2791,
+     0.3484
+    ],
+    "median": 0.3107
+   }
+  }
+ },
+ "primary": {
+  "sep_v2_s0": 0.2753,
+  "mix_v1_kong_s1": 0.3128,
+  "sep_v2_mun_s0": 0.359,
+  "sep_v2_mun_moises_s0": 0.3115
+ },
+ "paired_vs_sep_v2_s0": {
+  "mix_v1_kong_s1": {
+   "mean": 0.0375,
+   "ci95": [
+    0.007,
+    0.0735
+   ],
+   "wins": 8,
+   "n": 12
+  },
+  "sep_v2_mun_s0": {
+   "mean": 0.0837,
+   "ci95": [
+    0.044,
+    0.1321
+   ],
+   "wins": 11,
+   "n": 12
+  },
+  "sep_v2_mun_moises_s0": {
+   "mean": 0.0362,
+   "ci95": [
+    0.0087,
+    0.0664
+   ],
+   "wins": 7,
+   "n": 12
+  }
+ },
+ "candidate": "sep_v2_mun_moises_s0",
+ "paired_candidate": {
+  "sep_v2_s0": {
+   "note_diff": {
+    "mean": 0.0362,
+    "ci95": [
+     0.0087,
+     0.0664
+    ],
+    "better": 7,
+    "worse": 5,
+    "n": 12
+   },
+   "notes_per_s": {
+    "mean": 0.5186,
+    "ci95": [
+     0.1033,
+     1.0078
+    ],
+    "better": 8,
+    "worse": 3,
+    "n": 12
+   },
+   "share_groups3": {
+    "mean": 0.0184,
+    "ci95": [
+     -0.0324,
+     0.0611
+    ],
+    "better": 9,
+    "worse": 3,
+    "n": 12
+   },
+   "detector.notes_per_s": {
+    "mean": 0.4923,
+    "ci95": [
+     0.0972,
+     0.9535
+    ],
+    "higher": 8,
+    "lower": 3,
+    "n": 12
+   },
+   "detector.median_dur_uncapped_s": {
+    "mean": -0.0055,
+    "ci95": [
+     -0.0144,
+     -0.0006
+    ],
+    "higher": 2,
+    "lower": 10,
+    "n": 12
+   },
+   "detector.poly_op": {
+    "mean": -0.0215,
+    "ci95": [
+     -0.075,
+     0.0276
+    ],
+    "higher": 6,
+    "lower": 6,
+    "n": 12
+   },
+   "detector.onset_p99": {
+    "mean": 0.026,
+    "ci95": [
+     -0.0112,
+     0.0609
+    ],
+    "higher": 8,
+    "lower": 4,
+    "n": 12
+   }
+  },
+  "mix_v1_kong_s1": {
+   "note_diff": {
+    "mean": -0.0014,
+    "ci95": [
+     -0.0204,
+     0.0199
+    ],
+    "better": 5,
+    "worse": 7,
+    "n": 12
+   },
+   "notes_per_s": {
+    "mean": 0.247,
+    "ci95": [
+     0.0445,
+     0.508
+    ],
+    "better": 9,
+    "worse": 3,
+    "n": 12
+   },
+   "share_groups3": {
+    "mean": 0.0696,
+    "ci95": [
+     0.032,
+     0.1119
+    ],
+    "better": 11,
+    "worse": 1,
+    "n": 12
+   },
+   "detector.notes_per_s": {
+    "mean": 0.2318,
+    "ci95": [
+     0.0402,
+     0.4898
+    ],
+    "higher": 9,
+    "lower": 3,
+    "n": 12
+   },
+   "detector.median_dur_uncapped_s": {
+    "mean": -0.056,
+    "ci95": [
+     -0.1266,
+     0.0006
+    ],
+    "higher": 4,
+    "lower": 8,
+    "n": 12
+   },
+   "detector.poly_op": {
+    "mean": -11.8882,
+    "ci95": [
+     -17.9329,
+     -6.4929
+    ],
+    "higher": 2,
+    "lower": 10,
+    "n": 12
+   },
+   "detector.onset_p99": {
+    "mean": 0.0578,
+    "ci95": [
+     0.0297,
+     0.0881
+    ],
+    "higher": 11,
+    "lower": 1,
+    "n": 12
+   }
+  },
+  "sep_v2_mun_s0": {
+   "note_diff": {
+    "mean": -0.0475,
+    "ci95": [
+     -0.0748,
+     -0.0232
+    ],
+    "better": 1,
+    "worse": 11,
+    "n": 12
+   },
+   "notes_per_s": {
+    "mean": -0.6182,
+    "ci95": [
+     -0.8966,
+     -0.3488
+    ],
+    "better": 1,
+    "worse": 11,
+    "n": 12
+   },
+   "share_groups3": {
+    "mean": -0.0083,
+    "ci95": [
+     -0.0542,
+     0.038
+    ],
+    "better": 5,
+    "worse": 7,
+    "n": 12
+   },
+   "detector.notes_per_s": {
+    "mean": -0.5901,
+    "ci95": [
+     -0.8507,
+     -0.33
+    ],
+    "higher": 1,
+    "lower": 11,
+    "n": 12
+   },
+   "detector.median_dur_uncapped_s": {
+    "mean": 0.0043,
+    "ci95": [
+     0.0002,
+     0.0119
+    ],
+    "higher": 7,
+    "lower": 4,
+    "n": 12
+   },
+   "detector.poly_op": {
+    "mean": -0.0127,
+    "ci95": [
+     -0.0484,
+     0.0229
+    ],
+    "higher": 6,
+    "lower": 6,
+    "n": 12
+   },
+   "detector.onset_p99": {
+    "mean": -0.0605,
+    "ci95": [
+     -0.0918,
+     -0.0258
+    ],
+    "higher": 2,
+    "lower": 10,
+    "n": 12
+   }
+  }
+ },
+ "tied": [
+  "sep_v2_mun_s0"
+ ],
+ "chosen": "sep_v2_mun_s0",
+ "note": "non-test recordings only (split.json dev/train); label-free agreement between chord model and detector"
+}

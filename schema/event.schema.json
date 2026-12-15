@@ -1,0 +1,223 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "FingeringEvent",
+  "description": "One spoken fingering mention from a guitar tutorial (proposal Table 3). A mention may fill only some fields.",
+  "type": "object",
+  "required": [
+    "video_id",
+    "event_id",
+    "utterance_start",
+    "utterance_end",
+    "text"
+  ],
+  "properties": {
+    "video_id": {
+      "type": "string"
+    },
+    "event_id": {
+      "type": "string",
+      "description": "e.g. '<video_id>-e0042'"
+    },
+    "utterance_start": {
+      "type": "number",
+      "description": "Seconds; start of the speech span naming the position"
+    },
+    "utterance_end": {
+      "type": "number"
+    },
+    "text": {
+      "type": "string",
+      "description": "Transcript span the event was extracted from"
+    },
+    "string": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 6,
+      "description": "1 = high E, 6 = low E"
+    },
+    "fret": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 24,
+      "description": "As spoken (capo-relative if the teacher counts from the capo); 0 = open"
+    },
+    "finger": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "index",
+        "middle",
+        "ring",
+        "pinky",
+        "thumb",
+        null
+      ]
+    },
+    "technique": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "pick",
+        "hammer-on",
+        "pull-off",
+        "slide",
+        "bend",
+        "vibrato",
+        "mute",
+        null
+      ]
+    },
+    "chord": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "e.g. 'Am7'"
+        },
+        "shape": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "e.g. 'E-shape barre at 5'"
+        }
+      },
+      "required": [
+        "name"
+      ]
+    },
+    "reference": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "explicit",
+            "relative"
+          ]
+        },
+        "antecedent": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "event_id this one is resolved against"
+        }
+      },
+      "required": [
+        "kind"
+      ]
+    },
+    "out_of_schema": {
+      "type": "boolean",
+      "default": false,
+      "description": "Strumming patterns, rhythm counts, etc. Counted, not scored."
+    },
+    "played_time": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Seconds; when the teacher plays it (gold or grounded)"
+    },
+    "verified": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "description": "Grounding output: pitch check passed"
+    },
+    "source": {
+      "type": "string",
+      "description": "gold | prelabel | rules | zeroshot | fewshot | fewshot_ctx[-model]"
+    },
+    "string_form": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "named",
+        "ordinal",
+        "bare_e",
+        "top_bottom",
+        null
+      ],
+      "description": "How the string was named; drives candidate readings (see docs/EDGE_CASES.md)"
+    },
+    "context": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "capo": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "tuning": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "description": "Capo/tuning in force at utterance time (null = not said)"
+    },
+    "candidates": {
+      "type": "array",
+      "description": "Plausible readings, best prior first; grounding picks one",
+      "items": {
+        "type": "object",
+        "required": [
+          "string",
+          "fret_abs",
+          "midi",
+          "prior"
+        ],
+        "properties": {
+          "string": {
+            "type": "integer"
+          },
+          "fret_abs": {
+            "type": "integer"
+          },
+          "midi": {
+            "type": "integer"
+          },
+          "prior": {
+            "type": "number"
+          },
+          "why": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "grounded": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "Grounding output: chosen reading (string, fret_abs, midi) or chord share, with score"
+    }
+  },
+  "additionalProperties": false
+}

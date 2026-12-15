@@ -1,0 +1,127 @@
+{
+ "detector": "kong",
+ "fingering": "playing_model",
+ "beats": "beat_this",
+ "chords": "chord_model",
+ "paths_note": "Paths are relative to the repo root. Model weights, audio and the beats venv are never committed; they are read from the sibling worktrees named here (chord model and arrangement models: this worktree's models/, gitignored).",
+ "playing_model_dir": "../gta-model/models/playing_model_r5",
+ "listening_model_run": "../gta-listen/models/listening/export/r6",
+ "listening_model_runs": {
+  "r6": "../gta-listen/models/listening/export/r6",
+  "r2-s0": "../gta-listen/models/listening/r2-s0"
+ },
+ "listening_model_runs_note": "Named listening-model runs selectable with --listening-run NAME (build_samples.py, transcribe.py) or load_config(listening_run=NAME); listening_model_run is the default (round 6: the r6 export, onset .93 / frame .2, MIDI 33-88).",
+ "listening_model_code": "../gta-listen/src/tutortab",
+ "beats_python": [
+  ".venv-beats/bin/python",
+  "../gta-app/.venv-beats/bin/python"
+ ],
+ "audio_dirs": [
+  "data/audio",
+  "../gta-features/data/audio"
+ ],
+ "download_dir": "data/audio",
+ "out_dir": "app/transcriptions",
+ "yt_dlp": "/Users/mmv5513/Documents/GitHub/Guitar-Transcript-App/.venv/bin/yt-dlp",
+ "chord_model_run": "models/chords/c8-s1",
+ "arrange_dir": "models/arrange",
+ "listening_model_operating_points": {
+  "r6": {
+   "onset_thr": 0.9,
+   "frame_thr": 0.2,
+   "lead_conf_thr": 0.0,
+   "rule": "round 6 (scripts/operating_point_round6.py): onset x lead_conf_thr swept end to end on 13 dev lessons (grade A/B, split_v2 dev); highest mean-over-lessons end-to-end F1, ties within .005 -> higher recall; mean F1 0.4355 [0.3047, 0.5584]. Overrides the export's thresholds.json (onset .93) in this pipeline only; gta-listen is unchanged."
+  }
+ },
+ "detector_input": "auto",
+ "beats_input": "mix",
+ "tuning_normalize": true,
+ "detector_input_note": "Note-detector front end: mix | guitar_stem | guitar_plus_other (Demucs htdemucs_6s from separator.python, stems cached per audio hash in outputs/cache/stems). Only the note detector reads it; beats, chords and the playing model keep the mix.",
+ "separator": {
+  "python": "../gta-mix/.venv-sep/bin/python",
+  "model": "htdemucs_6s",
+  "device": "mps"
+ },
+ "kong_code": "../gta-cloud/src/tutortab/cloud_ft",
+ "kong_run": "sep_v2_s0",
+ "kong_run_band": "sep_v2_mun_s0",
+ "kong_run_band_note": "Preset used instead of kong_run when detector_input auto routes the recording down the band path (auto_band_guitar_plus_other); solo-routed audio keeps kong_run. Since 2026-12-09: sep_v2_mun_s0 (coordinator decision), by the same rule that chose mix_s1 (scripts/strum_metric.py on 12 non-test originals, results/strum-metric-mun.md): note diff .359 vs mix_s1 .313, paired +.046 [+.022, +.069], 11/12. Operating point 0.175/0.7 cap 0.3 is the dev-best standing E2E (gta-cloud results/kong-mun-dev.json). Previous value: mix_s1 (0.15/0.9999 cap 0.3; paired vs sep_v2_s0 +.037 [+.007, +.073]).",
+ "kong_runs": {
+  "sep_v2_s0": {
+   "checkpoints": [
+    "../gta-cloud/outputs/cloud_results/sep_v2_bandmix_kong_s0/results/best_weights.pt"
+   ],
+   "onset_thr": 0.15,
+   "frame_thr": 0.7,
+   "max_dur_s": 0.35
+  },
+  "sep_v2_mun_s0": {
+   "checkpoints": [
+    "../gta-cloud/outputs/cloud_results/sep_v2_bandmix_mun_kong_s0/results/best_weights.pt"
+   ],
+   "onset_thr": 0.175,
+   "frame_thr": 0.7,
+   "max_dur_s": 0.3
+  },
+  "sep_v2_mun_moises_s0": {
+   "checkpoints": [
+    "../gta-cloud/outputs/cloud_results/sep_v2_bandmix_mun_moises_kong_s0/results/best_weights.pt"
+   ],
+   "onset_thr": 0.175,
+   "frame_thr": 0.7,
+   "max_dur_s": 0.3
+  },
+  "sep_v2_s0s1": {
+   "checkpoints": [
+    "../gta-cloud/outputs/cloud_results/sep_v2_bandmix_kong_s0/results/best_weights.pt",
+    "../gta-cloud/outputs/cloud_results/sep_v2_bandmix_kong_s1/results/best_weights.pt"
+   ],
+   "onset_thr": 0.175,
+   "frame_thr": 0.7,
+   "max_dur_s": 0.35
+  },
+  "ens_v2": {
+   "checkpoints": [
+    "../gta-cloud/outputs/cloud_results/mix_v1_kong_s1/results/best_weights.pt",
+    "../gta-cloud/outputs/cloud_results/sep_v1_kong_s0/results/best_weights.pt",
+    "../gta-cloud/outputs/cloud_results/sep_v2_bandmix_kong_s0/results/best_weights.pt"
+   ],
+   "onset_thr": 0.175,
+   "frame_thr": 0.7,
+   "max_dur_s": 0.35
+  },
+  "sep_s0": {
+   "checkpoints": [
+    "../gta-cloud/outputs/cloud_results/sep_v1_kong_s0/results/best_weights.pt"
+   ],
+   "onset_thr": 0.15,
+   "frame_thr": 0.999
+  },
+  "mix_s1": {
+   "checkpoints": [
+    "../gta-cloud/outputs/cloud_results/mix_v1_kong_s1/results/best_weights.pt"
+   ],
+   "onset_thr": 0.15,
+   "frame_thr": 0.9999,
+   "max_dur_s": 0.3
+  },
+  "ens_s1_sep": {
+   "checkpoints": [
+    "../gta-cloud/outputs/cloud_results/mix_v1_kong_s1/results/best_weights.pt",
+    "../gta-cloud/outputs/cloud_results/sep_v1_kong_s0/results/best_weights.pt"
+   ],
+   "onset_thr": 0.15,
+   "frame_thr": 0.999
+  },
+  "ens_all3": {
+   "checkpoints": [
+    "../gta-cloud/outputs/cloud_results/mix_v1_kong_s0/results/best_weights.pt",
+    "../gta-cloud/outputs/cloud_results/mix_v1_kong_s1/results/best_weights.pt",
+    "../gta-cloud/outputs/cloud_results/sep_v1_kong_s0/results/best_weights.pt"
+   ],
+   "onset_thr": 0.175,
+   "frame_thr": 0.99
+  }
+ },
+ "kong_runs_note": "sep_v2_mun_s0: Colab retrain sep_v2_bandmix_mun_kong_s0 (lesson frame mode mask_until_next, sep-bank aug, no loss clip); operating point = dev-best standing E2E with playing_model_r5 over onset .1-.3 x frame .5/.7 x cap .3/.35/none (gta-cloud results/kong-mun-dev.json): .5703 vs sep_v2_s0 .6014, paired -.031 [-.082, -.008]. Registered for comparison only; not a default."
+}

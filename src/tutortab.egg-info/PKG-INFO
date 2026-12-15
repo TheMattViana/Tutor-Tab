@@ -1,0 +1,5 @@
+Metadata-Version: 2.4
+Name: tutortab
+Version: 0.1.0
+Summary: Grounding spoken fingering instructions in guitar tutorial videos
+Requires-Python: >=3.10

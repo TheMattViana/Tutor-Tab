@@ -1,0 +1,11 @@
+# Laptop side (Antigravity): download + audio features. Also needs ffmpeg on PATH.
+# Use Python 3.11 (basic-pitch does not support newer versions reliably).
+-r requirements-cloud.txt
+yt-dlp
+basic-pitch
+setuptools<81  # basic-pitch -> resampy imports pkg_resources (removed in setuptools 81)
+librosa>=0.10
+# Apple Silicon: fast Whisper on the GPU via MLX. Elsewhere: WhisperX.
+mlx-whisper; sys_platform == "darwin" and platform_machine == "arm64"
+whisperx; sys_platform != "darwin"
+torch

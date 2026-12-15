@@ -1,0 +1,115 @@
+{
+ "r5_ab/d5": {
+  "macro": 0.9451,
+  "pooled": 0.9438,
+  "videos": 53,
+  "guitarset_04": 0.8984,
+  "by_style": {
+   "blues_lead": {
+    "videos": 1,
+    "macro": 0.8802
+   },
+   "classical": {
+    "videos": 1,
+    "macro": 0.8072
+   },
+   "fingerstyle": {
+    "videos": 25,
+    "macro": 0.9597
+   },
+   "lead": {
+    "videos": 5,
+    "macro": 0.8111
+   },
+   "open_chord": {
+    "videos": 20,
+    "macro": 0.9768
+   },
+   "riff": {
+    "videos": 1,
+    "macro": 0.8161
+   }
+  },
+  "per_video": {
+   "FMlRTsFOsgM": 0.999,
+   "Fo0EydTSUVY": 0.9796,
+   "Iifon1tYM38": 0.995,
+   "ORfTaTW2GWU": 0.9881,
+   "UQ_tnbKvyec": 0.8408,
+   "cCLTv2efNPg": 0.9988,
+   "hT4Fp5CdcIE": 0.9968,
+   "rlbNYltwwbA": 0.9935,
+   "s8FqC7XYOqM": 0.9977,
+   "aT1z0ct6-FI": 0.8072,
+   "_u4wlBmXGmw": 1.0,
+   "d5BMMbEfg-o": 0.7808,
+   "meTA94z56GE": 0.75,
+   "vM_aJIt7FM0": 0.9881,
+   "DOtT87PrK0M": 0.8802,
+   "khDwBt-dhpc": 0.7097,
+   "ba9XXd9u8tY": 0.8161,
+   "1TnKp9uzdgU": 0.916,
+   "285RpD1VAL8": 0.9805,
+   "2lgua82jt-0": 1.0,
+   "7MQiJA_-Gxw": 0.983,
+   "82p6wSWJ9Xg": 0.9587,
+   "M2oXacj3Jo0": 0.994,
+   "MmHU16RtA-k": 0.986,
+   "YiC3nvYPPas": 0.9612,
+   "ixWUD3LsQWc": 0.9976,
+   "l_hm3LGdGW8": 0.9973,
+   "smqVzOHeUyw": 0.9449,
+   "vi7-_S-72Io": 0.9471,
+   "_a3MDpmO8co": 0.8149,
+   "3dciQyGbVME": 0.9981,
+   "8kkMcTtLUyM": 0.9982,
+   "8vVVv5HFQbY": 0.9834,
+   "9xALmBjyKuA": 0.9872,
+   "BBPlDCqLTs0": 1.0,
+   "E4sX_Gybsnk": 0.9915,
+   "EHxSE5b7IR0": 0.9942,
+   "EVyHc7qp1bM": 1.0,
+   "H6mcDG4lKA0": 0.8963,
+   "KOPWbca6uH0": 0.9642,
+   "OjbRe3Vg-bo": 0.9302,
+   "Sdt1m-oZi3s": 0.997,
+   "VxeZPnF38gg": 0.9798,
+   "ZHLTO6XScX0": 0.9934,
+   "ZzOjtiQ7sYs": 0.9784,
+   "aFLGma7rGE0": 0.9373,
+   "b8oRRhVwr74": 0.9921,
+   "fQVCBVs_8CQ": 0.8889,
+   "hSOvozYc9Pk": 0.7112,
+   "nnCoufRx_uo": 0.9083,
+   "oJkyXpdl5WU": 0.9923,
+   "wbRdnqnd0ag": 0.9722,
+   "x5S1_tJLEIo": 0.9911
+  },
+  "feasible": true,
+  "score": 0.9451,
+  "cfg": {
+   "tag": "r5_ab",
+   "variant": "d5",
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "hmm": "r4_ab",
+   "lam": 2.0,
+   "cnn_w": 1.0,
+   "w_trans": 1.0,
+   "key": "kong_probe"
+  },
+  "tuning_interior": {
+   "lambda": true,
+   "cnn_weight": true,
+   "w_trans": true
+  }
+ },
+ "r4_ab/d4_ref": {
+  "macro": 0.9417,
+  "pooled": 0.9329,
+  "guitarset_04": 0.8207
+ }
+}

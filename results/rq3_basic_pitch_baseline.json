@@ -1,0 +1,2321 @@
+{
+ "about": {
+  "created_by": "scripts/run_tab_baseline.py (tutortab.tab_eval)",
+  "chain": "Basic Pitch notes (CLI defaults; data/notes/<id>.csv) -> position step: lowest_fret | nearest_previous | string_cnn (gta-features/models/string_cnn.pt, the 57.5% model trained on silver)",
+  "definitions": {
+   "note recall/precision": "one-to-one same-pitch matching within +-50 ms (also 100 ms) after a per-file constant offset (estimated, or fixed 0 where reference onsets are Basic Pitch onsets); precision only inside fully labeled reference spans",
+   "position_exact / same_string / fret_within_2": "among pitch-matched notes with a position on both sides",
+   "e2e_recall (headline)": "reference notes matched one-to-one by a predicted note with same pitch, string and fret within +-50 ms; e2e_precision the same over predicted notes inside fully labeled spans",
+   "playability": "fret span of notes struck within 150 ms (plus notes still sounding); hand position = lowest fretted fret of a 50 ms event, shift = change > 2 frets, shifts per second of playing time (gaps capped at 2 s); hard jumps = notes > 4 frets from the previous event within 150 ms; impossible = a second note on the same string within 50 ms",
+   "ci95": "Wilson interval on pooled counts (notes are not independent within a lesson, so intervals are optimistic)"
+  },
+  "caveats": [
+   "lessons/rq3 references take their onsets and pitches from Basic Pitch itself, so note detection there is circular (recall is 100% by construction) and only the position step is measured; precision is not computed (sparse).",
+   "lessons part: all video-labeled lessons are silver lessons the string CNN was trained on (it saw their spoken notes); position_exact_not_in_silver excludes reference notes within 0.3 s of a silver label of the same pitch, but the lesson audio was still seen. Video labels are the local CV labeler's kept rows (about 98% right on held-out lessons), not human labels.",
+   "rq3: the 266 notes contain 11 duplicates (two spoken mentions grounded to the same onset), so 255 distinct notes.",
+   "Playability of sparse references (video labels, rq3) is not 'human' playing statistics: their notes are far apart. Human statistics come from GuitarSet."
+  ]
+ },
+ "rq3": {
+  "lessons": 8,
+  "ref_notes": 255,
+  "ref_duplicates_dropped": 11,
+  "ref_notes_not_in_silver": 255,
+  "chance_mean_over_notes": 0.298,
+  "by_predictor": {
+   "lowest_fret": {
+    "files": 8,
+    "recall_50ms": {
+     "k": 255,
+     "n": 255,
+     "p": 1.0,
+     "ci95": [
+      0.9852,
+      1.0
+     ]
+    },
+    "precision_50ms": null,
+    "recall_100ms": {
+     "k": 255,
+     "n": 255,
+     "p": 1.0,
+     "ci95": [
+      0.9852,
+      1.0
+     ]
+    },
+    "precision_100ms": null,
+    "octave_errors_50ms": 0,
+    "position_exact": {
+     "k": 99,
+     "n": 255,
+     "p": 0.3882,
+     "ci95": [
+      0.3305,
+      0.4493
+     ]
+    },
+    "position_same_string": {
+     "k": 99,
+     "n": 255,
+     "p": 0.3882,
+     "ci95": [
+      0.3305,
+      0.4493
+     ]
+    },
+    "position_fret_within_2": {
+     "k": 99,
+     "n": 255,
+     "p": 0.3882,
+     "ci95": [
+      0.3305,
+      0.4493
+     ]
+    },
+    "e2e_recall": {
+     "k": 99,
+     "n": 255,
+     "p": 0.3882,
+     "ci95": [
+      0.3305,
+      0.4493
+     ]
+    },
+    "e2e_precision": null,
+    "playability_pred": {
+     "notes": 18329,
+     "max_fret_span": 20,
+     "median_of_file_p95_span": 4,
+     "span_gt4": {
+      "k": 1665,
+      "n": 18329,
+      "p": 0.0908,
+      "ci95": [
+       0.0868,
+       0.0951
+      ]
+     },
+     "shifts_per_second": 0.1892,
+     "shifts_per_100_notes": 5.62,
+     "hard_jump_notes": {
+      "k": 83,
+      "n": 12572,
+      "p": 0.0066,
+      "ci95": [
+       0.0053,
+       0.0082
+      ]
+     },
+     "impossible_same_string": {
+      "k": 571,
+      "n": 18329,
+      "p": 0.0312,
+      "ci95": [
+       0.0287,
+       0.0338
+      ]
+     }
+    },
+    "playability_ref": {
+     "notes": 255,
+     "max_fret_span": 2,
+     "median_of_file_p95_span": 0,
+     "span_gt4": {
+      "k": 0,
+      "n": 255,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       0.0148
+      ]
+     },
+     "shifts_per_second": 0.0581,
+     "shifts_per_100_notes": 9.8,
+     "hard_jump_notes": {
+      "k": 0,
+      "n": 225,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       0.0168
+      ]
+     },
+     "impossible_same_string": {
+      "k": 0,
+      "n": 255,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       0.0148
+      ]
+     }
+    },
+    "position_exact_not_in_silver": {
+     "k": 99,
+     "n": 255,
+     "p": 0.3882,
+     "ci95": [
+      0.3305,
+      0.4493
+     ]
+    },
+    "per_lesson_position_exact": {
+     "AL0NDmLbRJ4": 0.0,
+     "HoMsYFtKKE0": 0.1778,
+     "JwNIReEjQAk": 0.4375,
+     "MCjSR5wRZn0": 0.8462,
+     "VhdtxoqM054": 0.3898,
+     "XxM_CCIN2Bc": 1.0,
+     "iLA1ySv92H8": 0.5,
+     "xVFMSPlj3Nc": 0.381
+    }
+   },
+   "nearest_previous": {
+    "files": 8,
+    "recall_50ms": {
+     "k": 255,
+     "n": 255,
+     "p": 1.0,
+     "ci95": [
+      0.9852,
+      1.0
+     ]
+    },
+    "precision_50ms": null,
+    "recall_100ms": {
+     "k": 255,
+     "n": 255,
+     "p": 1.0,
+     "ci95": [
+      0.9852,
+      1.0
+     ]
+    },
+    "precision_100ms": null,
+    "octave_errors_50ms": 0,
+    "position_exact": {
+     "k": 111,
+     "n": 255,
+     "p": 0.4353,
+     "ci95": [
+      0.3758,
+      0.4967
+     ]
+    },
+    "position_same_string": {
+     "k": 111,
+     "n": 255,
+     "p": 0.4353,
+     "ci95": [
+      0.3758,
+      0.4967
+     ]
+    },
+    "position_fret_within_2": {
+     "k": 111,
+     "n": 255,
+     "p": 0.4353,
+     "ci95": [
+      0.3758,
+      0.4967
+     ]
+    },
+    "e2e_recall": {
+     "k": 111,
+     "n": 255,
+     "p": 0.4353,
+     "ci95": [
+      0.3758,
+      0.4967
+     ]
+    },
+    "e2e_precision": null,
+    "playability_pred": {
+     "notes": 18329,
+     "max_fret_span": 19,
+     "median_of_file_p95_span": 6,
+     "span_gt4": {
+      "k": 1344,
+      "n": 18329,
+      "p": 0.0733,
+      "ci95": [
+       0.0696,
+       0.0772
+      ]
+     },
+     "shifts_per_second": 0.1673,
+     "shifts_per_100_notes": 4.97,
+     "hard_jump_notes": {
+      "k": 83,
+      "n": 13835,
+      "p": 0.006,
+      "ci95": [
+       0.0048,
+       0.0074
+      ]
+     },
+     "impossible_same_string": {
+      "k": 753,
+      "n": 18329,
+      "p": 0.0411,
+      "ci95": [
+       0.0383,
+       0.0441
+      ]
+     }
+    },
+    "playability_ref": {
+     "notes": 255,
+     "max_fret_span": 2,
+     "median_of_file_p95_span": 0,
+     "span_gt4": {
+      "k": 0,
+      "n": 255,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       0.0148
+      ]
+     },
+     "shifts_per_second": 0.0581,
+     "shifts_per_100_notes": 9.8,
+     "hard_jump_notes": {
+      "k": 0,
+      "n": 225,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       0.0168
+      ]
+     },
+     "impossible_same_string": {
+      "k": 0,
+      "n": 255,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       0.0148
+      ]
+     }
+    },
+    "position_exact_not_in_silver": {
+     "k": 111,
+     "n": 255,
+     "p": 0.4353,
+     "ci95": [
+      0.3758,
+      0.4967
+     ]
+    },
+    "per_lesson_position_exact": {
+     "AL0NDmLbRJ4": 0.0,
+     "HoMsYFtKKE0": 0.4222,
+     "JwNIReEjQAk": 0.4375,
+     "MCjSR5wRZn0": 0.3846,
+     "VhdtxoqM054": 0.3898,
+     "XxM_CCIN2Bc": 0.75,
+     "iLA1ySv92H8": 0.5,
+     "xVFMSPlj3Nc": 0.5714
+    }
+   },
+   "string_cnn": {
+    "files": 8,
+    "recall_50ms": {
+     "k": 255,
+     "n": 255,
+     "p": 1.0,
+     "ci95": [
+      0.9852,
+      1.0
+     ]
+    },
+    "precision_50ms": null,
+    "recall_100ms": {
+     "k": 255,
+     "n": 255,
+     "p": 1.0,
+     "ci95": [
+      0.9852,
+      1.0
+     ]
+    },
+    "precision_100ms": null,
+    "octave_errors_50ms": 0,
+    "position_exact": {
+     "k": 148,
+     "n": 255,
+     "p": 0.5804,
+     "ci95": [
+      0.5191,
+      0.6393
+     ]
+    },
+    "position_same_string": {
+     "k": 148,
+     "n": 255,
+     "p": 0.5804,
+     "ci95": [
+      0.5191,
+      0.6393
+     ]
+    },
+    "position_fret_within_2": {
+     "k": 148,
+     "n": 255,
+     "p": 0.5804,
+     "ci95": [
+      0.5191,
+      0.6393
+     ]
+    },
+    "e2e_recall": {
+     "k": 148,
+     "n": 255,
+     "p": 0.5804,
+     "ci95": [
+      0.5191,
+      0.6393
+     ]
+    },
+    "e2e_precision": null,
+    "playability_pred": {
+     "notes": 18329,
+     "max_fret_span": 20,
+     "median_of_file_p95_span": 8,
+     "span_gt4": {
+      "k": 5503,
+      "n": 18329,
+      "p": 0.3002,
+      "ci95": [
+       0.2936,
+       0.3069
+      ]
+     },
+     "shifts_per_second": 0.8005,
+     "shifts_per_100_notes": 23.78,
+     "hard_jump_notes": {
+      "k": 365,
+      "n": 16944,
+      "p": 0.0215,
+      "ci95": [
+       0.0195,
+       0.0238
+      ]
+     },
+     "impossible_same_string": {
+      "k": 1040,
+      "n": 18329,
+      "p": 0.0567,
+      "ci95": [
+       0.0535,
+       0.0602
+      ]
+     }
+    },
+    "playability_ref": {
+     "notes": 255,
+     "max_fret_span": 2,
+     "median_of_file_p95_span": 0,
+     "span_gt4": {
+      "k": 0,
+      "n": 255,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       0.0148
+      ]
+     },
+     "shifts_per_second": 0.0581,
+     "shifts_per_100_notes": 9.8,
+     "hard_jump_notes": {
+      "k": 0,
+      "n": 225,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       0.0168
+      ]
+     },
+     "impossible_same_string": {
+      "k": 0,
+      "n": 255,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       0.0148
+      ]
+     }
+    },
+    "position_exact_not_in_silver": {
+     "k": 148,
+     "n": 255,
+     "p": 0.5804,
+     "ci95": [
+      0.5191,
+      0.6393
+     ]
+    },
+    "per_lesson_position_exact": {
+     "AL0NDmLbRJ4": 0.6,
+     "HoMsYFtKKE0": 0.4444,
+     "JwNIReEjQAk": 0.5156,
+     "MCjSR5wRZn0": 0.6154,
+     "VhdtxoqM054": 0.5932,
+     "XxM_CCIN2Bc": 0.5,
+     "iLA1ySv92H8": 0.6667,
+     "xVFMSPlj3Nc": 0.7619
+    }
+   }
+  },
+  "cnn_matches_stored_predictions": {
+   "agree": 253,
+   "matched": 255,
+   "rows": 266
+  },
+  "capo_tuning": {
+   "AL0NDmLbRJ4": [
+    0,
+    "standard"
+   ],
+   "HoMsYFtKKE0": [
+    0,
+    "standard"
+   ],
+   "JwNIReEjQAk": [
+    0,
+    "standard"
+   ],
+   "MCjSR5wRZn0": [
+    0,
+    "standard"
+   ],
+   "VhdtxoqM054": [
+    0,
+    "standard"
+   ],
+   "XxM_CCIN2Bc": [
+    0,
+    "standard"
+   ],
+   "iLA1ySv92H8": [
+    0,
+    "standard"
+   ],
+   "xVFMSPlj3Nc": [
+    0,
+    "standard"
+   ]
+  }
+ },
+ "lessons": {
+  "lessons": 49,
+  "ref_notes": 5511,
+  "ref_duplicates_dropped": 0,
+  "ref_notes_not_in_silver": 5324,
+  "chance_mean_over_notes": 0.3151,
+  "by_predictor": {
+   "lowest_fret": {
+    "files": 49,
+    "recall_50ms": {
+     "k": 5511,
+     "n": 5511,
+     "p": 1.0,
+     "ci95": [
+      0.9993,
+      1.0
+     ]
+    },
+    "precision_50ms": null,
+    "recall_100ms": {
+     "k": 5511,
+     "n": 5511,
+     "p": 1.0,
+     "ci95": [
+      0.9993,
+      1.0
+     ]
+    },
+    "precision_100ms": null,
+    "octave_errors_50ms": 0,
+    "position_exact": {
+     "k": 3261,
+     "n": 5511,
+     "p": 0.5917,
+     "ci95": [
+      0.5787,
+      0.6046
+     ]
+    },
+    "position_same_string": {
+     "k": 3261,
+     "n": 5511,
+     "p": 0.5917,
+     "ci95": [
+      0.5787,
+      0.6046
+     ]
+    },
+    "position_fret_within_2": {
+     "k": 3261,
+     "n": 5511,
+     "p": 0.5917,
+     "ci95": [
+      0.5787,
+      0.6046
+     ]
+    },
+    "e2e_recall": {
+     "k": 3261,
+     "n": 5511,
+     "p": 0.5917,
+     "ci95": [
+      0.5787,
+      0.6046
+     ]
+    },
+    "e2e_precision": null,
+    "playability_pred": {
+     "notes": 150736,
+     "max_fret_span": 21,
+     "median_of_file_p95_span": 7,
+     "span_gt4": {
+      "k": 15595,
+      "n": 150736,
+      "p": 0.1035,
+      "ci95": [
+       0.1019,
+       0.105
+      ]
+     },
+     "shifts_per_second": 0.2662,
+     "shifts_per_100_notes": 7.76,
+     "hard_jump_notes": {
+      "k": 1082,
+      "n": 107250,
+      "p": 0.0101,
+      "ci95": [
+       0.0095,
+       0.0107
+      ]
+     },
+     "impossible_same_string": {
+      "k": 5871,
+      "n": 150736,
+      "p": 0.0389,
+      "ci95": [
+       0.038,
+       0.0399
+      ]
+     }
+    },
+    "playability_ref": {
+     "notes": 5511,
+     "max_fret_span": 6,
+     "median_of_file_p95_span": 0,
+     "span_gt4": {
+      "k": 1,
+      "n": 5511,
+      "p": 0.0002,
+      "ci95": [
+       0.0,
+       0.001
+      ]
+     },
+     "shifts_per_second": 0.0939,
+     "shifts_per_100_notes": 13.43,
+     "hard_jump_notes": {
+      "k": 0,
+      "n": 4717,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       0.0008
+      ]
+     },
+     "impossible_same_string": {
+      "k": 0,
+      "n": 5511,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       0.0007
+      ]
+     }
+    },
+    "position_exact_not_in_silver": {
+     "k": 3167,
+     "n": 5324,
+     "p": 0.5949,
+     "ci95": [
+      0.5816,
+      0.608
+     ]
+    },
+    "per_lesson_position_exact": {
+     "-XNEbLNsUBs": 0.6311,
+     "0rzlm733apo": 1.0,
+     "13ZJ9iGKKmI": 0.9231,
+     "2j12vjK1R9I": 0.4091,
+     "3o2lfpR3c_A": 0.2222,
+     "6BO6RYQl1FE": 0.5845,
+     "91Fknxuc54o": 0.0,
+     "B-77UWlEnVk": 0.3,
+     "CK3e4fwYdIo": 0.9143,
+     "DGTzsO0rnzs": 0.7524,
+     "DLCjzRE89Yo": 0.0,
+     "EGXwik5wnb0": 0.8,
+     "EQSu5mQExO4": 0.1591,
+     "EruOeFDonw0": 0.2909,
+     "GNdBnPyCUTs": 0.2154,
+     "Gcy-_kgzvNs": 0.1298,
+     "JFimkHUAB8w": 0.3854,
+     "KJWSFAmdjn4": 0.3115,
+     "LsN6eX9dijc": 0.8824,
+     "MGRJ8PfMPw4": 0.9883,
+     "N2zGDXSWba0": 1.0,
+     "NYDVxdSt6qI": 0.6707,
+     "NfNivadHJvs": 1.0,
+     "OZQlUT5iCqo": 0.2833,
+     "QH-Rks4jeQQ": 0.4945,
+     "U1Ff_QW2v-M": 0.8379,
+     "UcGDD2ozuxU": 0.3481,
+     "XsziH8E3r8A": 0.2333,
+     "Y2b3zRD8IjA": 0.2113,
+     "_VN10TO6IJA": 0.16,
+     "adck_WM04vo": 0.4255,
+     "bAgfHCujh1E": 0.8793,
+     "dGsN3dwUuXU": 0.9747,
+     "dRDJSC7wl3U": 0.0309,
+     "ehmaUxA6GTY": 0.1923,
+     "i_x7dbbskeU": 0.9796,
+     "kGE2j5wVs0Q": 0.9556,
+     "lZ-IrqzCEw4": 0.3106,
+     "o1YqapOVAww": 0.7179,
+     "oC7yFGkELUw": 0.807,
+     "oFiZcB5gcPk": 0.7209,
+     "pQ2z0J4a9sQ": 0.3,
+     "qP1lI_EetGc": 0.9167,
+     "tCtnn-Yy4Bk": 0.6423,
+     "uPGDYzmUAow": 0.1212,
+     "ubhvoGhyu_U": 1.0,
+     "ugDae9vbOZI": 0.9697,
+     "urQvvgkPYuc": 0.1429,
+     "xA-1b3RVchY": 1.0
+    }
+   },
+   "nearest_previous": {
+    "files": 49,
+    "recall_50ms": {
+     "k": 5511,
+     "n": 5511,
+     "p": 1.0,
+     "ci95": [
+      0.9993,
+      1.0
+     ]
+    },
+    "precision_50ms": null,
+    "recall_100ms": {
+     "k": 5511,
+     "n": 5511,
+     "p": 1.0,
+     "ci95": [
+      0.9993,
+      1.0
+     ]
+    },
+    "precision_100ms": null,
+    "octave_errors_50ms": 0,
+    "position_exact": {
+     "k": 2814,
+     "n": 5511,
+     "p": 0.5106,
+     "ci95": [
+      0.4974,
+      0.5238
+     ]
+    },
+    "position_same_string": {
+     "k": 2814,
+     "n": 5511,
+     "p": 0.5106,
+     "ci95": [
+      0.4974,
+      0.5238
+     ]
+    },
+    "position_fret_within_2": {
+     "k": 2814,
+     "n": 5511,
+     "p": 0.5106,
+     "ci95": [
+      0.4974,
+      0.5238
+     ]
+    },
+    "e2e_recall": {
+     "k": 2814,
+     "n": 5511,
+     "p": 0.5106,
+     "ci95": [
+      0.4974,
+      0.5238
+     ]
+    },
+    "e2e_precision": null,
+    "playability_pred": {
+     "notes": 150736,
+     "max_fret_span": 21,
+     "median_of_file_p95_span": 6,
+     "span_gt4": {
+      "k": 13565,
+      "n": 150736,
+      "p": 0.09,
+      "ci95": [
+       0.0886,
+       0.0914
+      ]
+     },
+     "shifts_per_second": 0.1992,
+     "shifts_per_100_notes": 5.81,
+     "hard_jump_notes": {
+      "k": 949,
+      "n": 117459,
+      "p": 0.0081,
+      "ci95": [
+       0.0076,
+       0.0086
+      ]
+     },
+     "impossible_same_string": {
+      "k": 5986,
+      "n": 150736,
+      "p": 0.0397,
+      "ci95": [
+       0.0387,
+       0.0407
+      ]
+     }
+    },
+    "playability_ref": {
+     "notes": 5511,
+     "max_fret_span": 6,
+     "median_of_file_p95_span": 0,
+     "span_gt4": {
+      "k": 1,
+      "n": 5511,
+      "p": 0.0002,
+      "ci95": [
+       0.0,
+       0.001
+      ]
+     },
+     "shifts_per_second": 0.0939,
+     "shifts_per_100_notes": 13.43,
+     "hard_jump_notes": {
+      "k": 0,
+      "n": 4717,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       0.0008
+      ]
+     },
+     "impossible_same_string": {
+      "k": 0,
+      "n": 5511,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       0.0007
+      ]
+     }
+    },
+    "position_exact_not_in_silver": {
+     "k": 2730,
+     "n": 5324,
+     "p": 0.5128,
+     "ci95": [
+      0.4993,
+      0.5262
+     ]
+    },
+    "per_lesson_position_exact": {
+     "-XNEbLNsUBs": 0.5164,
+     "0rzlm733apo": 0.4167,
+     "13ZJ9iGKKmI": 0.8077,
+     "2j12vjK1R9I": 0.4909,
+     "3o2lfpR3c_A": 0.4722,
+     "6BO6RYQl1FE": 0.4789,
+     "91Fknxuc54o": 0.5,
+     "B-77UWlEnVk": 0.35,
+     "CK3e4fwYdIo": 0.72,
+     "DGTzsO0rnzs": 0.5381,
+     "DLCjzRE89Yo": 0.8824,
+     "EGXwik5wnb0": 0.6,
+     "EQSu5mQExO4": 0.4773,
+     "EruOeFDonw0": 0.4545,
+     "GNdBnPyCUTs": 0.4,
+     "Gcy-_kgzvNs": 0.4471,
+     "JFimkHUAB8w": 0.4271,
+     "KJWSFAmdjn4": 0.2951,
+     "LsN6eX9dijc": 0.4706,
+     "MGRJ8PfMPw4": 0.9415,
+     "N2zGDXSWba0": 0.3333,
+     "NYDVxdSt6qI": 0.6585,
+     "NfNivadHJvs": 0.6667,
+     "OZQlUT5iCqo": 0.4417,
+     "QH-Rks4jeQQ": 0.5275,
+     "U1Ff_QW2v-M": 0.3992,
+     "UcGDD2ozuxU": 0.3204,
+     "XsziH8E3r8A": 0.3667,
+     "Y2b3zRD8IjA": 0.4366,
+     "_VN10TO6IJA": 0.3086,
+     "adck_WM04vo": 0.4043,
+     "bAgfHCujh1E": 0.7586,
+     "dGsN3dwUuXU": 0.7215,
+     "dRDJSC7wl3U": 0.1667,
+     "ehmaUxA6GTY": 0.3173,
+     "i_x7dbbskeU": 0.5469,
+     "kGE2j5wVs0Q": 0.7422,
+     "lZ-IrqzCEw4": 0.4318,
+     "o1YqapOVAww": 0.6256,
+     "oC7yFGkELUw": 0.407,
+     "oFiZcB5gcPk": 0.4651,
+     "pQ2z0J4a9sQ": 0.7,
+     "qP1lI_EetGc": 0.5556,
+     "tCtnn-Yy4Bk": 0.4959,
+     "uPGDYzmUAow": 0.4545,
+     "ubhvoGhyu_U": 0.5882,
+     "ugDae9vbOZI": 0.6667,
+     "urQvvgkPYuc": 0.2857,
+     "xA-1b3RVchY": 0.7323
+    }
+   },
+   "string_cnn": {
+    "files": 49,
+    "recall_50ms": {
+     "k": 5511,
+     "n": 5511,
+     "p": 1.0,
+     "ci95": [
+      0.9993,
+      1.0
+     ]
+    },
+    "precision_50ms": null,
+    "recall_100ms": {
+     "k": 5511,
+     "n": 5511,
+     "p": 1.0,
+     "ci95": [
+      0.9993,
+      1.0
+     ]
+    },
+    "precision_100ms": null,
+    "octave_errors_50ms": 0,
+    "position_exact": {
+     "k": 3102,
+     "n": 5511,
+     "p": 0.5629,
+     "ci95": [
+      0.5497,
+      0.5759
+     ]
+    },
+    "position_same_string": {
+     "k": 3102,
+     "n": 5511,
+     "p": 0.5629,
+     "ci95": [
+      0.5497,
+      0.5759
+     ]
+    },
+    "position_fret_within_2": {
+     "k": 3102,
+     "n": 5511,
+     "p": 0.5629,
+     "ci95": [
+      0.5497,
+      0.5759
+     ]
+    },
+    "e2e_recall": {
+     "k": 3102,
+     "n": 5511,
+     "p": 0.5629,
+     "ci95": [
+      0.5497,
+      0.5759
+     ]
+    },
+    "e2e_precision": null,
+    "playability_pred": {
+     "notes": 150736,
+     "max_fret_span": 21,
+     "median_of_file_p95_span": 9,
+     "span_gt4": {
+      "k": 40130,
+      "n": 150736,
+      "p": 0.2662,
+      "ci95": [
+       0.264,
+       0.2685
+      ]
+     },
+     "shifts_per_second": 0.8371,
+     "shifts_per_100_notes": 24.42,
+     "hard_jump_notes": {
+      "k": 3335,
+      "n": 135548,
+      "p": 0.0246,
+      "ci95": [
+       0.0238,
+       0.0254
+      ]
+     },
+     "impossible_same_string": {
+      "k": 8244,
+      "n": 150736,
+      "p": 0.0547,
+      "ci95": [
+       0.0536,
+       0.0559
+      ]
+     }
+    },
+    "playability_ref": {
+     "notes": 5511,
+     "max_fret_span": 6,
+     "median_of_file_p95_span": 0,
+     "span_gt4": {
+      "k": 1,
+      "n": 5511,
+      "p": 0.0002,
+      "ci95": [
+       0.0,
+       0.001
+      ]
+     },
+     "shifts_per_second": 0.0939,
+     "shifts_per_100_notes": 13.43,
+     "hard_jump_notes": {
+      "k": 0,
+      "n": 4717,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       0.0008
+      ]
+     },
+     "impossible_same_string": {
+      "k": 0,
+      "n": 5511,
+      "p": 0.0,
+      "ci95": [
+       0.0,
+       0.0007
+      ]
+     }
+    },
+    "position_exact_not_in_silver": {
+     "k": 2973,
+     "n": 5324,
+     "p": 0.5584,
+     "ci95": [
+      0.545,
+      0.5717
+     ]
+    },
+    "per_lesson_position_exact": {
+     "-XNEbLNsUBs": 0.582,
+     "0rzlm733apo": 0.3333,
+     "13ZJ9iGKKmI": 0.5,
+     "2j12vjK1R9I": 0.4818,
+     "3o2lfpR3c_A": 0.4722,
+     "6BO6RYQl1FE": 0.6408,
+     "91Fknxuc54o": 0.5,
+     "B-77UWlEnVk": 0.6773,
+     "CK3e4fwYdIo": 0.6857,
+     "DGTzsO0rnzs": 0.6429,
+     "DLCjzRE89Yo": 0.7059,
+     "EGXwik5wnb0": 0.6,
+     "EQSu5mQExO4": 0.5114,
+     "EruOeFDonw0": 0.6909,
+     "GNdBnPyCUTs": 0.3923,
+     "Gcy-_kgzvNs": 0.5817,
+     "JFimkHUAB8w": 0.3854,
+     "KJWSFAmdjn4": 0.541,
+     "LsN6eX9dijc": 0.5294,
+     "MGRJ8PfMPw4": 0.6959,
+     "N2zGDXSWba0": 0.6806,
+     "NYDVxdSt6qI": 0.5915,
+     "NfNivadHJvs": 0.3333,
+     "OZQlUT5iCqo": 0.5333,
+     "QH-Rks4jeQQ": 0.5604,
+     "U1Ff_QW2v-M": 0.4545,
+     "UcGDD2ozuxU": 0.558,
+     "XsziH8E3r8A": 0.6833,
+     "Y2b3zRD8IjA": 0.493,
+     "_VN10TO6IJA": 0.3771,
+     "adck_WM04vo": 0.766,
+     "bAgfHCujh1E": 0.7069,
+     "dGsN3dwUuXU": 0.4082,
+     "dRDJSC7wl3U": 0.321,
+     "ehmaUxA6GTY": 0.4519,
+     "i_x7dbbskeU": 0.5143,
+     "kGE2j5wVs0Q": 0.5378,
+     "lZ-IrqzCEw4": 0.5758,
+     "o1YqapOVAww": 0.7692,
+     "oC7yFGkELUw": 0.6561,
+     "oFiZcB5gcPk": 0.3488,
+     "pQ2z0J4a9sQ": 0.6,
+     "qP1lI_EetGc": 0.6944,
+     "tCtnn-Yy4Bk": 0.5691,
+     "uPGDYzmUAow": 0.4545,
+     "ubhvoGhyu_U": 0.7059,
+     "ugDae9vbOZI": 0.5455,
+     "urQvvgkPYuc": 0.5714,
+     "xA-1b3RVchY": 0.6616
+    }
+   }
+  },
+  "capo_tuning": {
+   "-XNEbLNsUBs": [
+    0,
+    "standard"
+   ],
+   "0rzlm733apo": [
+    0,
+    "standard"
+   ],
+   "13ZJ9iGKKmI": [
+    0,
+    "standard"
+   ],
+   "2j12vjK1R9I": [
+    0,
+    "standard"
+   ],
+   "3o2lfpR3c_A": [
+    0,
+    "standard"
+   ],
+   "6BO6RYQl1FE": [
+    0,
+    "standard"
+   ],
+   "91Fknxuc54o": [
+    0,
+    "standard"
+   ],
+   "B-77UWlEnVk": [
+    0,
+    "standard"
+   ],
+   "CK3e4fwYdIo": [
+    0,
+    "standard"
+   ],
+   "DGTzsO0rnzs": [
+    0,
+    "standard"
+   ],
+   "DLCjzRE89Yo": [
+    0,
+    "standard"
+   ],
+   "EGXwik5wnb0": [
+    0,
+    "standard"
+   ],
+   "EQSu5mQExO4": [
+    0,
+    "standard"
+   ],
+   "EruOeFDonw0": [
+    0,
+    "standard"
+   ],
+   "GNdBnPyCUTs": [
+    0,
+    "standard"
+   ],
+   "Gcy-_kgzvNs": [
+    0,
+    "standard"
+   ],
+   "JFimkHUAB8w": [
+    0,
+    "standard"
+   ],
+   "KJWSFAmdjn4": [
+    0,
+    "standard"
+   ],
+   "LsN6eX9dijc": [
+    0,
+    "standard"
+   ],
+   "MGRJ8PfMPw4": [
+    0,
+    "standard"
+   ],
+   "N2zGDXSWba0": [
+    0,
+    "standard"
+   ],
+   "NYDVxdSt6qI": [
+    0,
+    "standard"
+   ],
+   "NfNivadHJvs": [
+    0,
+    "standard"
+   ],
+   "OZQlUT5iCqo": [
+    0,
+    "standard"
+   ],
+   "QH-Rks4jeQQ": [
+    0,
+    "standard"
+   ],
+   "U1Ff_QW2v-M": [
+    0,
+    "standard"
+   ],
+   "UcGDD2ozuxU": [
+    0,
+    "standard"
+   ],
+   "XsziH8E3r8A": [
+    0,
+    "standard"
+   ],
+   "Y2b3zRD8IjA": [
+    0,
+    "standard"
+   ],
+   "_VN10TO6IJA": [
+    0,
+    "standard"
+   ],
+   "adck_WM04vo": [
+    0,
+    "standard"
+   ],
+   "bAgfHCujh1E": [
+    0,
+    "standard"
+   ],
+   "dGsN3dwUuXU": [
+    0,
+    "standard"
+   ],
+   "dRDJSC7wl3U": [
+    0,
+    "standard"
+   ],
+   "ehmaUxA6GTY": [
+    0,
+    "standard"
+   ],
+   "i_x7dbbskeU": [
+    0,
+    "standard"
+   ],
+   "kGE2j5wVs0Q": [
+    0,
+    "standard"
+   ],
+   "lZ-IrqzCEw4": [
+    0,
+    "standard"
+   ],
+   "o1YqapOVAww": [
+    0,
+    "standard"
+   ],
+   "oC7yFGkELUw": [
+    0,
+    "standard"
+   ],
+   "oFiZcB5gcPk": [
+    0,
+    "standard"
+   ],
+   "pQ2z0J4a9sQ": [
+    0,
+    "standard"
+   ],
+   "qP1lI_EetGc": [
+    0,
+    "standard"
+   ],
+   "tCtnn-Yy4Bk": [
+    0,
+    "standard"
+   ],
+   "uPGDYzmUAow": [
+    0,
+    "standard"
+   ],
+   "ubhvoGhyu_U": [
+    0,
+    "standard"
+   ],
+   "ugDae9vbOZI": [
+    0,
+    "standard"
+   ],
+   "urQvvgkPYuc": [
+    0,
+    "standard"
+   ],
+   "xA-1b3RVchY": [
+    0,
+    "standard"
+   ]
+  }
+ },
+ "guitarset": {
+  "files": 360,
+  "ref_notes": 62476,
+  "ref_negative_fret_notes": 0,
+  "chain": {
+   "lowest_fret": {
+    "files": 360,
+    "recall_50ms": {
+     "k": 46873,
+     "n": 62476,
+     "p": 0.7503,
+     "ci95": [
+      0.7468,
+      0.7536
+     ]
+    },
+    "precision_50ms": {
+     "k": 46873,
+     "n": 63035,
+     "p": 0.7436,
+     "ci95": [
+      0.7402,
+      0.747
+     ]
+    },
+    "recall_100ms": {
+     "k": 48048,
+     "n": 62476,
+     "p": 0.7691,
+     "ci95": [
+      0.7657,
+      0.7724
+     ]
+    },
+    "precision_100ms": {
+     "k": 48048,
+     "n": 63035,
+     "p": 0.7622,
+     "ci95": [
+      0.7589,
+      0.7656
+     ]
+    },
+    "octave_errors_50ms": 570,
+    "position_exact": {
+     "k": 20392,
+     "n": 46873,
+     "p": 0.435,
+     "ci95": [
+      0.4306,
+      0.4395
+     ]
+    },
+    "position_same_string": {
+     "k": 20392,
+     "n": 46873,
+     "p": 0.435,
+     "ci95": [
+      0.4306,
+      0.4395
+     ]
+    },
+    "position_fret_within_2": {
+     "k": 20392,
+     "n": 46873,
+     "p": 0.435,
+     "ci95": [
+      0.4306,
+      0.4395
+     ]
+    },
+    "e2e_recall": {
+     "k": 20460,
+     "n": 62476,
+     "p": 0.3275,
+     "ci95": [
+      0.3238,
+      0.3312
+     ]
+    },
+    "e2e_precision": {
+     "k": 20460,
+     "n": 62877,
+     "p": 0.3254,
+     "ci95": [
+      0.3217,
+      0.3291
+     ]
+    },
+    "playability_pred": {
+     "notes": 62885,
+     "max_fret_span": 21,
+     "median_of_file_p95_span": 4,
+     "span_gt4": {
+      "k": 6786,
+      "n": 62885,
+      "p": 0.1079,
+      "ci95": [
+       0.1055,
+       0.1104
+      ]
+     },
+     "shifts_per_second": 0.3754,
+     "shifts_per_100_notes": 6.22,
+     "hard_jump_notes": {
+      "k": 166,
+      "n": 49922,
+      "p": 0.0033,
+      "ci95": [
+       0.0029,
+       0.0039
+      ]
+     },
+     "impossible_same_string": {
+      "k": 3893,
+      "n": 62885,
+      "p": 0.0619,
+      "ci95": [
+       0.06,
+       0.0638
+      ]
+     }
+    },
+    "playability_ref": {
+     "notes": 62476,
+     "max_fret_span": 14,
+     "median_of_file_p95_span": 2,
+     "span_gt4": {
+      "k": 478,
+      "n": 62476,
+      "p": 0.0077,
+      "ci95": [
+       0.007,
+       0.0084
+      ]
+     },
+     "shifts_per_second": 0.2959,
+     "shifts_per_100_notes": 4.9,
+     "hard_jump_notes": {
+      "k": 34,
+      "n": 58229,
+      "p": 0.0006,
+      "ci95": [
+       0.0004,
+       0.0008
+      ]
+     },
+     "impossible_same_string": {
+      "k": 47,
+      "n": 62476,
+      "p": 0.0008,
+      "ci95": [
+       0.0006,
+       0.001
+      ]
+     }
+    }
+   },
+   "nearest_previous": {
+    "files": 360,
+    "recall_50ms": {
+     "k": 46873,
+     "n": 62476,
+     "p": 0.7503,
+     "ci95": [
+      0.7468,
+      0.7536
+     ]
+    },
+    "precision_50ms": {
+     "k": 46873,
+     "n": 63035,
+     "p": 0.7436,
+     "ci95": [
+      0.7402,
+      0.747
+     ]
+    },
+    "recall_100ms": {
+     "k": 48048,
+     "n": 62476,
+     "p": 0.7691,
+     "ci95": [
+      0.7657,
+      0.7724
+     ]
+    },
+    "precision_100ms": {
+     "k": 48048,
+     "n": 63035,
+     "p": 0.7622,
+     "ci95": [
+      0.7589,
+      0.7656
+     ]
+    },
+    "octave_errors_50ms": 570,
+    "position_exact": {
+     "k": 25203,
+     "n": 46873,
+     "p": 0.5377,
+     "ci95": [
+      0.5332,
+      0.5422
+     ]
+    },
+    "position_same_string": {
+     "k": 25203,
+     "n": 46873,
+     "p": 0.5377,
+     "ci95": [
+      0.5332,
+      0.5422
+     ]
+    },
+    "position_fret_within_2": {
+     "k": 25203,
+     "n": 46873,
+     "p": 0.5377,
+     "ci95": [
+      0.5332,
+      0.5422
+     ]
+    },
+    "e2e_recall": {
+     "k": 25252,
+     "n": 62476,
+     "p": 0.4042,
+     "ci95": [
+      0.4003,
+      0.408
+     ]
+    },
+    "e2e_precision": {
+     "k": 25252,
+     "n": 62877,
+     "p": 0.4016,
+     "ci95": [
+      0.3978,
+      0.4054
+     ]
+    },
+    "playability_pred": {
+     "notes": 62885,
+     "max_fret_span": 20,
+     "median_of_file_p95_span": 4,
+     "span_gt4": {
+      "k": 5721,
+      "n": 62885,
+      "p": 0.091,
+      "ci95": [
+       0.0888,
+       0.0932
+      ]
+     },
+     "shifts_per_second": 0.2529,
+     "shifts_per_100_notes": 4.19,
+     "hard_jump_notes": {
+      "k": 255,
+      "n": 53990,
+      "p": 0.0047,
+      "ci95": [
+       0.0042,
+       0.0053
+      ]
+     },
+     "impossible_same_string": {
+      "k": 2510,
+      "n": 62885,
+      "p": 0.0399,
+      "ci95": [
+       0.0384,
+       0.0415
+      ]
+     }
+    },
+    "playability_ref": {
+     "notes": 62476,
+     "max_fret_span": 14,
+     "median_of_file_p95_span": 2,
+     "span_gt4": {
+      "k": 478,
+      "n": 62476,
+      "p": 0.0077,
+      "ci95": [
+       0.007,
+       0.0084
+      ]
+     },
+     "shifts_per_second": 0.2959,
+     "shifts_per_100_notes": 4.9,
+     "hard_jump_notes": {
+      "k": 34,
+      "n": 58229,
+      "p": 0.0006,
+      "ci95": [
+       0.0004,
+       0.0008
+      ]
+     },
+     "impossible_same_string": {
+      "k": 47,
+      "n": 62476,
+      "p": 0.0008,
+      "ci95": [
+       0.0006,
+       0.001
+      ]
+     }
+    }
+   },
+   "string_cnn": {
+    "files": 360,
+    "recall_50ms": {
+     "k": 46873,
+     "n": 62476,
+     "p": 0.7503,
+     "ci95": [
+      0.7468,
+      0.7536
+     ]
+    },
+    "precision_50ms": {
+     "k": 46873,
+     "n": 63035,
+     "p": 0.7436,
+     "ci95": [
+      0.7402,
+      0.747
+     ]
+    },
+    "recall_100ms": {
+     "k": 48048,
+     "n": 62476,
+     "p": 0.7691,
+     "ci95": [
+      0.7657,
+      0.7724
+     ]
+    },
+    "precision_100ms": {
+     "k": 48048,
+     "n": 63035,
+     "p": 0.7622,
+     "ci95": [
+      0.7589,
+      0.7656
+     ]
+    },
+    "octave_errors_50ms": 570,
+    "position_exact": {
+     "k": 25967,
+     "n": 46873,
+     "p": 0.554,
+     "ci95": [
+      0.5495,
+      0.5585
+     ]
+    },
+    "position_same_string": {
+     "k": 25967,
+     "n": 46873,
+     "p": 0.554,
+     "ci95": [
+      0.5495,
+      0.5585
+     ]
+    },
+    "position_fret_within_2": {
+     "k": 25967,
+     "n": 46873,
+     "p": 0.554,
+     "ci95": [
+      0.5495,
+      0.5585
+     ]
+    },
+    "e2e_recall": {
+     "k": 26034,
+     "n": 62476,
+     "p": 0.4167,
+     "ci95": [
+      0.4128,
+      0.4206
+     ]
+    },
+    "e2e_precision": {
+     "k": 26034,
+     "n": 62877,
+     "p": 0.414,
+     "ci95": [
+      0.4102,
+      0.4179
+     ]
+    },
+    "playability_pred": {
+     "notes": 62885,
+     "max_fret_span": 21,
+     "median_of_file_p95_span": 8,
+     "span_gt4": {
+      "k": 25310,
+      "n": 62885,
+      "p": 0.4025,
+      "ci95": [
+       0.3987,
+       0.4063
+      ]
+     },
+     "shifts_per_second": 1.0814,
+     "shifts_per_100_notes": 17.91,
+     "hard_jump_notes": {
+      "k": 928,
+      "n": 59433,
+      "p": 0.0156,
+      "ci95": [
+       0.0146,
+       0.0166
+      ]
+     },
+     "impossible_same_string": {
+      "k": 6371,
+      "n": 62885,
+      "p": 0.1013,
+      "ci95": [
+       0.099,
+       0.1037
+      ]
+     }
+    },
+    "playability_ref": {
+     "notes": 62476,
+     "max_fret_span": 14,
+     "median_of_file_p95_span": 2,
+     "span_gt4": {
+      "k": 478,
+      "n": 62476,
+      "p": 0.0077,
+      "ci95": [
+       0.007,
+       0.0084
+      ]
+     },
+     "shifts_per_second": 0.2959,
+     "shifts_per_100_notes": 4.9,
+     "hard_jump_notes": {
+      "k": 34,
+      "n": 58229,
+      "p": 0.0006,
+      "ci95": [
+       0.0004,
+       0.0008
+      ]
+     },
+     "impossible_same_string": {
+      "k": 47,
+      "n": 62476,
+      "p": 0.0008,
+      "ci95": [
+       0.0006,
+       0.001
+      ]
+     }
+    }
+   }
+  },
+  "oracle_notes": {
+   "lowest_fret": {
+    "position_exact": {
+     "k": 28365,
+     "n": 62476,
+     "p": 0.454,
+     "ci95": [
+      0.4501,
+      0.4579
+     ]
+    },
+    "position_same_string": {
+     "k": 28365,
+     "n": 62476,
+     "p": 0.454,
+     "ci95": [
+      0.4501,
+      0.4579
+     ]
+    },
+    "position_fret_within_2": {
+     "k": 28365,
+     "n": 62476,
+     "p": 0.454,
+     "ci95": [
+      0.4501,
+      0.4579
+     ]
+    },
+    "playability_pred": {
+     "files": 360,
+     "recall_50ms": null,
+     "precision_50ms": null,
+     "recall_100ms": null,
+     "precision_100ms": null,
+     "octave_errors_50ms": 0,
+     "position_exact": {
+      "k": 28365,
+      "n": 62476,
+      "p": 0.454,
+      "ci95": [
+       0.4501,
+       0.4579
+      ]
+     },
+     "position_same_string": {
+      "k": 28365,
+      "n": 62476,
+      "p": 0.454,
+      "ci95": [
+       0.4501,
+       0.4579
+      ]
+     },
+     "position_fret_within_2": {
+      "k": 28365,
+      "n": 62476,
+      "p": 0.454,
+      "ci95": [
+       0.4501,
+       0.4579
+      ]
+     },
+     "e2e_recall": null,
+     "e2e_precision": null,
+     "playability_pred": {
+      "notes": 62476,
+      "max_fret_span": 11,
+      "median_of_file_p95_span": 3,
+      "span_gt4": {
+       "k": 6491,
+       "n": 62476,
+       "p": 0.1039,
+       "ci95": [
+        0.1015,
+        0.1063
+       ]
+      },
+      "shifts_per_second": 0.3515,
+      "shifts_per_100_notes": 5.82,
+      "hard_jump_notes": {
+       "k": 158,
+       "n": 50926,
+       "p": 0.0031,
+       "ci95": [
+        0.0027,
+        0.0036
+       ]
+      },
+      "impossible_same_string": {
+       "k": 4706,
+       "n": 62476,
+       "p": 0.0753,
+       "ci95": [
+        0.0733,
+        0.0774
+       ]
+      }
+     },
+     "playability_ref": {
+      "notes": 62476,
+      "max_fret_span": 14,
+      "median_of_file_p95_span": 2,
+      "span_gt4": {
+       "k": 478,
+       "n": 62476,
+       "p": 0.0077,
+       "ci95": [
+        0.007,
+        0.0084
+       ]
+      },
+      "shifts_per_second": 0.2959,
+      "shifts_per_100_notes": 4.9,
+      "hard_jump_notes": {
+       "k": 34,
+       "n": 58229,
+       "p": 0.0006,
+       "ci95": [
+        0.0004,
+        0.0008
+       ]
+      },
+      "impossible_same_string": {
+       "k": 47,
+       "n": 62476,
+       "p": 0.0008,
+       "ci95": [
+        0.0006,
+        0.001
+       ]
+      }
+     }
+    }
+   },
+   "nearest_previous": {
+    "position_exact": {
+     "k": 38912,
+     "n": 62476,
+     "p": 0.6228,
+     "ci95": [
+      0.619,
+      0.6266
+     ]
+    },
+    "position_same_string": {
+     "k": 38912,
+     "n": 62476,
+     "p": 0.6228,
+     "ci95": [
+      0.619,
+      0.6266
+     ]
+    },
+    "position_fret_within_2": {
+     "k": 38912,
+     "n": 62476,
+     "p": 0.6228,
+     "ci95": [
+      0.619,
+      0.6266
+     ]
+    },
+    "playability_pred": {
+     "files": 360,
+     "recall_50ms": null,
+     "precision_50ms": null,
+     "recall_100ms": null,
+     "precision_100ms": null,
+     "octave_errors_50ms": 0,
+     "position_exact": {
+      "k": 38912,
+      "n": 62476,
+      "p": 0.6228,
+      "ci95": [
+       0.619,
+       0.6266
+      ]
+     },
+     "position_same_string": {
+      "k": 38912,
+      "n": 62476,
+      "p": 0.6228,
+      "ci95": [
+       0.619,
+       0.6266
+      ]
+     },
+     "position_fret_within_2": {
+      "k": 38912,
+      "n": 62476,
+      "p": 0.6228,
+      "ci95": [
+       0.619,
+       0.6266
+      ]
+     },
+     "e2e_recall": null,
+     "e2e_precision": null,
+     "playability_pred": {
+      "notes": 62476,
+      "max_fret_span": 12,
+      "median_of_file_p95_span": 2,
+      "span_gt4": {
+       "k": 2394,
+       "n": 62476,
+       "p": 0.0383,
+       "ci95": [
+        0.0368,
+        0.0399
+       ]
+      },
+      "shifts_per_second": 0.1545,
+      "shifts_per_100_notes": 2.56,
+      "hard_jump_notes": {
+       "k": 191,
+       "n": 55080,
+       "p": 0.0035,
+       "ci95": [
+        0.003,
+        0.004
+       ]
+      },
+      "impossible_same_string": {
+       "k": 1881,
+       "n": 62476,
+       "p": 0.0301,
+       "ci95": [
+        0.0288,
+        0.0315
+       ]
+      }
+     },
+     "playability_ref": {
+      "notes": 62476,
+      "max_fret_span": 14,
+      "median_of_file_p95_span": 2,
+      "span_gt4": {
+       "k": 478,
+       "n": 62476,
+       "p": 0.0077,
+       "ci95": [
+        0.007,
+        0.0084
+       ]
+      },
+      "shifts_per_second": 0.2959,
+      "shifts_per_100_notes": 4.9,
+      "hard_jump_notes": {
+       "k": 34,
+       "n": 58229,
+       "p": 0.0006,
+       "ci95": [
+        0.0004,
+        0.0008
+       ]
+      },
+      "impossible_same_string": {
+       "k": 47,
+       "n": 62476,
+       "p": 0.0008,
+       "ci95": [
+        0.0006,
+        0.001
+       ]
+      }
+     }
+    }
+   },
+   "string_cnn": {
+    "position_exact": {
+     "k": 34408,
+     "n": 62476,
+     "p": 0.5507,
+     "ci95": [
+      0.5468,
+      0.5546
+     ]
+    },
+    "position_same_string": {
+     "k": 34408,
+     "n": 62476,
+     "p": 0.5507,
+     "ci95": [
+      0.5468,
+      0.5546
+     ]
+    },
+    "position_fret_within_2": {
+     "k": 34408,
+     "n": 62476,
+     "p": 0.5507,
+     "ci95": [
+      0.5468,
+      0.5546
+     ]
+    },
+    "playability_pred": {
+     "files": 360,
+     "recall_50ms": null,
+     "precision_50ms": null,
+     "recall_100ms": null,
+     "precision_100ms": null,
+     "octave_errors_50ms": 0,
+     "position_exact": {
+      "k": 34408,
+      "n": 62476,
+      "p": 0.5507,
+      "ci95": [
+       0.5468,
+       0.5546
+      ]
+     },
+     "position_same_string": {
+      "k": 34408,
+      "n": 62476,
+      "p": 0.5507,
+      "ci95": [
+       0.5468,
+       0.5546
+      ]
+     },
+     "position_fret_within_2": {
+      "k": 34408,
+      "n": 62476,
+      "p": 0.5507,
+      "ci95": [
+       0.5468,
+       0.5546
+      ]
+     },
+     "e2e_recall": null,
+     "e2e_precision": null,
+     "playability_pred": {
+      "notes": 62476,
+      "max_fret_span": 14,
+      "median_of_file_p95_span": 6,
+      "span_gt4": {
+       "k": 25572,
+       "n": 62476,
+       "p": 0.4093,
+       "ci95": [
+        0.4055,
+        0.4132
+       ]
+      },
+      "shifts_per_second": 1.0727,
+      "shifts_per_100_notes": 17.77,
+      "hard_jump_notes": {
+       "k": 1151,
+       "n": 59834,
+       "p": 0.0192,
+       "ci95": [
+        0.0182,
+        0.0204
+       ]
+      },
+      "impossible_same_string": {
+       "k": 7876,
+       "n": 62476,
+       "p": 0.1261,
+       "ci95": [
+        0.1235,
+        0.1287
+       ]
+      }
+     },
+     "playability_ref": {
+      "notes": 62476,
+      "max_fret_span": 14,
+      "median_of_file_p95_span": 2,
+      "span_gt4": {
+       "k": 478,
+       "n": 62476,
+       "p": 0.0077,
+       "ci95": [
+        0.007,
+        0.0084
+       ]
+      },
+      "shifts_per_second": 0.2959,
+      "shifts_per_100_notes": 4.9,
+      "hard_jump_notes": {
+       "k": 34,
+       "n": 58229,
+       "p": 0.0006,
+       "ci95": [
+        0.0004,
+        0.0008
+       ]
+      },
+      "impossible_same_string": {
+       "k": 47,
+       "n": 62476,
+       "p": 0.0008,
+       "ci95": [
+        0.0006,
+        0.001
+       ]
+      }
+     }
+    }
+   }
+  },
+  "by_mode": {
+   "comp": {
+    "lowest_fret": {
+     "e2e_recall": {
+      "k": 15946,
+      "n": 45615,
+      "p": 0.3496,
+      "ci95": [
+       0.3452,
+       0.354
+      ]
+     },
+     "oracle_position_exact": {
+      "k": 23137,
+      "n": 45615,
+      "p": 0.5072,
+      "ci95": [
+       0.5026,
+       0.5118
+      ]
+     }
+    },
+    "nearest_previous": {
+     "e2e_recall": {
+      "k": 20597,
+      "n": 45615,
+      "p": 0.4515,
+      "ci95": [
+       0.447,
+       0.4561
+      ]
+     },
+     "oracle_position_exact": {
+      "k": 32187,
+      "n": 45615,
+      "p": 0.7056,
+      "ci95": [
+       0.7014,
+       0.7098
+      ]
+     }
+    },
+    "string_cnn": {
+     "e2e_recall": {
+      "k": 18389,
+      "n": 45615,
+      "p": 0.4031,
+      "ci95": [
+       0.3986,
+       0.4076
+      ]
+     },
+     "oracle_position_exact": {
+      "k": 25656,
+      "n": 45615,
+      "p": 0.5624,
+      "ci95": [
+       0.5579,
+       0.567
+      ]
+     }
+    }
+   },
+   "solo": {
+    "lowest_fret": {
+     "e2e_recall": {
+      "k": 4514,
+      "n": 16861,
+      "p": 0.2677,
+      "ci95": [
+       0.2611,
+       0.2745
+      ]
+     },
+     "oracle_position_exact": {
+      "k": 5228,
+      "n": 16861,
+      "p": 0.3101,
+      "ci95": [
+       0.3031,
+       0.3171
+      ]
+     }
+    },
+    "nearest_previous": {
+     "e2e_recall": {
+      "k": 4655,
+      "n": 16861,
+      "p": 0.2761,
+      "ci95": [
+       0.2694,
+       0.2829
+      ]
+     },
+     "oracle_position_exact": {
+      "k": 6725,
+      "n": 16861,
+      "p": 0.3988,
+      "ci95": [
+       0.3915,
+       0.4063
+      ]
+     }
+    },
+    "string_cnn": {
+     "e2e_recall": {
+      "k": 7645,
+      "n": 16861,
+      "p": 0.4534,
+      "ci95": [
+       0.4459,
+       0.4609
+      ]
+     },
+     "oracle_position_exact": {
+      "k": 8752,
+      "n": 16861,
+      "p": 0.5191,
+      "ci95": [
+       0.5115,
+       0.5266
+      ]
+     }
+    }
+   }
+  },
+  "offset_s": {
+   "median": -0.0031,
+   "min": -0.3979,
+   "max": 0.009,
+   "nonzero_files": 246
+  },
+  "playability_reference_human": {
+   "notes": 62476,
+   "max_fret_span": 14,
+   "median_of_file_p95_span": 2,
+   "span_gt4": {
+    "k": 478,
+    "n": 62476,
+    "p": 0.0077,
+    "ci95": [
+     0.007,
+     0.0084
+    ]
+   },
+   "shifts_per_second": 0.2959,
+   "shifts_per_100_notes": 4.9,
+   "hard_jump_notes": {
+    "k": 34,
+    "n": 58229,
+    "p": 0.0006,
+    "ci95": [
+     0.0004,
+     0.0008
+    ]
+   },
+   "impossible_same_string": {
+    "k": 47,
+    "n": 62476,
+    "p": 0.0008,
+    "ci95": [
+     0.0006,
+     0.001
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,333 @@
+% CSE 587 Final Project Report — ACL Format
+\pdfoutput=1
+
+\documentclass[11pt]{article}
+
+\usepackage{acl}
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{multirow}
+\usepackage{url}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+
+\title{Say It, Show It, Then Play It: Multimodal Speech and Video Grounding\\for End-to-End Guitar Tablature Transcription}
+
+\author{Matheus Mesquita Viana \\
+  The Pennsylvania State University \\
+  {\tt mmv5513@psu.edu}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Automatic guitar tablature transcription suffers from a severe data bottleneck. Existing models rely heavily on GuitarSet, a three-hour studio corpus of solo acoustic playing, and lose substantial accuracy on real-world recordings. Meanwhile, thousands of YouTube guitar tutorials pair spoken fingering instructions, on-screen fretboard or tablature graphics, and synchronized guitar audio. We present \textbf{TutorTab}, a multimodal grounding and transcription framework that turns narrated tutorial videos into large-scale position-annotated training data and evaluates the resulting corpus on end-to-end audio-to-tablature transcription. For spoken fingering extraction (RQ1), few-shot context-aware LLM prompting reaches 0.734 event F1 against a 0.376 rule-based baseline and raises relative-reference recall from 6.1\% to 39.7\%, scaling to 21,959 extracted events across 224 lessons (56.4 hours) with 89\% audio pitch verification. Responding to proposal feedback on grounding language in vision, we introduce video frame grounding and on-screen tablature reading (RQ2), achieving 95.6\% string-and-fret accuracy (100.0\% at confidence $\ge 0.6$) against a 22.0\% mismatched-frame negative control and yielding over 518,000 timed note positions across 891 Grade A/B lessons. Training downstream transcription and sequence models on this corpus (RQ3) produces statistically significant gains on a locked held-out test set of 122 lessons and 60 GuitarSet-05 tracks. Our single-checkpoint domain-adapted detector paired with a Kong-embedding string probe, three-seed BiGRU, and HMM raises held-out lesson standing E2E F1 from 0.4884 to 0.5699 ($p = 0.0013$) and held-out GuitarSet-05 E2E F1 from 73.4\% to 81.9\% ($+8.4$ points, $p < 0.0001$). Finally, we present controlled diagnostic and negative results exposing why synthetic band-mix benchmarks fail to predict commercial studio mixes, and release an interactive 60-fps play-along web application.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+Guitar transcription poses a structural ambiguity that piano transcription avoids. On a standard six-string guitar, a single musical pitch can be played at up to five distinct string-and-fret positions on the neck. Acoustic pitch detection alone leaves this choice underdetermined, yet the selected fingering dictates whether a passage is physically playable. Existing tablature systems learn string assignment almost exclusively from GuitarSet~\cite{xi2018guitarset}, which contains roughly three hours of solo acoustic guitar recorded in a studio. When those models encounter real-world electric tones, fingerpicked arrangements, or commercial band mixes, transcription quality drops sharply~\cite{riley2024highres}.
+
+Instructional guitar videos on YouTube offer a natural, continuously growing source of position-labeled audio. In a typical lesson, a teacher demonstrates a passage and walks through the fingering aloud, saying phrases such as ``third fret on the B string, then slide up two,'' while showing the left hand and often displaying synchronized on-screen tablature. Unlocking this supervision requires solving three coupled problems. First, spoken instructions are informal, ellipsis-heavy, and corrupted by automatic speech recognition errors, making structured extraction a coreference-rich NLP task. Second, speech and playing are frequently out of sync in instructional video~\cite{han2022tan}, so extracted mentions must be grounded in both audio and visual frames. Third, mined labels only matter if they measurably improve downstream guitar tablature transcription on unseen recordings.
+
+In our initial proposal, we framed TutorTab primarily as spoken fingering event extraction paired with an audio pitch check. Instructor feedback noted that a purely text-and-audio formulation risked resembling traditional event extraction and recommended incorporating video to ground the task directly. We adopted that direction as a central pillar of this work. Alongside spoken extraction (RQ1), we built a video-grounding and on-screen tablature reading pipeline (RQ2) that verifies fretboard positions from video frames and scales TutorTab to over 518,000 position-labeled notes across hundreds of YouTube tutorials. We then tested whether this multimodal corpus enables stronger end-to-end guitar transcription and sequence-modeled fingering assignment (RQ3), culminating in a live play-along application, \textbf{TutorTab Studio}.
+
+Specifically, we investigate three research questions.
+\begin{itemize}
+    \item \textbf{RQ1 (Spoken Extraction).} How accurately can LLMs extract structured fingering events from noisy tutorial transcripts compared with a rule-based parser, and how much does conversational context help resolve relative references?
+    \item \textbf{RQ2 (Multimodal Audio and Video Grounding).} Can audio pitch verification and video frame grounding reliably confirm fretboard positions and scale position-labeled guitar audio far beyond GuitarSet?
+    \item \textbf{RQ3 (Downstream End-to-End Transcription and Sequence Modeling).} Does training note detectors and sequence-based string-assignment models on the mined multimodal corpus yield statistically significant gains on held-out lessons, GuitarSet, and full-band mixes, and what bottlenecks remain on commercial studio recordings?
+\end{itemize}
+
+\paragraph{Summary of Contributions.}
+This work makes four contributions.
+\begin{enumerate}
+    \item \textbf{Multimodal Data Engine (RQ1 and RQ2).} We evaluate spoken fingering extraction on 541 gold mentions and scale extraction to 224 lessons (21,959 events, 89\% audio pitch-verified). We add video frame grounding (95.6\% accuracy vs.\ 22.0\% negative control) and on-screen tablature reading to build a corpus of 891 Grade A/B lessons exceeding 518,000 timed position labels.
+    \item \textbf{End-to-End Transcription and Sequence Modeling (RQ3).} We adapt a piano transcription architecture~\cite{kong2021highres} to guitar using separated band-mix augmentation and pair it with \texttt{playing\_model\_r5}, which combines frozen 1,024-d acoustic embeddings, a three-seed BiGRU, and a learned HMM. On our locked held-out test split (122 lessons + 60 GuitarSet-05 tracks), this single-checkpoint system beats our prior CRNN baseline by $+8.2$ points on lesson standing E2E F1 ($p = 0.0013$) and $+8.4$ points on GuitarSet-05 E2E F1 (81.9\% vs.\ 73.4\%, $p < 0.0001$).
+    \item \textbf{Diagnostic and Negative Results.} We document why higher note-detection F1 initially degraded E2E tablature accuracy through piano-like decay overlaps, and we analyze three controlled negative results on commercial studio mixes (frame-supervision masking, gated synthetic strum decoding, and MoisesDB noisy-student distillation).
+    \item \textbf{Open Code and Play-Along System.} We release reproducible evaluation code, corpus metadata, and \textbf{TutorTab Studio}, a 60-fps interactive web application displaying photorealistic vibrating fretboards, scrolling tablature, chord sheets, synced live video, and stem isolation.
+\end{enumerate}
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]{figure/fig1_pipeline.pdf}
+    \caption{Overview of the TutorTab system. Stage 1 extracts spoken fingering events (RQ1) and grounds fretboard positions via video frames and on-screen tablature (RQ2) to build a 518k-note corpus. Stage 2 adapts a high-resolution note detector with adaptive solo/band routing and predicts string-and-fret sequences using a frozen-embedding probe, BiGRU, and HMM (RQ3). Stage 3 renders synchronized fretboard and chord-sheet guidance in TutorTab Studio.}
+    \label{fig:pipeline}
+\end{figure*}
+
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Automatic Guitar Tablature Transcription.}
+Early neural guitar tablature models predict fret activations directly per string from audio spectrograms. TabCNN~\cite{wiggins2019tabcnn} introduced a convolutional architecture trained and evaluated on GuitarSet~\cite{xi2018guitarset}, establishing the standard tablature evaluation metrics. FretNet~\cite{cwitkowitz2023fretnet} extended this paradigm with continuous pitch-deviation estimation to capture expressive bends and vibrato. General polyphonic note transcribers such as Basic Pitch~\cite{bittner2022basicpitch} and MT3~\cite{gardner2022mt3} achieve strong multipitch recall on clean solo audio but output only MIDI pitch and onset without string or fret assignments. \citet{riley2024highres} highlighted the domain shift problem directly, showing that MT3 drops from 90.0 F1 on GuitarSet to 52.4 F1 on commercial guitar recordings, and mitigated label scarcity by aligning commercial scores to audio and fine-tuning the high-resolution piano transcription network of \citet{kong2021highres}. TutorTab adopts the same piano-to-guitar domain adaptation insight while replacing commercial score alignment with open multimodal instructional video mining.
+
+\paragraph{Tablature as Symbolic Sequence Modeling.}
+A parallel line of research treats guitar tablature as a structured language. DadaGP~\cite{sarmento2021dadagp} tokenized 26,181 GuitarPro songs to enable autoregressive and transformer modeling over symbolic guitar scores. MIDI-to-Tab~\cite{edwards2024miditotab} cast string-and-fret assignment as masked language modeling over symbolic note sequences, demonstrating that left-hand ergonomic continuity can be learned purely from tablature corpora. Because these models operate on symbolic MIDI without acoustic input, they cannot exploit string-specific timbre cues (such as the warmer fundamental and harmonic profile of a wound string played higher on the neck). Our playing model bridges both views by fusing contextual acoustic embeddings from the note detector with a bidirectional recurrent sequence prior and a learned Hidden Markov Model.
+
+\paragraph{Learning from Multimodal Instructional Video.}
+Narrated instructional videos have long served as weak supervision in vision and NLP. \citet{malmaud2015cookin} aligned recipe text to cooking videos by combining speech transcripts with visual detectors, and HowTo100M~\cite{miech2019howto100m} scaled narrated video-text pairs to over 100 million clips. Critically, \citet{han2022tan} audited ten hours of HowTo100M and showed that only 30\% of narration sentences are visually alignable and only 15\% align accurately in time. This temporal mismatch motivates TutorTab's explicit audio pitch verification and video frame grounding steps.
+
+\paragraph{Speech Recognition, LLM Extraction, and Source Separation.}
+Robust transcription of long-form tutorial speech relies on Whisper~\cite{radford2023whisper} and WhisperX~\cite{bain2023whisperx}, which adds voice activity detection and forced phoneme alignment for accurate word-level timestamps. Few-shot in-context learning~\cite{brown2020gpt3} enables structured JSON event extraction from informal speech without gradient updates, while multimodal music LLMs such as LLark~\cite{gardner2024llark} focus on captioning, chords, and tempo without predicting fretboard positions. For full-band recordings, Hybrid Transformer Demucs~\cite{rouard2023htdemucs} provides six-stem separation (including a dedicated guitar stem), and multitrack datasets such as MedleyDB~\cite{bittner2014medleydb} and MoisesDB~\cite{pereira2023moisesdb} enable cross-domain analysis. Beat This!~\cite{foscarin2024beatthis} supplies DBN-free beat and downbeat tracking for bar-level arrangement.
+
+\paragraph{Research Gap.}
+Prior work either trains audio-to-tab models on small studio corpora~\cite{xi2018guitarset,wiggins2019tabcnn}, models tablature purely symbolically~\cite{edwards2024miditotab}, or mines instructional video without acoustic verification~\cite{miech2019howto100m}. No prior system combines LLM extraction of spoken fingering instructions, visual grounding in tutorial video frames, and end-to-end neural transcription evaluated on a locked real-world test split.
+
+\section{Data and Multimodal Grounding (RQ1 and RQ2)}
+\label{sec:data}
+
+Because no existing dataset pairs narrated guitar tutorials with verified fretboard positions at scale, we constructed the \textbf{TutorTab} corpus directly from public YouTube guitar lessons. To respect copyright, our released dataset distributes only YouTube video IDs, timestamps, transcripts, extracted events, and derived annotations, following the release protocol of HowTo100M~\cite{miech2019howto100m}.
+
+\subsection{Tutorial Collection and Spoken Event Schema}
+We harvested 7,632 candidate videos across major instructional channels (Marty Music, Jon MacLennan, GuitarZero2Hero, JustinGuitar, and Clapton-focused song tutorials) and screened captions for play-and-explain density. Audio was transcribed with MLX Whisper (\texttt{large-v3-turbo}) and WhisperX forced alignment~\cite{bain2023whisperx}, guarded by an automatic hallucination filter that checks word-count ratios against YouTube captions.
+
+Each spoken fingering mention maps to a JSON event validated against a strict schema containing \texttt{string} (1--6), \texttt{fret} (0--24), \texttt{finger} (index through thumb), \texttt{technique} (pick, hammer-on, pull-off, slide, bend, vibrato, mute), optional \texttt{chord} name and shape, \texttt{reference} type (explicit or relative), and grounded play timestamp. Teacher conventions vary widely across capo placement, alternate tunings, and reversed string numbering. Our pipeline tracks spoken context (active capo or tuning) and generates candidate pitch readings that audio grounding resolves automatically.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\textbf{Dataset Split} & \textbf{Lessons} & \textbf{GuitarSet} & \textbf{Gr.\ A} & \textbf{Notes} \\
+\midrule
+Train & 685 & 240 (00--03) & -- & $>400\text{k}$ \\
+Dev (Validation) & 84 & 60 (04) & 12 & $\sim 52\text{k}$ \\
+Held-Out Test & 122 & 60 (05) & 57 & $\sim 66\text{k}$ \\
+\midrule
+\textbf{Total} & \textbf{891} & \textbf{360} & \textbf{69} & \textbf{$>518\text{k}$} \\
+\bottomrule
+\end{tabular}
+\caption{Composition of the multimodal TutorTab training, validation, and locked held-out test splits. GuitarSet is split strictly by player (00--03 train, 04 dev, 05 test). Lessons are split by song closure so no song appears across splits.}
+\label{tab:dataset}
+\end{table}
+
+\subsection{Spoken Extraction and Audio Pitch Check (RQ1)}
+We compare four extraction systems over identical transcript windows.
+\begin{itemize}
+    \item \textbf{Rules.} A hand-written regular grammar over string names, ordinal variants, and fret numbers with no coreference resolution.
+    \item \textbf{Zero-shot LLM.} An API LLM prompted with the JSON event schema and a transcript window.
+    \item \textbf{Few-shot LLM.} The same prompt augmented with annotated examples drawn exclusively from non-test videos.
+    \item \textbf{Few-shot + Context.} Few-shot prompting where each window receives previously extracted events from the preceding minute to resolve relative mentions such as ``same shape, up two frets.''
+\end{itemize}
+
+Every extracted event predicts a MIDI pitch under active tuning ($\text{pitch} = \text{open\_midi}[\text{string}] + \text{fret}$). During audio grounding, we search a local window around the utterance using Basic Pitch~\cite{bittner2022basicpitch} note detections and Constant-Q Transform chroma energy, placing the event at the strongest matching onset or flagging it as unverified.
+
+\subsection{Video Grounding and On-Screen Tablature Mining (RQ2)}
+Spoken instructions capture isolated anchor notes but leave dense passages unlabeled. Addressing the proposal review directly, we added two visual grounding stages. First, for spoken mentions whose audio pitch is confirmed, we sample tutorial video frames at the grounded onset and query a vision-language model to verify the teacher's exact left-hand string-and-fret position. To confirm that the model reads visual fretboard cues directly, we construct a \textbf{mismatched-frame negative control} ($n = 82$) pairing real audio and pitch queries with frames from unrelated moments.
+
+Second, we built an automated on-screen tablature reader targeting instructional channels that display synchronized six-line tablature or animated fretboard diagrams (\texttt{printed\_A} and \texttt{gz2h\_A} sources). Each video is audited for audio-tab alignment quality into Grade A (high-precision reference spans) and Grade B (dense training spans). All splits enforce strict \textbf{song closure} so that tutorials for the same song never cross between train, dev, and test. Table~\ref{tab:dataset} summarizes the resulting 891-lesson corpus (>518,000 position-labeled notes) paired with player-disjoint GuitarSet splits.
+
+\section{End-to-End Transcription Models (RQ3)}
+\label{sec:models}
+
+Figure~\ref{fig:pipeline} illustrates the full inference pipeline taking raw guitar or full-band audio to synchronized string-and-fret tablature.
+
+\subsection{Adaptive Front-End and Note Detector}
+Real recordings span clean solo acoustic lessons and heavily mastered full-band tracks. At inference time, an adaptive router measures the energy ratio between separated non-guitar stems and the guitar stem via Hybrid Transformer Demucs (\texttt{htdemucs\_6s})~\cite{rouard2023htdemucs}. Solo recordings (band ratio $< 0.25$) pass directly as raw mix audio to preserve acoustic transients. Full-band recordings route through the summed \texttt{guitar + other} stems after tuning normalization.
+
+For polyphonic note detection, we fine-tune the high-resolution piano transcription architecture of \citet{kong2021highres} (20.2M parameters, predicting frame, regressed onset, offset, and velocity heads) on our 685 training lessons and 240 GuitarSet tracks. We train four main detector variants on Colab L4 GPUs.
+\begin{itemize}
+    \item \textbf{\texttt{mix\_v1} and \texttt{sep\_v1}.} Fine-tuned on raw mixes (with 25\% synthetic band-mix augmentation) or separated \texttt{guitar + other} stems.
+    \item \textbf{\texttt{sep\_v2\_bandmix} (\texttt{sep\_v2\_s0}).} Trained on Demucs-separated lessons plus 8,000 true post-Demucs band-mix clips, adding negative frame supervision outside a 600\,ms decay tail (\texttt{--lesson-neg-frame}) and loss clipping (\texttt{--loss-clip 2.0}) to stabilize frame logits.
+    \item \textbf{\texttt{sep\_v2\_mun\_s0}.} Replaces fixed 600\,ms negative frame targets with \texttt{mask\_until\_next} (masking frame loss on active pitches until the next same-pitch onset or 3.0\,s cap), drops loss clipping, and adds gain, EQ, and pitch-shift augmentation on the separation bank.
+    \item \textbf{\texttt{sep\_v2\_mun\_moises\_s0}.} Adds 20\% noisy-student~\cite{xie2020noisystudent} batches from 198 MoisesDB~\cite{pereira2023moisesdb} multitrack songs where clean guitar stems are pseudo-labeled by \texttt{sep\_v2\_s0} and the student trains on Demucs-separated full mixes.
+\end{itemize}
+
+\subsection{Playing Model: Tablature as Multimodal Sequence Modeling}
+Given detected notes $(t_i, p_i)$, assigning each note to a valid string $s_i \in \{1,\dots,6\}$ (which uniquely determines fret $f_i = p_i - \text{open\_midi}[s_i]$) requires combining local acoustic timbre with sequential hand ergonomics. Earlier iterations (\texttt{r3}, \texttt{r4}) trained a standalone spectrogram CNN per note (\texttt{cnn3}, \texttt{cnn4b}) fed into a three-seed bidirectional GRU and a learned first-order HMM.
+
+In \texttt{playing\_model\_r5}, we exploit a key representation insight. Right before their final linear layers, the fine-tuned Kong \texttt{frame\_model} and \texttt{reg\_onset\_model} already compute 1,024-dimensional contextual acoustic embeddings at every note onset with zero extra forward passes. We train a two-layer MLP string probe (\texttt{kong\_string\_probe}) on out-of-fold embeddings over 297,000 training notes (735 lessons + GuitarSet 00--03), then fuse its log-probabilities with the three-seed BiGRU sequence prior and HMM transition costs via Viterbi decoding:
+\begin{equation}
+\begin{aligned}
+\hat{\mathbf{s}} = \arg\max_{\mathbf{s}} &\sum_{i=1}^{N} \Big( \log P_{\text{probe}}(s_i \mid \mathbf{e}_i) \\
+&\quad + \lambda \log P_{\text{BiGRU}}(s_i \mid \mathbf{p}, \mathbf{t}) \Big) \\
+&+ w_{\text{tr}} \sum_{i=2}^{N} \psi(s_{i-1}, s_i),
+\end{aligned}
+\label{eq:viterbi}
+\end{equation}
+where $\mathbf{e}_i \in \mathbb{R}^{1024}$ is the frozen Kong embedding, $\lambda = 2$ weights the sequence prior, and $w_{\text{tr}} = 1$ weights the learned fretboard transition cost $\psi$.
+
+\subsection{Arrangement Layer and TutorTab Studio}
+To produce musician-ready output, Beat This!~\cite{foscarin2024beatthis} estimates beats and downbeats from the full audio mix (avoiding stem-routing drift during solo intros), while a neural chord model (\texttt{c8-s1}) decodes bar-level chord labels and playable voicing shapes. We built \textbf{TutorTab Studio}, a React and TypeScript web application powered by HTML5 Canvas rendering at 60\,fps. The interface synchronizes an animated horizontal guitar neck (switchable between Wine Red Les Paul and Matte Black Acoustic models) with a scrolling tablature highway, an editorial chord-sheet view with one-click section looping, a \texttt{Hold shape} overlay that reveals sustained chord grips behind fingerpicked arpeggios, WebAudio tablature synthesis, and live \texttt{Mix / Guitar / Band} stem isolation.
+
+\section{Experimental Settings}
+\label{sec:setup}
+
+\paragraph{Evaluation Metrics.}
+For \textbf{RQ1}, we score exact string-and-fret event precision, recall, and F1 over 541 gold mentions, along with per-field accuracy and recall split by explicit versus relative references. For \textbf{RQ2}, we report video string-and-fret grounding accuracy on 275 real frames versus 82 mismatched negative-control frames. For \textbf{RQ3}, note detection and end-to-end tablature follow \texttt{mir\_eval} conventions~\cite{raffel2014mireval} with a $\pm 50$\,ms onset tolerance. Our primary metric is \textbf{Standing E2E F1}, defined as the mean exact $(\text{onset} \pm 50\text{ ms}, \text{pitch}, \text{string}, \text{fret})$ F1 across Grade-A lessons inside labeled reference spans. We also report Grade-A+B lesson E2E F1, GuitarSet detection and E2E F1, and 10,000-sample paired bootstrap 95\% confidence intervals ($p$-values one-sided for improvement over baseline).
+
+\paragraph{Test-Set Hygiene and Label-Free Commercial Metric.}
+All model selection, threshold sweeps, and ablations were performed strictly on the dev split (12 Grade-A dev lessons + GuitarSet player 04). The held-out test split (122 test lessons, 57 Grade-A + 60 GuitarSet-05 tracks) remained locked until final evaluation and was scored exactly once. To measure real commercial full-band recordings without leaking test songs, we introduce a \textbf{label-free strum metric} over 12 non-test original recordings. Using fixed chord-model bars, we compute note-level chord-tone pitch-class coverage minus non-chord pitch-class coverage across all chord-bearing bars.
+
+\paragraph{Implementation Details.}
+Kong fine-tuning runs on NVIDIA L4 GPUs (batch size 12, 5\,s audio chunks, AMP enabled, initial learning rate halved after 3 stagnant dev evaluations). Local inference, playing-model training, and Demucs separation run on Apple Silicon (M4 Pro, 48\,GB unified memory, PyTorch MPS). All LLM extraction calls are content-hash cached for deterministic reproduction, and 305 unit and integration tests verify the pipeline.
+
+\section{Results and Analysis}
+\label{sec:results}
+
+\subsection{RQ1 and RQ2: Spoken Extraction and Video Grounding}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+\textbf{System} & \textbf{Prec.} & \textbf{Rec.} & \textbf{F1} & \textbf{Exp. R} & \textbf{Rel. R} \\
+\midrule
+Rules & 0.574 & 0.279 & 0.376 & 0.349 & 0.061 \\
+Zero-shot LLM & 0.726 & 0.638 & 0.679 & 0.744 & 0.305 \\
+Few-shot LLM & 0.783 & \textbf{0.688} & 0.732 & \textbf{0.790} & 0.366 \\
+Few-shot + Ctx & \textbf{0.789} & 0.686 & \textbf{0.734} & 0.778 & \textbf{0.397} \\
+\bottomrule
+\end{tabular}
+\caption{RQ1 spoken fingering extraction on 541 gold mentions. Adding few-shot examples raises F1 by $+35.6$ points over rules, and adding 1-minute event context raises relative-reference recall (Rel.\ R) to 39.7\% ($6.5\times$ rules).}
+\label{tab:rq1}
+\end{table}
+
+Table~\ref{tab:rq1} and Figure~\ref{fig:rq12}(a) present the RQ1 extraction results. The rule-based parser achieves 0.376 F1 and captures only 6.1\% of relative references because teachers routinely omit explicit string names when shifting shapes. Zero-shot LLM prompting nearly doubles overall F1 to 0.679, while few-shot examples lift F1 to 0.732 (fret accuracy 94.9\%, technique accuracy 91.2\%). Adding preceding-minute event context (\texttt{fewshot\_ctx}) yields the highest precision (0.789), string accuracy (84.7\%), and relative-reference recall (39.7\%). Scaling extraction across 224 lessons (56.4 hours) produces 21,959 events with \texttt{fewshot} (389 events/hour) and 21,347 with \texttt{fewshot\_ctx}, of which 89\%--90\% pass audio pitch verification (87\% on open-chord lessons and 92\%--93\% on riff and solo lessons).
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.98\textwidth]{figure/fig2_rq1_rq2_grounding.pdf}
+    \caption{(a) RQ1 spoken fingering extraction across 541 gold mentions, highlighting the $6.5\times$ jump in relative-reference recall from rules to few-shot context prompting. (b) RQ2 video frame grounding accuracy across 275 real frames versus 82 mismatched negative-control frames.}
+    \label{fig:rq12}
+\end{figure*}
+
+Figure~\ref{fig:rq12}(b) evaluates RQ2 video grounding. Across 275 real tutorial frames spanning 10 videos, visual grounding reaches \textbf{95.6\%} string-and-fret accuracy (263/275), far exceeding chance (29.6\%) and the lowest-fret heuristic (36.0\%). Filtering to high-confidence predictions ($\ge 0.6$, $n = 101$) reaches \textbf{100.0\%} accuracy. On the mismatched-frame negative control ($n = 82$), accuracy collapses to 22.0\% overall and 5.6\% at confidence $\ge 0.6$. This sharp separation proves that the model grounds fretboard positions directly in visual frame evidence.
+
+\subsection{RQ3: Official Held-Out Test Results}
+
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{System (Detector + Playing Model)} & \textbf{Ckpts} & \textbf{Det F1 (A)} & \textbf{Standing E2E (A)} & \textbf{E2E (A+B)} & \textbf{GS-05 Det} & \textbf{GS-05 E2E} \\
+\midrule
+CRNN \texttt{r7} + \texttt{r3} (baseline) & 1 & 0.6663 & 0.4884 & 0.4542 & 0.8987 & 0.7344 \\
+Kong \texttt{sep\_s0} + \texttt{r4} & 1 & 0.6987 & 0.5343 & 0.5149 & 0.9191 & 0.7611 \\
+Kong \texttt{ens\_all3} + \texttt{r4} & 3 & 0.7123 & 0.5673 & 0.5438 & 0.9272 & 0.7689 \\
+\textbf{Kong \texttt{sep\_v2\_s0} + \texttt{r5} (ours)} & \textbf{1} & \textbf{0.7129} & \textbf{0.5699} & \textbf{0.5474} & \textbf{0.9306} & \textbf{0.8185} \\
+Kong \texttt{sep\_v2\_s0s1} + \texttt{r5} & 2 & 0.7099 & 0.5653 & 0.5438 & 0.9298 & 0.8179 \\
+\bottomrule
+\end{tabular}
+\caption{Official locked held-out test evaluation across 122 unseen YouTube lessons (57 Grade-A) and 60 unseen GuitarSet Player 05 tracks. Paired bootstrap (10k samples) confirms \texttt{sep\_v2\_s0 + r5} beats \texttt{r7 + r3} on Standing E2E ($+0.082$ $[+0.024, +0.151]$, $p = 0.0013$) and on GuitarSet-05 per-track macro E2E ($+0.0690$ $[+0.0415, +0.0980]$, $p < 0.0001$), while beating the 3-checkpoint \texttt{ens\_all3 + r4} on GuitarSet-05 E2E by $+0.0551$ ($p = 0.0002$) at $3\times$ inference speed.}
+\label{tab:heldout}
+\end{table*}
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.98\textwidth]{figure/fig3_heldout_test.pdf}
+    \caption{Locked held-out test progression on (a) 122 unseen YouTube lessons (57 Grade-A) and (b) 60 unseen GuitarSet Player 05 tracks. Our single-checkpoint \texttt{sep\_v2\_s0 + r5} matches the 3-model ensemble on lessons and outperforms it by $+5.0$ pooled points ($+5.5$ macro, $p = 0.0002$) on GuitarSet-05 E2E.}
+    \label{fig:heldout}
+\end{figure*}
+
+Table~\ref{tab:heldout} and Figure~\ref{fig:heldout} report the locked held-out test results across 182 unseen recordings. Before fine-tuning on TutorTab, the zero-shot Kong piano model scores 0.388 dev headline and 0.506 on GuitarSet, while Spotify Basic Pitch~\cite{bittner2022basicpitch} scores 0.435 detection F1 (0.348 E2E with \texttt{r3}) on dev lessons and 0.747 detection F1 across GuitarSet.
+
+Fine-tuning on TutorTab transforms performance. On the locked held-out test split, our single-checkpoint champion (\texttt{kong\_sep\_v2\_s0 + r5}) reaches \textbf{0.5699} Standing E2E F1, beating our strong custom CRNN baseline (\texttt{r7 + r3}, 0.4884) by $+8.2$ points ($95\%$ CI $[+0.024, +0.151]$, $p = 0.0013$). It ties the three-checkpoint ensemble (\texttt{ens\_all3 + r4}, 0.5673, $p = 0.41$) while cutting detector inference cost by $3\times$. On held-out GuitarSet-05, \texttt{sep\_v2\_s0 + r5} reaches \textbf{93.06\%} detection F1 and \textbf{81.85\%} pooled E2E F1, outperforming \texttt{r7 + r3} by $+8.4$ pooled points (per-track macro $+0.0690$ $[+0.0415, +0.0980]$, $p < 0.0001$) and beating \texttt{ens\_all3 + r4} by $+5.0$ pooled points (per-track macro $+0.0551$ $[+0.0235, +0.0908]$, $p = 0.0002$). Ensembling a second seed (\texttt{s0+s1}) adds no further gain (0.5653 lessons, 0.8179 GS-05), confirming that a single well-calibrated checkpoint suffices.
+
+\subsection{Playing Model Progression and Sequence-Prior Ablation}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\textbf{Playing Model (GT)} & \textbf{Dev} & \textbf{GS-04} & \textbf{Non-Low} & \textbf{Fret$\ge$10} \\
+\midrule
+Lowest-fret heuristic & 0.8606 & 0.4554 & -- & -- \\
+HMM + \texttt{cnn3} & 0.9005 & 0.7348 & -- & -- \\
+\texttt{r3} (BiGRU + \texttt{cnn3}) & 0.9280 & 0.8188 & -- & -- \\
+\texttt{r4} (BiGRU + \texttt{cnn4b}) & 0.9417 & 0.8207 & -- & -- \\
+\midrule
+\textbf{\texttt{r5} ($\lambda = 2$, shipped)} & \textbf{0.9451} & 0.8984 & \textbf{0.729} & \textbf{0.800} \\
+\texttt{r5} no BiGRU ($\lambda = 0$) & 0.9344 & 0.8979 & 0.645 & 0.696 \\
+\texttt{r5} ($\lambda = 1, w_{\text{tr}} = 2$) & 0.9430 & \textbf{0.9035} & 0.713 & 0.786 \\
+\bottomrule
+\end{tabular}
+\caption{String-assignment accuracy on ground-truth dev notes (lessons macro and GuitarSet-04) plus the \texttt{r5} BiGRU ablation. Replacing the standalone CNN with frozen Kong embeddings lifts GuitarSet-04 by $+7.8$ points, while removing the BiGRU prior ($\lambda = 0$) degrades high-fret accuracy ($\ge 10$) by $10.4$ points.}
+\label{tab:playing}
+\end{table}
+
+Table~\ref{tab:playing} traces string-assignment accuracy on ground-truth dev notes. Two findings stand out. First, probing frozen 1,024-d Kong acoustic embeddings alone (without BiGRU or HMM) already reaches 0.9237 on dev lessons and 0.8627 on GuitarSet-04, beating the standalone spectrogram CNN (\texttt{cnn4b}, 0.5517 on GuitarSet-04) by $+31.1$ points. Fused inside \texttt{playing\_model\_r5}, accuracy climbs to \textbf{94.51\%} on dev lessons and \textbf{89.84\%} on GuitarSet-04.
+
+Second, we tested a hypothesis raised during qualitative inspection of an improvised guitar test (\emph{Curveball}). We asked whether lowering the BiGRU weight $\lambda$ would preserve unusual high-fret shapes without pulling them toward open strings. Sweeping 110 dev configurations disproved that hypothesis decisively. Removing the BiGRU ($\lambda = 0$) barely changes GuitarSet-04 (0.8979 vs.\ 0.8984) while causing accuracy on lesson notes away from the lowest fret to drop from 0.729 to 0.645 and notes at fret $\ge 10$ to fall from 0.800 to 0.696. The sequence prior is precisely what holds coherent upper-neck hand positions together.
+
+\subsection{Diagnostic Discovery: Piano Decay Overlaps vs.\ Duration Clamping}
+
+During development, fine-tuned Kong (\texttt{mix\_v1\_s0} at default thresholds $0.2/0.2$) beat our CRNN \texttt{r7} on note detection (0.6463 vs.\ 0.6087) yet \emph{lost} on Standing E2E F1 (0.4924 vs.\ 0.5063). Diagnostic profiling revealed the mechanism. Because Kong was pretrained on piano sustain pedals, it predicted far longer note decays on guitar ($p_{90}$ duration 3.75\,s vs.\ 1.39\,s for \texttt{r7}), doubling predicted polyphony (4.75 vs.\ 2.29) and same-string note overlaps (10.8/s vs.\ 5.8/s). Those artificial overlaps forced the Viterbi decoder to push valid notes onto neighboring strings, dropping conditional string-and-fret accuracy from 81.6\% to 71.0\%.
+
+Raising \texttt{frame\_thr} closed 98\% of the gap, but optimal thresholds drifted sharply across checkpoints ($0.97 \to 0.9999$) because lessons lacked negative frame supervision. Introducing calibration-free duration clamping (\texttt{max\_dur\_s} $= 0.30$\,s at fixed frame threshold) recovered almost the entire gain across every seed without per-checkpoint tuning and cut same-string overlaps on dev lessons from 61.99\% (\texttt{r7 + r3}) down to 28.40\% (\texttt{ens\_all3 + r4}) while raising ergonomic playability of alternate fingerings to 97.4\%.
+
+\subsection{Full-Band Robustness vs.\ Real Commercial Mixes (Three Negative Results)}
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.98\textwidth]{figure/fig4_bandmix_and_strum.pdf}
+    \caption{(a) Synthetic band-mix stress test on GuitarSet-04 from clean audio down to $-12$\,dB SNR. Demucs \texttt{guitar+other} separation with \texttt{sep\_v2\_s0} reaches 0.777 hard-mix F1, whereas feeding raw mix into \texttt{sep\_v2\_s0} collapses sharply. (b) Label-free strum metric on 12 real commercial originals (95\% bootstrap CIs), exposing the gap between synthetic benchmarks and mastered studio mixes.}
+    \label{fig:bandmix}
+\end{figure*}
+
+Figure~\ref{fig:bandmix}(a) shows our synthetic band-mix stress test on GuitarSet-04 across SNRs from unmixed down to $-12$\,dB. Routing full mixes through Demucs \texttt{guitar+other} adds $+8.4$ points at $-12$\,dB for \texttt{mix\_v1\_s0} (0.615 $\to$ 0.699), and \texttt{sep\_v2\_s0} trained with the 8,000-clip post-Demucs separation bank sets our highest hard-mix summary at \textbf{0.7770} (0.8598 unmixed, 0.8218 at 0\,dB, 0.7222 at $-12$\,dB). Figure~\ref{fig:bandmix}(a) also reveals a sharp deployment cliff. Feeding raw unseparated mixes into \texttt{sep\_v2\_s0} collapses performance to 0.384 at $-12$\,dB, which directly validates our adaptive solo/band router.
+
+However, evaluating on real mastered commercial recordings exposed a deeper failure mode invisible on synthetic band-mixes. On real full-band songs, \texttt{sep\_v2\_s0} exhibited frame polyphony of 0.01--0.11 and a 12\,ms median note duration. Auditing the training pipeline uncovered the root cause. Zero of our 518,537 lesson labels include explicit note end-times, so \texttt{--lesson-neg-frame} labeled ringing chords after 600\,ms as silence (creating $19\times$ more false-negative frame supervision than positive frames), and \texttt{--loss-clip 2.0} zeroed positive gradients whenever predicted probability fell below 0.135. We tested three targeted interventions and report all three transparently.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\textbf{Band Preset} & \textbf{Diff} & \textbf{Chord} & \textbf{N/s} & \textbf{vs.\ mun} \\
+\midrule
+\texttt{sep\_v2\_s0} & 0.275 & 61.7\% & 2.04 & 1/12 \\
+\texttt{mix\_v1\_s1} & 0.313 & 63.7\% & 2.31 & 1/12 \\
+\textbf{\texttt{sep\_v2\_mun\_s0}} & \textbf{0.359} & 64.2\% & \textbf{3.18} & -- \\
+\texttt{sep\_v2\_mun\_moises} & 0.311 & \textbf{65.2\%} & 2.56 & 1/12 \\
+\bottomrule
+\end{tabular}
+\caption{Label-free strum metric on 12 non-test commercial originals (band path, Demucs \texttt{guitar+other}). \texttt{sep\_v2\_mun\_s0} wins 11/12 recordings over both \texttt{sep\_v2\_s0} ($+0.084$ $[+0.044, +0.132]$) and MoisesDB noisy-student ($+0.048$ $[+0.023, +0.075]$).}
+\label{tab:strum}
+\end{table}
+
+\begin{enumerate}
+    \item \textbf{Masked Frame Supervision (\texttt{sep\_v2\_mun\_s0}).} Dropping loss clipping and masking frame loss until the next same-pitch onset improved band-path onset coverage significantly on the 12-original strum metric (Table~\ref{tab:strum} and Figure~\ref{fig:bandmix}(b), 0.359 vs.\ 0.275, winning 11/12 recordings, $+56\%$ note density). However, it did not restore long uncapped frame sustain (median 12\,ms) and traded off solo dev standing F1 (0.5703 vs.\ 0.6014). We therefore deploy \texttt{sep\_v2\_s0} on solo recordings and \texttt{sep\_v2\_mun\_s0} exclusively on band-routed audio.
+    \item \textbf{Chord-Conditioned Strum Decoding.} Generating strums from chord voicings and guitar-stem onset strength initially over-strummed fingerpicked ballads (emitting 2,144 synthetic strums on \emph{Tears in Heaven}). Adding a dedicated fingerpick-vs-strum classifier achieved 97.9\% accuracy on held-out GuitarSet-04, yet gated strum decoding gained only $+0.006$ on real commercial recordings and was left disabled by default.
+    \item \textbf{MoisesDB Noisy-Student Distillation.} Training on 198 real multitrack MoisesDB mixes pseudo-labeled by \texttt{sep\_v2\_s0} achieved the highest chord-tone precision (65.2\%) and beat \texttt{sep\_v2\_s0} (0.311 vs.\ 0.275, 7/12), yet lost to \texttt{sep\_v2\_mun\_s0} on 11 of 12 recordings ($-0.048$ $[-0.075, -0.023]$). Because the teacher (\texttt{sep\_v2\_s0}) was already conservative on soft strums, distilling its pseudo-labels pulled student onset recall downward ($-0.62$ notes/s). Closing the commercial strum gap therefore requires human-labeled multitrack guitar stems.
+\end{enumerate}
+
+\subsection{Qualitative Analysis and Interactive System}
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.96\textwidth]{figure/fig5_studio_ui.png}
+    \caption{TutorTab Studio rendering an unseen live recording (\emph{Matheus Test 2}) with our photorealistic Wine Red Les Paul sprite (toggleable with Matte Black Cutaway Acoustic), glowing vibrating strings, scrolling Tab Highway, \texttt{Hold A} chord-grip overlay, and synchronized live guitar video Picture-in-Picture.}
+    \label{fig:studio}
+\end{figure*}
+
+Figure~\ref{fig:studio} shows TutorTab Studio running live on an unseen personal guitar recording (\emph{Matheus Test 2}). Qualitative eye-tests across solo fingerstyle songs (\emph{Blackbird}, \emph{Pocket Full Of Stars}), personal phone recordings (\emph{Curveball} and two live validation clips comparing Kong directly against Basic Pitch), and full-band classics (\emph{Layla}, \emph{Wonderful Tonight}) align closely with our quantitative metrics. On \emph{Matheus Test 1} and \emph{Matheus Test 2}, our \texttt{sep\_v2\_s0 + r5} model recovers clean, playable fret positions (118 notes vs.\ 85 for Basic Pitch on Test 1, and exact play-along fingerings verified side-by-side against live hand video on Test 2). On fingerpicked songs built over static grips such as \emph{Pocket Full Of Stars} (Am--C--G--D), combining exact detected notes with the bar-level \texttt{Hold shape} overlay makes complex arpeggiated audio immediately readable as simple hand shapes. On \emph{Layla} (report-only), our Kong detector raises lick-phrase F1 from 0.3747 (Basic Pitch) and 0.4539 (custom CRNN) to 0.5714, cleanly separating lead phrases while confirming that dense rhythm strumming inside mastered mixes remains the primary frontier.
+
+\section{Conclusions and Limitations}
+\label{sec:conclusion}
+
+We introduced \textbf{TutorTab}, a multimodal pipeline that converts narrated YouTube guitar tutorials into verified position-annotated training data and demonstrated its value on end-to-end guitar tablature transcription. Grounding spoken instructions with video frames directly addressed the limitation of text-only event extraction, reaching 95.6\% visual grounding accuracy (100.0\% high-confidence) against a 22.0\% negative control and scaling position supervision past 518,000 notes. Trained on this corpus, our domain-adapted detector and multimodal sequence playing model (\texttt{sep\_v2\_s0 + r5}) achieved statistically significant held-out gains on both unseen YouTube lessons ($+8.2$ points standing E2E F1, $p = 0.0013$) and unseen GuitarSet-05 recordings (81.9\% E2E F1, $+8.4$ points, $p < 0.0001$).
+
+\paragraph{Limitations and Future Work.}
+Three clear boundaries define the scope of this system. First, on-screen tablature labels lack explicit note release times, limiting frame-level sustain calibration on dense commercial mixes. Second, although solo, fingerstyle, and lead guitar passages are accurate enough for live practice, full-band mastered rhythm strumming still suffers from source-separation attenuation and teacher-bottlenecked pseudo-labels. Third, our string-assignment probe currently reads raw mix embeddings even when the detector routes through separated stems. Retraining the probe on separated embeddings and incorporating human-annotated multitrack stems (such as MedleyDB or newly annotated MoisesDB subsets) represent the clearest next steps.
+
+\bibliography{custom}
+\bibliographystyle{acl_natbib}
+
+\section*{Disclosure}
+AI was used to assist with coding, brainstorming, and a final edit of the paper for correctness, formatting, and flow.
+
+\end{document}

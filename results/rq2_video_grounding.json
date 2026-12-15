@@ -1,0 +1,67 @@
+{
+ "sonnet": {
+  "real": {
+   "n": 275,
+   "video_acc": 0.956,
+   "chance": 0.296,
+   "lowest_fret_rule": 0.36,
+   "conf>=0.6": {
+    "n": 101,
+    "acc": 1.0
+   },
+   "by_video": {
+    "AL0NDmLbRJ4": [
+     7,
+     10
+    ],
+    "HoMsYFtKKE0": [
+     39,
+     39
+    ],
+    "I4P47YlmQCA": [
+     19,
+     22
+    ],
+    "JwNIReEjQAk": [
+     53,
+     55
+    ],
+    "MCjSR5wRZn0": [
+     7,
+     8
+    ],
+    "VhdtxoqM054": [
+     63,
+     63
+    ],
+    "XxM_CCIN2Bc": [
+     2,
+     2
+    ],
+    "iLA1ySv92H8": [
+     20,
+     22
+    ],
+    "nPgy-U6pG9M": [
+     20,
+     20
+    ],
+    "xVFMSPlj3Nc": [
+     33,
+     34
+    ]
+   }
+  },
+  "control": {
+   "n": 82,
+   "video_acc": 0.22,
+   "chance": 0.289,
+   "lowest_fret_rule": 0.39,
+   "conf>=0.6": {
+    "n": 18,
+    "acc": 0.056
+   },
+   "picked_shown_region": null
+  }
+ }
+}

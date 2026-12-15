@@ -1,0 +1,87 @@
+{
+  "items": [
+    {
+      "id": "matheus_test_2",
+      "title": "Matheus Live Video Demo (Kong vs Basic Pitch)",
+      "duration": 23.772,
+      "default": "kong",
+      "variants": [
+        {
+          "detector": "kong",
+          "url": "transcriptions/matheus_test_2.kong.json",
+          "notes": 59
+        },
+        {
+          "detector": "basic_pitch",
+          "url": "transcriptions/matheus_test_2.basic_pitch.json",
+          "notes": 59
+        }
+      ],
+      "has_stems": false,
+      "has_video": true
+    },
+    {
+      "id": "matheus_curveball",
+      "title": "Matheus Curveball (Solo Acoustic)",
+      "duration": 83.632,
+      "default": "kong",
+      "variants": [
+        {
+          "detector": "kong",
+          "url": "transcriptions/matheus_curveball.kong.json",
+          "notes": 316
+        }
+      ],
+      "has_stems": false
+    },
+    {
+      "id": "matheus_curveball_full_band",
+      "title": "Matheus Curveball (+ Full Band Mix)",
+      "duration": 83.637,
+      "default": "kong",
+      "variants": [
+        {
+          "detector": "kong",
+          "url": "transcriptions/matheus_curveball_full_band.kong.json",
+          "notes": 319
+        }
+      ],
+      "has_stems": false
+    },
+    {
+      "id": "matheus_test_1",
+      "title": "Matheus Live Recording 1 (Kong vs Basic Pitch)",
+      "duration": 34.273,
+      "default": "kong",
+      "variants": [
+        {
+          "detector": "kong",
+          "url": "transcriptions/matheus_test_1.kong.json",
+          "notes": 118
+        },
+        {
+          "detector": "basic_pitch",
+          "url": "transcriptions/matheus_test_1.basic_pitch.json",
+          "notes": 85
+        }
+      ],
+      "has_stems": false
+    },
+    {
+      "id": "T0gO2bqZ8v4",
+      "title": "Pocket Full Of Stars (Tab Synth Demo)",
+      "duration": 205.566,
+      "default": "kong",
+      "variants": [
+        {
+          "detector": "kong",
+          "url": "transcriptions/T0gO2bqZ8v4.kong.json",
+          "notes": 869
+        }
+      ],
+      "has_stems": false
+    }
+  ],
+  "transcribe": false,
+  "default_detector": "kong"
+}

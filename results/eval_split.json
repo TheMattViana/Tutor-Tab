@@ -1,0 +1,3752 @@
+{
+ "version": 1,
+ "created": "2026-11-17",
+ "seed": "tutortab-eval-v1-2026-11-17",
+ "frozen": true,
+ "rule": "1. TEST, fixed: every gold and ref lesson (this includes the 8 lessons of the 266 held-out RQ3 notes).\n 2. TEST, unseen channel: every channel holding a gold/ref lesson that has <= 3 tutorials goes to test whole.\n 3. TEST \"real playing\", unseen channel: every Erik Eklund video (ids from --ee).\n 4. Small channels (1-2 tutorials, no gold/ref lesson) are ranked by sha256(SEED + \":channel:\" + name);\n    the first 5 are unseen-channel TEST, the next 3 unseen-channel DEV.\n 5. GuitarZero2Hero: its songs not yet assigned, ranked by sha256(SEED + \":gz2h:\" + song_id):\n    first 12 songs TEST, next 8 DEV.\n 6. Three Kings of Blues (ids from --tk; no song ids): videos are grouped by song with a title rule\n    (a known song name in the title, else the video alone), groups ranked by sha256(SEED + \":tk:\" + group);\n    groups are taken in order until >= 15% of the TK videos are TEST.\n 7. Song closure: a song with any test video is test everywhere (also its originals and tutorials on other\n    channels); then the same for dev. Test wins over dev, dev over train. Everything else is TRAIN.\n 8. Manifest rows whose title names a TK/EE song are tied to that song's side (title rule, printed).",
+ "parameters": {
+  "small_channel_test": 5,
+  "small_channel_dev": 3,
+  "gz2h_test_songs": 12,
+  "gz2h_dev_songs": 8,
+  "tk_test_share": 0.15,
+  "tk_song_names": [
+   "chains and things",
+   "crosscut saw",
+   "overall junction",
+   "thrill is gone",
+   "b.b. king masterclass",
+   "sweet little angel",
+   "hide away",
+   "sweet home chicago",
+   "everyday i have the blues",
+   "born under a bad sign",
+   "have you ever loved a woman",
+   "kansas city",
+   "the sky is crying",
+   "sky is crying",
+   "you know that you love me",
+   "san ho zay",
+   "side tracked"
+  ]
+ },
+ "sources": {
+  "manifest": "data/manifest.csv",
+  "ee": "data/eval/sources/erik_eklund.tsv (id\\tviews?\\t...\\ttitle, literal backslash-t)",
+  "tk": "data/eval/sources/three_kings.txt (id|duration|title)",
+  "reproduce": "python scripts/make_split.py --ee data/eval/sources/erik_eklund.tsv --tk data/eval/sources/three_kings.txt --check"
+ },
+ "test": [
+  "-XNEbLNsUBs",
+  "0EVHt__Ktnw",
+  "0m1Z9TCyz-M",
+  "285ZTU96O5Q",
+  "3NWyF5ssD40",
+  "3lj0yke3SvA",
+  "4qBjTnn9Mv8",
+  "5KkMehl9chg",
+  "6dlXTSBW67U",
+  "7ovipLttQYQ",
+  "91Fknxuc54o",
+  "9sKFM4y8GZs",
+  "ABLFv2Hjpco",
+  "AL0NDmLbRJ4",
+  "AiaeBD93oaI",
+  "B04yJNncMX8",
+  "BHag2JvVdME",
+  "CheAcsfj_to",
+  "D2n2akcAwwU",
+  "Dq4-zMdsOhc",
+  "DzZnUrTP-3k",
+  "EPVef6YlOLw",
+  "EeGyQIgvSV0",
+  "EgiYC9FRkkc",
+  "Fpd_tz9bPHw",
+  "H22UVTtjKkc",
+  "HVsfYZhyD54",
+  "HaTE5bXHaxE",
+  "HoMsYFtKKE0",
+  "I4P47YlmQCA",
+  "JdIjuTAiWtI",
+  "JwNIReEjQAk",
+  "K75O42SlMR4",
+  "Li4urYsFbHQ",
+  "LpwoDgnB-pA",
+  "Lx8xm-dyd6k",
+  "MCjSR5wRZn0",
+  "MzLfNkHjWPE",
+  "N2zGDXSWba0",
+  "NTAbsXuyDr0",
+  "NVsGibLBLQU",
+  "NYDVxdSt6qI",
+  "Nf_KoJV-Rtk",
+  "PE9HvSdcaL4",
+  "PeXA69Uh8fQ",
+  "PkVkkr0jfH8",
+  "QH-Rks4jeQQ",
+  "QPd77WMAiZI",
+  "Q_L-0Ryhmic",
+  "QxT49MU8mj0",
+  "RYLKmM84WjQ",
+  "S1wjl5jjEyk",
+  "S5nITwkg1II",
+  "S7650eKb1w8",
+  "ThS_YAStoZ8",
+  "UAUNxJXlOBs",
+  "UIlVE1sJT88",
+  "UbiMZlsF8nI",
+  "UcGDD2ozuxU",
+  "VhdtxoqM054",
+  "Vn4AhfRbPNo",
+  "VnDwgsSz_ys",
+  "VneZ91MRCy0",
+  "WErWrmZo9mo",
+  "WHujjJEnZpI",
+  "Wj5ePphNuVY",
+  "XGAFx3TTRh0",
+  "XU39DXnvx84",
+  "XxM_CCIN2Bc",
+  "_HF5jDEmBjk",
+  "_S9OfGtjKeA",
+  "b2xyl5g4tbI",
+  "bbSywPRbfdM",
+  "d4_8TJaGBHo",
+  "dRDJSC7wl3U",
+  "dggKGheBePc",
+  "eZ1NC2XGa8E",
+  "ehmaUxA6GTY",
+  "fIOY4Or9wT0",
+  "fxAiUq8yn34",
+  "g6sSfVyRJqQ",
+  "hgz339VpxnI",
+  "iLA1ySv92H8",
+  "jHgAZCW42BA",
+  "j_fK18I5g5g",
+  "jf-5qbzEnYc",
+  "lTvZYPF0SQw",
+  "nPgy-U6pG9M",
+  "nPzZ0FLyMJM",
+  "oC7yFGkELUw",
+  "pjzDr2cyeJs",
+  "qP1lI_EetGc",
+  "qv63M6XXgGE",
+  "tA0i2fYwqck",
+  "tiOmeXCpenw",
+  "uUzGD2YD_Vw",
+  "vmfJfzgK2bY",
+  "vxptvP9RLvg",
+  "wrCPMLPMdpk",
+  "x11NA63gLDM",
+  "xJ-94IMnDw4",
+  "xVFMSPlj3Nc",
+  "xYnbfBKO8pI",
+  "zOKGcEfSwnY",
+  "zt51rITH3EA"
+ ],
+ "dev": [
+  "-PWu3Ristmc",
+  "6BO6RYQl1FE",
+  "DdO0Z3FDSgI",
+  "JTMEAMa4sUE",
+  "NfNivadHJvs",
+  "TQFo9TRajMY",
+  "XTV6_A14Ox8",
+  "_VN10TO6IJA",
+  "_u4wlBmXGmw",
+  "d5BMMbEfg-o",
+  "gLlLc6WAijM",
+  "m9MMBtVmx8Y",
+  "skhBSqicXIM",
+  "svzR5_UEMTs",
+  "tCtnn-Yy4Bk",
+  "u6wUstWNeWU",
+  "ugDae9vbOZI",
+  "zSvM_qBfzNs"
+ ],
+ "train": [
+  "-DQdB7dTm1A",
+  "-Nv-1crzrxw",
+  "-ukHyqdLKnE",
+  "-xwY-Bviz-k",
+  "0rzlm733apo",
+  "13ZJ9iGKKmI",
+  "1N4QnB3_zh8",
+  "1QPa7I9-Svo",
+  "1iRx_t4UrkA",
+  "1p0dRF3omZc",
+  "2fLn9Z1G_LE",
+  "2j12vjK1R9I",
+  "2mT9OdJnvXs",
+  "3LwnO7LvOcY",
+  "3QgYwzxIh0w",
+  "3U6lfZaSNM0",
+  "3UvnjzbBT4g",
+  "3bY9rcHI-lk",
+  "3o2lfpR3c_A",
+  "48znKVO0FYU",
+  "4Dav7f4mh_A",
+  "4Z23na7t5BM",
+  "4q4M-IBtsUk",
+  "4rYcyh2GOrk",
+  "4wHIn6cCwWo",
+  "5B-I9zsMRug",
+  "5_vbj3cMIGo",
+  "5g6irILmuTA",
+  "5pjZiF23aXs",
+  "6g3h6_yadO8",
+  "6lo-Ze1ElZI",
+  "7ErGJ8d-ADM",
+  "7Nu5_mMkNmw",
+  "7Y7Zm_YJcUg",
+  "7ZAz54qVX9s",
+  "7c4sNZ5eg54",
+  "8AvYGCz4N3k",
+  "8FyvE86wnYM",
+  "8HmMSx_43CQ",
+  "8OWl6peGa68",
+  "8bfyn7ihM8A",
+  "8eXitzfsrSU",
+  "8meKeV1hTLk",
+  "8rgwH0V-XRE",
+  "8v2NXgileuM",
+  "8yCzr0XIoqs",
+  "9IBrKWE25GM",
+  "9RD501YLvmE",
+  "9uaOqevxEh8",
+  "A-gY9L8p3HM",
+  "A2511LDfuGs",
+  "AITckgMMddI",
+  "AXLAhZ4A9aM",
+  "B-77UWlEnVk",
+  "B62y5Uf-Sw8",
+  "BJA0unpYXyI",
+  "C9_Xu5VHvoo",
+  "CHvVZN-OexE",
+  "CK3e4fwYdIo",
+  "CogrvlpM7DE",
+  "DGTzsO0rnzs",
+  "DGqPAXqIrGg",
+  "DIFleG8MgUw",
+  "DLCjzRE89Yo",
+  "DkE4FugYzsU",
+  "EGXwik5wnb0",
+  "EQSu5mQExO4",
+  "ET9h6kENrog",
+  "EruOeFDonw0",
+  "FHGUt0T0Viw",
+  "FLqH4iAS9Z8",
+  "FShvOrojDBs",
+  "FY348f4FeEo",
+  "FadgJoC1sdo",
+  "GAhZWl0_xH0",
+  "GNdBnPyCUTs",
+  "Gcy-_kgzvNs",
+  "GxluwXcugQU",
+  "HW7f1_5MC1Q",
+  "I8WnA4n3q9k",
+  "IE5PmhENNB8",
+  "IPiF2p-vfU8",
+  "IQTGdfhFAI8",
+  "Ij6Tyem8wUE",
+  "JALH8qLE3UI",
+  "JFimkHUAB8w",
+  "Jq8ZkzVM5W8",
+  "Jy8cckn4-5E",
+  "KJWSFAmdjn4",
+  "KtVKzBhVB0Y",
+  "LmVYlA184yU",
+  "LsN6eX9dijc",
+  "LtnWCD7nHhc",
+  "MBT4LvZAzp4",
+  "MGRJ8PfMPw4",
+  "NJMcnW51xz4",
+  "NRTAvyBMP-w",
+  "NUcYC6zpXjo",
+  "OBYYSvb08EQ",
+  "OPu7AXEXSDM",
+  "OZQlUT5iCqo",
+  "ObXwOiyb7LY",
+  "OgvGrrmgKj4",
+  "PDLFoKwTtk4",
+  "PG4ZXOeAPMc",
+  "Pa9_5c8-kUw",
+  "Q2L-fIrOIG4",
+  "Q7-xQ2GBnIk",
+  "QDKlR-ZC3sA",
+  "Qfh4GTmmo-I",
+  "RBMyVmrPPdY",
+  "RM0VQBK-8g8",
+  "RRAiMJqsf7M",
+  "Ssz3IhhVvKk",
+  "T8IWCuWKMj4",
+  "TEoAa-PGogs",
+  "TJIskQK0SpI",
+  "TV1-xpB50-Q",
+  "Thja3cvEJWY",
+  "TyN8BBO1910",
+  "U1Ff_QW2v-M",
+  "U5ypE5kllOA",
+  "UUCAkMBt-PY",
+  "UZM9PnH8vN0",
+  "Udr3yZ5Atm0",
+  "Urv3pR5LhpU",
+  "VSAsFPjekws",
+  "VftCc16_gGc",
+  "VrqfnaAwC7Y",
+  "WF_9-pFYbKI",
+  "X0aZ2pY4T08",
+  "X7dy5r7evt4",
+  "XX2KjCwTXD4",
+  "XbdPIi_7kF0",
+  "XsziH8E3r8A",
+  "Xy_U3kOXx_Y",
+  "Y2b3zRD8IjA",
+  "Z3LzCJlSEfQ",
+  "Z3WEEhE-1VQ",
+  "ZOKH6xZtw0o",
+  "Zc047e84ho8",
+  "Zh0pgSox-mU",
+  "_2Ls6zyS5LA",
+  "_6beZtpvVzc",
+  "_7SXL_bUlTU",
+  "_SEwHfhoZ8U",
+  "_eJkRxigMx4",
+  "_wIjfICeQ2c",
+  "a0yEj0ewROg",
+  "aDP06oda3tI",
+  "aEop5yAw1wU",
+  "adck_WM04vo",
+  "b4fFEXJIq3k",
+  "bAgfHCujh1E",
+  "baiG6PfeOZU",
+  "cFhIUV2Tlsc",
+  "cHijleTVzKo",
+  "cVcrFRUwHhE",
+  "dGsN3dwUuXU",
+  "dQduWbSLU-c",
+  "dawD-ahuSkE",
+  "dpHCoZrgleI",
+  "dzJraVHLOSM",
+  "eDoZDAuWy-Q",
+  "eMGw9yIOWq8",
+  "f4MCA1wBFnw",
+  "fFbDvmZ7XWo",
+  "fX_-yMTqD3g",
+  "fYr_X8vVvRM",
+  "ffvsK3o9-oE",
+  "g6mrijCxmz0",
+  "gaO-GMqqlL0",
+  "i1HM5v9B_eU",
+  "iH1YQ41yM5k",
+  "iWtNwac9THc",
+  "i_x7dbbskeU",
+  "j2usScoyhfQ",
+  "jNTah4UFF_Q",
+  "jPh7Kr1hLvA",
+  "jZGe67xqT1M",
+  "k5TO83U1oDo",
+  "k9VPOrvDxuw",
+  "kGE2j5wVs0Q",
+  "lZ-IrqzCEw4",
+  "m8ige3ySvYA",
+  "mEhnqdEc17s",
+  "mJcmqkJpq3o",
+  "mLHQUDjQ23g",
+  "meTA94z56GE",
+  "mrQcTSzGoVM",
+  "muONdp1S6Ec",
+  "nN3na1YV1oc",
+  "o1YqapOVAww",
+  "o6Kg4Ixw8V0",
+  "oFiZcB5gcPk",
+  "oGhxeyBCZKI",
+  "oPABg9AZbEg",
+  "ocMzlKbCRV4",
+  "p8huO-ss6XI",
+  "pA2LLf0ODWA",
+  "pQ2z0J4a9sQ",
+  "pQ4ciXqKBVM",
+  "pRbEJ32Bnts",
+  "py7SiGYVAaw",
+  "q4u95s-fG-g",
+  "qb9EnuSsE_8",
+  "qekD2xG5OaY",
+  "qvFraycGx74",
+  "s4FRBBJzBUo",
+  "s63w-DKuauM",
+  "s92nX185om4",
+  "sNwDGhkIlXk",
+  "sYUHQo7P9eY",
+  "sjvI8329Z5s",
+  "swpSb7w-Ftk",
+  "t3yol_zrt7g",
+  "tYs47MClSQQ",
+  "toiWa9XJLwo",
+  "u8BGh_xGa2U",
+  "uIZkK8Ec38Q",
+  "uPGDYzmUAow",
+  "uSquiIVLhrQ",
+  "ubhvoGhyu_U",
+  "urQvvgkPYuc",
+  "vM_aJIt7FM0",
+  "vRcUufCKwOo",
+  "vzolGUzk89s",
+  "w4W-NMu3dkc",
+  "w7TwGnsiazA",
+  "wAzlDMmFTrU",
+  "x9VN57t2IXs",
+  "xA-1b3RVchY",
+  "xf0MpR3t0gI",
+  "ycLCPLQcuuE",
+  "zQeIFLnFYOk",
+  "zVOuRQPPdoo",
+  "zbuL0vJ2xho"
+ ],
+ "videos": {
+  "-DQdB7dTm1A": {
+   "side": "train",
+   "why": "default",
+   "song": "white-room-cream",
+   "channel": "Cream - Band and 2 more",
+   "kind": "original",
+   "source": "manifest"
+  },
+  "-Nv-1crzrxw": {
+   "side": "train",
+   "why": "default",
+   "song": "tk:video:-Nv-1crzrxw",
+   "channel": "Three Kings of Blues",
+   "kind": "tutorial",
+   "source": "tk"
+  },
+  "-PWu3Ristmc": {
+   "side": "dev",
+   "why": "GuitarZero2Hero dev song (seeded)",
+   "song": "big-jet-plane-angus-julia-stone",
+   "channel": "GuitarZero2Hero",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "-XNEbLNsUBs": {
+   "side": "test",
+   "why": "song closure: song crossroads-cream is test",
+   "song": "crossroads-cream",
+   "channel": "Mark Zabel",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "-ukHyqdLKnE": {
+   "side": "train",
+   "why": "default",
+   "song": "something-the-beatles",
+   "channel": "GuitarZero2Hero",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "-xwY-Bviz-k": {
+   "side": "train",
+   "why": "default",
+   "song": "tk:video:-xwY-Bviz-k",
+   "channel": "Three Kings of Blues",
+   "kind": "tutorial",
+   "source": "tk"
+  },
+  "0EVHt__Ktnw": {
+   "side": "test",
+   "why": "song closure: song come-as-you-are-nirvana is test",
+   "song": "come-as-you-are-nirvana",
+   "channel": "JustinGuitar Songs",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "0m1Z9TCyz-M": {
+   "side": "test",
+   "why": "Erik Eklund: real playing, unseen channel",
+   "song": "ee:video:0m1Z9TCyz-M",
+   "channel": "Erik Eklund",
+   "kind": "tutorial",
+   "source": "ee"
+  },
+  "0rzlm733apo": {
+   "side": "train",
+   "why": "default",
+   "song": "thinking-out-loud-ed-sheeran",
+   "channel": "JustinGuitar Songs",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "13ZJ9iGKKmI": {
+   "side": "train",
+   "why": "default",
+   "song": "money-pink-floyd",
+   "channel": "Marty Music",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "1N4QnB3_zh8": {
+   "side": "train",
+   "why": "default",
+   "song": "tk:crosscut saw",
+   "channel": "Three Kings of Blues",
+   "kind": "tutorial",
+   "source": "tk"
+  },
+  "1QPa7I9-Svo": {
+   "side": "train",
+   "why": "default",
+   "song": "ace-of-spades-mot-rhead",
+   "channel": "JustinGuitar Songs",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "1iRx_t4UrkA": {
+   "side": "train",
+   "why": "default",
+   "song": "under-the-bridge-electric-red-hot-chili-peppers",
+   "channel": "GuitarZero2Hero",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "1p0dRF3omZc": {
+   "side": "train",
+   "why": "default",
+   "song": "wolves-selena-gomez-marshmello",
+   "channel": "GuitarZero2Hero",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "285ZTU96O5Q": {
+   "side": "test",
+   "why": "song closure: song before-you-accuse-me-eric-clapton is test",
+   "song": "before-you-accuse-me-eric-clapton",
+   "channel": "Dimitris 004 & daughter - Plus channel ",
+   "kind": "original",
+   "source": "manifest"
+  },
+  "2fLn9Z1G_LE": {
+   "side": "train",
+   "why": "default",
+   "song": "i-feel-free-cream",
+   "channel": "Stratman '78",
+   "kind": "original",
+   "source": "manifest"
+  },
+  "2j12vjK1R9I": {
+   "side": "train",
+   "why": "default",
+   "song": "the-last-time-the-rolling-stones",
+   "channel": "JustinGuitar Songs",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "2mT9OdJnvXs": {
+   "side": "train",
+   "why": "default",
+   "song": "faded-alan-walker",
+   "channel": "GuitarZero2Hero",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "3LwnO7LvOcY": {
+   "side": "train",
+   "why": "default",
+   "song": "snuff-slipknot",
+   "channel": "GuitarZero2Hero",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "3NWyF5ssD40": {
+   "side": "test",
+   "why": "song closure: song hey-hey-unplugged-eric-clapton is test",
+   "song": "hey-hey-unplugged-eric-clapton",
+   "channel": "Theodore Lotis",
+   "kind": "original",
+   "source": "manifest"
+  },
+  "3QgYwzxIh0w": {
+   "side": "train",
+   "why": "default",
+   "song": "let-her-go-passenger",
+   "channel": "Marty Music",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "3U6lfZaSNM0": {
+   "side": "train",
+   "why": "default",
+   "song": "tk:video:3U6lfZaSNM0",
+   "channel": "Three Kings of Blues",
+   "kind": "tutorial",
+   "source": "tk"
+  },
+  "3UvnjzbBT4g": {
+   "side": "train",
+   "why": "default",
+   "song": "let-me-love-you-dj-snake",
+   "channel": "GuitarZero2Hero",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "3bY9rcHI-lk": {
+   "side": "train",
+   "why": "default",
+   "song": "tk:video:3bY9rcHI-lk",
+   "channel": "Three Kings of Blues",
+   "kind": "tutorial",
+   "source": "tk"
+  },
+  "3lj0yke3SvA": {
+   "side": "test",
+   "why": "Erik Eklund: real playing, unseen channel",
+   "song": "ee:video:3lj0yke3SvA",
+   "channel": "Erik Eklund",
+   "kind": "tutorial",
+   "source": "ee"
+  },
+  "3o2lfpR3c_A": {
+   "side": "train",
+   "why": "default",
+   "song": "hey-joe-jimi-hendrix",
+   "channel": "JustinGuitar Songs",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "48znKVO0FYU": {
+   "side": "train",
+   "why": "default",
+   "song": "song-2-blur",
+   "channel": "JustinGuitar Songs",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "4Dav7f4mh_A": {
+   "side": "train",
+   "why": "default",
+   "song": "dive-ed-sheeran",
+   "channel": "GuitarZero2Hero",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "4Z23na7t5BM": {
+   "side": "train",
+   "why": "default",
+   "song": "tk:video:4Z23na7t5BM",
+   "channel": "Three Kings of Blues",
+   "kind": "tutorial",
+   "source": "tk"
+  },
+  "4q4M-IBtsUk": {
+   "side": "train",
+   "why": "default",
+   "song": "bohemian-rhapsody-queen",
+   "channel": "GuitarZero2Hero",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "4qBjTnn9Mv8": {
+   "side": "test",
+   "why": "Erik Eklund: real playing, unseen channel",
+   "song": "ee:video:4qBjTnn9Mv8",
+   "channel": "Erik Eklund",
+   "kind": "tutorial",
+   "source": "ee"
+  },
+  "4rYcyh2GOrk": {
+   "side": "train",
+   "why": "default",
+   "song": "the-core-eric-clapton",
+   "channel": "(original)",
+   "kind": "original",
+   "source": "manifest"
+  },
+  "4wHIn6cCwWo": {
+   "side": "train",
+   "why": "default",
+   "song": "tk:video:4wHIn6cCwWo",
+   "channel": "Three Kings of Blues",
+   "kind": "tutorial",
+   "source": "tk"
+  },
+  "5B-I9zsMRug": {
+   "side": "train",
+   "why": "default",
+   "song": "white-room-cream",
+   "channel": "GuitarLessons365Song",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "5KkMehl9chg": {
+   "side": "test",
+   "why": "GuitarZero2Hero held-out song (seeded)",
+   "song": "bloom-the-paper-kites",
+   "channel": "GuitarZero2Hero",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "5_vbj3cMIGo": {
+   "side": "train",
+   "why": "default",
+   "song": "always-on-the-run-lenny-kravitz",
+   "channel": "JustinGuitar Songs",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "5g6irILmuTA": {
+   "side": "train",
+   "why": "default",
+   "song": "tk:video:5g6irILmuTA",
+   "channel": "Three Kings of Blues",
+   "kind": "tutorial",
+   "source": "tk"
+  },
+  "5pjZiF23aXs": {
+   "side": "train",
+   "why": "default",
+   "song": "heart-shaped-box-nirvana",
+   "channel": "GuitarZero2Hero",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "6BO6RYQl1FE": {
+   "side": "dev",
+   "why": "song closure: song before-you-accuse-me-unplugged-eric-clapton is dev",
+   "song": "before-you-accuse-me-unplugged-eric-clapton",
+   "channel": "Jon MacLennan",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "6dlXTSBW67U": {
+   "side": "test",
+   "why": "GuitarZero2Hero held-out song (seeded)",
+   "song": "in-my-life-the-beatles",
+   "channel": "GuitarZero2Hero",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "6g3h6_yadO8": {
+   "side": "train",
+   "why": "default",
+   "song": "gone-jack-johnson",
+   "channel": "JustinGuitar Songs",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "6lo-Ze1ElZI": {
+   "side": "train",
+   "why": "default",
+   "song": "tk:video:6lo-Ze1ElZI",
+   "channel": "Three Kings of Blues",
+   "kind": "tutorial",
+   "source": "tk"
+  },
+  "7ErGJ8d-ADM": {
+   "side": "train",
+   "why": "default",
+   "song": "californication-red-hot-chili-peppers",
+   "channel": "GuitarZero2Hero",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "7Nu5_mMkNmw": {
+   "side": "train",
+   "why": "default",
+   "song": "parisienne-walkways-gary-moore",
+   "channel": "JustinGuitar Songs",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "7Y7Zm_YJcUg": {
+   "side": "train",
+   "why": "default",
+   "song": "tk:video:7Y7Zm_YJcUg",
+   "channel": "Three Kings of Blues",
+   "kind": "tutorial",
+   "source": "tk"
+  },
+  "7ZAz54qVX9s": {
+   "side": "train",
+   "why": "default",
+   "song": "make-me-smile-steve-harley-cockney-rebel",
+   "channel": "JustinGuitar Songs",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "7c4sNZ5eg54": {
+   "side": "train",
+   "why": "default",
+   "song": "tk:video:7c4sNZ5eg54",
+   "channel": "Three Kings of Blues",
+   "kind": "tutorial",
+   "source": "tk"
+  },
+  "7ovipLttQYQ": {
+   "side": "test",
+   "why": "Erik Eklund: real playing, unseen channel",
+   "song": "ee:video:7ovipLttQYQ",
+   "channel": "Erik Eklund",
+   "kind": "tutorial",
+   "source": "ee"
+  },
+  "8AvYGCz4N3k": {
+   "side": "train",
+   "why": "default",
+   "song": "zitti-e-buoni-m-neskin",
+   "channel": "GuitarZero2Hero",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "8FyvE86wnYM": {
+   "side": "train",
+   "why": "default",
+   "song": "tk:kansas city",
+   "channel": "Three Kings of Blues",
+   "kind": "tutorial",
+   "source": "tk"
+  },
+  "8HmMSx_43CQ": {
+   "side": "train",
+   "why": "default",
+   "song": "tk:have you ever loved a woman",
+   "channel": "Three Kings of Blues",
+   "kind": "tutorial",
+   "source": "tk"
+  },
+  "8OWl6peGa68": {
+   "side": "train",
+   "why": "default",
+   "song": "tk:video:8OWl6peGa68",
+   "channel": "Three Kings of Blues",
+   "kind": "tutorial",
+   "source": "tk"
+  },
+  "8bfyn7ihM8A": {
+   "side": "train",
+   "why": "default",
+   "song": "thinking-out-loud-ed-sheeran",
+   "channel": "GuitarZero2Hero",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "8eXitzfsrSU": {
+   "side": "train",
+   "why": "default",
+   "song": "chasing-cars-snow-patrol",
+   "channel": "JustinGuitar Songs",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "8meKeV1hTLk": {
+   "side": "train",
+   "why": "default",
+   "song": "the-wind-cries-mary-jimi-hendrix",
+   "channel": "JustinGuitar Songs",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "8rgwH0V-XRE": {
+   "side": "train",
+   "why": "default",
+   "song": "edge-of-desire-john-mayer",
+   "channel": "GuitarZero2Hero",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "8v2NXgileuM": {
+   "side": "train",
+   "why": "default",
+   "song": "nutshell-alice-in-chains",
+   "channel": "GuitarZero2Hero",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "8yCzr0XIoqs": {
+   "side": "train",
+   "why": "default",
+   "song": "tk:side tracked",
+   "channel": "Three Kings of Blues",
+   "kind": "tutorial",
+   "source": "tk"
+  },
+  "91Fknxuc54o": {
+   "side": "test",
+   "why": "song closure: song hey-hey-unplugged-eric-clapton is test (overrides dev: unseen channel, dev (seeded pick of small channels): Feedback Guitar Academy)",
+   "song": "hey-hey-unplugged-eric-clapton",
+   "channel": "Feedback Guitar Academy",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "9IBrKWE25GM": {
+   "side": "train",
+   "why": "default",
+   "song": "tk:b.b. king masterclass",
+   "channel": "Three Kings of Blues",
+   "kind": "tutorial",
+   "source": "tk"
+  },
+  "9RD501YLvmE": {
+   "side": "train",
+   "why": "default",
+   "song": "landslide-fleetwood-mac",
+   "channel": "JustinGuitar Songs",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "9sKFM4y8GZs": {
+   "side": "test",
+   "why": "song closure: song before-you-accuse-me-eric-clapton is test",
+   "song": "before-you-accuse-me-eric-clapton",
+   "channel": "Marty Music",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "9uaOqevxEh8": {
+   "side": "train",
+   "why": "default",
+   "song": "tk:video:9uaOqevxEh8",
+   "channel": "Three Kings of Blues",
+   "kind": "tutorial",
+   "source": "tk"
+  },
+  "A-gY9L8p3HM": {
+   "side": "train",
+   "why": "default",
+   "song": "tk:video:A-gY9L8p3HM",
+   "channel": "Three Kings of Blues",
+   "kind": "tutorial",
+   "source": "tk"
+  },
+  "A2511LDfuGs": {
+   "side": "train",
+   "why": "default",
+   "song": "your-body-is-a-wonderland-john-mayer",
+   "channel": "Marty Music",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "ABLFv2Hjpco": {
+   "side": "test",
+   "why": "Three Kings of Blues held-out song group (seeded)",
+   "song": "tk:video:ABLFv2Hjpco",
+   "channel": "Three Kings of Blues",
+   "kind": "tutorial",
+   "source": "tk"
+  },
+  "AITckgMMddI": {
+   "side": "train",
+   "why": "default",
+   "song": "tk:video:AITckgMMddI",
+   "channel": "Three Kings of Blues",
+   "kind": "tutorial",
+   "source": "tk"
+  },
+  "AL0NDmLbRJ4": {
+   "side": "test",
+   "why": "gold/ref lesson (fixed)",
+   "song": "sunshine-of-your-love-cream",
+   "channel": "JustinGuitar Songs",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "AXLAhZ4A9aM": {
+   "side": "train",
+   "why": "default",
+   "song": "tk:video:AXLAhZ4A9aM",
+   "channel": "Three Kings of Blues",
+   "kind": "tutorial",
+   "source": "tk"
+  },
+  "AiaeBD93oaI": {
+   "side": "test",
+   "why": "GuitarZero2Hero held-out song (seeded)",
+   "song": "cover-me-in-sunshine-p-nk",
+   "channel": "GuitarZero2Hero",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "B-77UWlEnVk": {
+   "side": "train",
+   "why": "default",
+   "song": "cocaine-eric-clapton",
+   "channel": "GuitarLessons365Song",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "B04yJNncMX8": {
+   "side": "test",
+   "why": "Three Kings of Blues held-out song group (seeded)",
+   "song": "tk:thrill is gone",
+   "channel": "Three Kings of Blues",
+   "kind": "tutorial",
+   "source": "tk"
+  },
+  "B62y5Uf-Sw8": {
+   "side": "train",
+   "why": "default",
+   "song": "tk:video:B62y5Uf-Sw8",
+   "channel": "Three Kings of Blues",
+   "kind": "tutorial",
+   "source": "tk"
+  },
+  "BHag2JvVdME": {
+   "side": "test",
+   "why": "Three Kings of Blues held-out song group (seeded)",
+   "song": "tk:thrill is gone",
+   "channel": "Three Kings of Blues",
+   "kind": "tutorial",
+   "source": "tk"
+  },
+  "BJA0unpYXyI": {
+   "side": "train",
+   "why": "default",
+   "song": "tk:sky is crying",
+   "channel": "Three Kings of Blues",
+   "kind": "tutorial",
+   "source": "tk"
+  },
+  "C9_Xu5VHvoo": {
+   "side": "train",
+   "why": "default",
+   "song": "something-just-like-this-the-chainsmokers-coldplay",
+   "channel": "GuitarZero2Hero",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "CHvVZN-OexE": {
+   "side": "train",
+   "why": "default",
+   "song": "tk:video:CHvVZN-OexE",
+   "channel": "Three Kings of Blues",
+   "kind": "tutorial",
+   "source": "tk"
+  },
+  "CK3e4fwYdIo": {
+   "side": "train",
+   "why": "default",
+   "song": "nobody-knows-you-when-you-re-down-and-out-unplugged-eric-clapton",
+   "channel": "Marty Music",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "CheAcsfj_to": {
+   "side": "test",
+   "why": "Erik Eklund: real playing, unseen channel",
+   "song": "ee:video:CheAcsfj_to",
+   "channel": "Erik Eklund",
+   "kind": "tutorial",
+   "source": "ee"
+  },
+  "CogrvlpM7DE": {
+   "side": "train",
+   "why": "default",
+   "song": "black-hole-sun-soundgarden",
+   "channel": "JustinGuitar Songs",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "D2n2akcAwwU": {
+   "side": "test",
+   "why": "Three Kings of Blues held-out song group (seeded)",
+   "song": "tk:video:D2n2akcAwwU",
+   "channel": "Three Kings of Blues",
+   "kind": "tutorial",
+   "source": "tk"
+  },
+  "DGTzsO0rnzs": {
+   "side": "train",
+   "why": "default",
+   "song": "since-you-ve-been-gone-rainbow",
+   "channel": "JustinGuitar Songs",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "DGqPAXqIrGg": {
+   "side": "train",
+   "why": "default",
+   "song": "in-your-atmosphere-john-mayer",
+   "channel": "GuitarZero2Hero",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "DIFleG8MgUw": {
+   "side": "train",
+   "why": "default",
+   "song": "paint-it-black-the-rolling-stones",
+   "channel": "GuitarZero2Hero",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "DLCjzRE89Yo": {
+   "side": "train",
+   "why": "default",
+   "song": "black-night-deep-purple",
+   "channel": "JustinGuitar Songs",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "DdO0Z3FDSgI": {
+   "side": "dev",
+   "why": "GuitarZero2Hero dev song (seeded)",
+   "song": "do-i-wanna-know-arctic-monkeys",
+   "channel": "GuitarZero2Hero",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "DkE4FugYzsU": {
+   "side": "train",
+   "why": "default",
+   "song": "tk:crosscut saw",
+   "channel": "Three Kings of Blues",
+   "kind": "tutorial",
+   "source": "tk"
+  },
+  "Dq4-zMdsOhc": {
+   "side": "test",
+   "why": "Three Kings of Blues held-out song group (seeded)",
+   "song": "tk:chains and things",
+   "channel": "Three Kings of Blues",
+   "kind": "tutorial",
+   "source": "tk"
+  },
+  "DzZnUrTP-3k": {
+   "side": "test",
+   "why": "Erik Eklund: real playing, unseen channel",
+   "song": "ee:video:DzZnUrTP-3k",
+   "channel": "Erik Eklund",
+   "kind": "tutorial",
+   "source": "ee"
+  },
+  "EGXwik5wnb0": {
+   "side": "train",
+   "why": "default",
+   "song": "little-wing-jimi-hendrix",
+   "channel": "JustinGuitar Songs",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "EPVef6YlOLw": {
+   "side": "test",
+   "why": "GuitarZero2Hero held-out song (seeded)",
+   "song": "wish-you-were-here-pink-floyd",
+   "channel": "GuitarZero2Hero",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "EQSu5mQExO4": {
+   "side": "train",
+   "why": "default",
+   "song": "mary-had-a-little-lamb-stevie-ray-vaughan",
+   "channel": "JustinGuitar Songs",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "ET9h6kENrog": {
+   "side": "train",
+   "why": "default",
+   "song": "nothing-else-matters-metallica",
+   "channel": "JustinGuitar Songs",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "EeGyQIgvSV0": {
+   "side": "test",
+   "why": "song closure: song badge-cream is test",
+   "song": "badge-cream",
+   "channel": "DrWinston Boogie",
+   "kind": "original",
+   "source": "manifest"
+  },
+  "EgiYC9FRkkc": {
+   "side": "test",
+   "why": "GuitarZero2Hero held-out song (seeded)",
+   "song": "best-part-of-me-ed-sheeran-yebba",
+   "channel": "GuitarZero2Hero",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "EruOeFDonw0": {
+   "side": "train",
+   "why": "default",
+   "song": "drive-incubus",
+   "channel": "JustinGuitar Songs",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "FHGUt0T0Viw": {
+   "side": "train",
+   "why": "default",
+   "song": "tk:video:FHGUt0T0Viw",
+   "channel": "Three Kings of Blues",
+   "kind": "tutorial",
+   "source": "tk"
+  },
+  "FLqH4iAS9Z8": {
+   "side": "train",
+   "why": "default",
+   "song": "layla-electric-derek-and-the-dominos",
+   "channel": "Jon MacLennan",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "FShvOrojDBs": {
+   "side": "train",
+   "why": "default",
+   "song": "tk:video:FShvOrojDBs",
+   "channel": "Three Kings of Blues",
+   "kind": "tutorial",
+   "source": "tk"
+  },
+  "FY348f4FeEo": {
+   "side": "train",
+   "why": "default",
+   "song": "tk:video:FY348f4FeEo",
+   "channel": "Three Kings of Blues",
+   "kind": "tutorial",
+   "source": "tk"
+  },
+  "FadgJoC1sdo": {
+   "side": "train",
+   "why": "default",
+   "song": "cold-water-major-lazer-feat-justin-bieber-m",
+   "channel": "GuitarZero2Hero",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "Fpd_tz9bPHw": {
+   "side": "test",
+   "why": "GuitarZero2Hero held-out song (seeded)",
+   "song": "johnny-b-goode-chuck-berry",
+   "channel": "GuitarZero2Hero",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "GAhZWl0_xH0": {
+   "side": "train",
+   "why": "default",
+   "song": "bohemian-rhapsody-queen",
+   "channel": "GuitarZero2Hero",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "GNdBnPyCUTs": {
+   "side": "train",
+   "why": "default",
+   "song": "gravity-john-mayer",
+   "channel": "JustinGuitar Songs",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "Gcy-_kgzvNs": {
+   "side": "train",
+   "why": "default",
+   "song": "purple-haze-jimi-hendrix",
+   "channel": "JustinGuitar Songs",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "GxluwXcugQU": {
+   "side": "train",
+   "why": "default",
+   "song": "tk:b.b. king masterclass",
+   "channel": "Three Kings of Blues",
+   "kind": "tutorial",
+   "source": "tk"
+  },
+  "H22UVTtjKkc": {
+   "side": "test",
+   "why": "GuitarZero2Hero held-out song (seeded)",
+   "song": "suga-suga-baby-bash",
+   "channel": "GuitarZero2Hero",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "HVsfYZhyD54": {
+   "side": "test",
+   "why": "Erik Eklund: real playing, unseen channel",
+   "song": "ee:video:HVsfYZhyD54",
+   "channel": "Erik Eklund",
+   "kind": "tutorial",
+   "source": "ee"
+  },
+  "HW7f1_5MC1Q": {
+   "side": "train",
+   "why": "default",
+   "song": "tk:video:HW7f1_5MC1Q",
+   "channel": "Three Kings of Blues",
+   "kind": "tutorial",
+   "source": "tk"
+  },
+  "HaTE5bXHaxE": {
+   "side": "test",
+   "why": "Erik Eklund: real playing, unseen channel",
+   "song": "ee:video:HaTE5bXHaxE",
+   "channel": "Erik Eklund",
+   "kind": "tutorial",
+   "source": "ee"
+  },
+  "HoMsYFtKKE0": {
+   "side": "test",
+   "why": "gold/ref lesson (fixed)",
+   "song": "change-the-world-eric-clapton",
+   "channel": "Jon MacLennan",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "I4P47YlmQCA": {
+   "side": "test",
+   "why": "gold/ref lesson (fixed)",
+   "song": "before-you-accuse-me-eric-clapton",
+   "channel": "Joes Guitar lessons",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "I8WnA4n3q9k": {
+   "side": "train",
+   "why": "default",
+   "song": "ghost-of-you-5-seconds-of-summer",
+   "channel": "GuitarZero2Hero",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "IE5PmhENNB8": {
+   "side": "train",
+   "why": "default",
+   "song": "i-feel-free-cream",
+   "channel": "GuitarLessons365Song",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "IPiF2p-vfU8": {
+   "side": "train",
+   "why": "default",
+   "song": "hold-back-the-river-james-bay",
+   "channel": "JustinGuitar Songs",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "IQTGdfhFAI8": {
+   "side": "train",
+   "why": "default",
+   "song": "true-colors-justin-timberlake-anna-kendrick",
+   "channel": "GuitarZero2Hero",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "Ij6Tyem8wUE": {
+   "side": "train",
+   "why": "default",
+   "song": "tk:video:Ij6Tyem8wUE",
+   "channel": "Three Kings of Blues",
+   "kind": "tutorial",
+   "source": "tk"
+  },
+  "JALH8qLE3UI": {
+   "side": "train",
+   "why": "default",
+   "song": "tk:san ho zay",
+   "channel": "Three Kings of Blues",
+   "kind": "tutorial",
+   "source": "tk"
+  },
+  "JFimkHUAB8w": {
+   "side": "train",
+   "why": "default",
+   "song": "daughters-john-mayer",
+   "channel": "JustinGuitar Songs",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "JTMEAMa4sUE": {
+   "side": "dev",
+   "why": "GuitarZero2Hero dev song (seeded)",
+   "song": "shape-of-my-heart-sting",
+   "channel": "GuitarZero2Hero",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "JdIjuTAiWtI": {
+   "side": "test",
+   "why": "song closure: song wish-you-were-here-pink-floyd is test",
+   "song": "wish-you-were-here-pink-floyd",
+   "channel": "JustinGuitar Songs",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "Jq8ZkzVM5W8": {
+   "side": "train",
+   "why": "default",
+   "song": "tk:video:Jq8ZkzVM5W8",
+   "channel": "Three Kings of Blues",
+   "kind": "tutorial",
+   "source": "tk"
+  },
+  "JwNIReEjQAk": {
+   "side": "test",
+   "why": "gold/ref lesson (fixed)",
+   "song": "crossroads-cream",
+   "channel": "GuitarLessons365Song",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "Jy8cckn4-5E": {
+   "side": "train",
+   "why": "default",
+   "song": "tk:video:Jy8cckn4-5E",
+   "channel": "Three Kings of Blues",
+   "kind": "tutorial",
+   "source": "tk"
+  },
+  "K75O42SlMR4": {
+   "side": "test",
+   "why": "song closure: song change-the-world-eric-clapton is test",
+   "song": "change-the-world-eric-clapton",
+   "channel": "GuitarZero2Hero",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "KJWSFAmdjn4": {
+   "side": "train",
+   "why": "default",
+   "song": "spoonful-cream",
+   "channel": "Jon MacLennan",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "KtVKzBhVB0Y": {
+   "side": "train",
+   "why": "default",
+   "song": "far-away-nickelback",
+   "channel": "GuitarZero2Hero",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "Li4urYsFbHQ": {
+   "side": "test",
+   "why": "song closure: song sunshine-of-your-love-cream is test",
+   "song": "sunshine-of-your-love-cream",
+   "channel": "JustinGuitar Songs",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "LmVYlA184yU": {
+   "side": "train",
+   "why": "default",
+   "song": "drive-incubus",
+   "channel": "GuitarZero2Hero",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "LpwoDgnB-pA": {
+   "side": "test",
+   "why": "Three Kings of Blues held-out song group (seeded)",
+   "song": "tk:born under a bad sign",
+   "channel": "Three Kings of Blues",
+   "kind": "tutorial",
+   "source": "tk"
+  },
+  "LsN6eX9dijc": {
+   "side": "train",
+   "why": "default",
+   "song": "josie-steely-dan",
+   "channel": "JustinGuitar Songs",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "LtnWCD7nHhc": {
+   "side": "train",
+   "why": "default",
+   "song": "closer-the-chainsmokers",
+   "channel": "GuitarZero2Hero",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "Lx8xm-dyd6k": {
+   "side": "test",
+   "why": "Three Kings of Blues held-out song group (seeded)",
+   "song": "tk:video:Lx8xm-dyd6k",
+   "channel": "Three Kings of Blues",
+   "kind": "tutorial",
+   "source": "tk"
+  },
+  "MBT4LvZAzp4": {
+   "side": "train",
+   "why": "default",
+   "song": "tk:b.b. king masterclass",
+   "channel": "Three Kings of Blues",
+   "kind": "tutorial",
+   "source": "tk"
+  },
+  "MCjSR5wRZn0": {
+   "side": "test",
+   "why": "gold/ref lesson (fixed)",
+   "song": "lay-down-sally-eric-clapton",
+   "channel": "Jon MacLennan",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "MGRJ8PfMPw4": {
+   "side": "train",
+   "why": "default",
+   "song": "signe-eric-clapton",
+   "channel": "Six String Fingerpicking",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "MzLfNkHjWPE": {
+   "side": "test",
+   "why": "Three Kings of Blues held-out song group (seeded)",
+   "song": "tk:video:MzLfNkHjWPE",
+   "channel": "Three Kings of Blues",
+   "kind": "tutorial",
+   "source": "tk"
+  },
+  "N2zGDXSWba0": {
+   "side": "test",
+   "why": "song closure: song before-you-accuse-me-eric-clapton is test",
+   "song": "before-you-accuse-me-eric-clapton",
+   "channel": "JustinGuitar Songs",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "NJMcnW51xz4": {
+   "side": "train",
+   "why": "default",
+   "song": "tk:video:NJMcnW51xz4",
+   "channel": "Three Kings of Blues",
+   "kind": "tutorial",
+   "source": "tk"
+  },
+  "NRTAvyBMP-w": {
+   "side": "train",
+   "why": "default",
+   "song": "stairway-to-heaven-led-zeppelin",
+   "channel": "JustinGuitar Songs",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "NTAbsXuyDr0": {
+   "side": "test",
+   "why": "Erik Eklund: real playing, unseen channel",
+   "song": "ee:video:NTAbsXuyDr0",
+   "channel": "Erik Eklund",
+   "kind": "tutorial",
+   "source": "ee"
+  },
+  "NUcYC6zpXjo": {
+   "side": "train",
+   "why": "default",
+   "song": "two-ghosts-harry-styles",
+   "channel": "GuitarZero2Hero",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "NVsGibLBLQU": {
+   "side": "test",
+   "why": "Three Kings of Blues held-out song group (seeded)",
+   "song": "tk:video:NVsGibLBLQU",
+   "channel": "Three Kings of Blues",
+   "kind": "tutorial",
+   "source": "tk"
+  },
+  "NYDVxdSt6qI": {
+   "side": "test",
+   "why": "song closure: song old-love-unplugged-eric-clapton is test",
+   "song": "old-love-unplugged-eric-clapton",
+   "channel": "Jon MacLennan",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "NfNivadHJvs": {
+   "side": "dev",
+   "why": "unseen channel, dev (seeded pick of small channels): Let'sPlayGuitar!",
+   "song": "tears-in-heaven-unplugged-eric-clapton",
+   "channel": "Let'sPlayGuitar!",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "Nf_KoJV-Rtk": {
+   "side": "test",
+   "why": "Three Kings of Blues held-out song group (seeded)",
+   "song": "tk:video:Nf_KoJV-Rtk",
+   "channel": "Three Kings of Blues",
+   "kind": "tutorial",
+   "source": "tk"
+  },
+  "OBYYSvb08EQ": {
+   "side": "train",
+   "why": "default",
+   "song": "every-breath-you-take-the-police",
+   "channel": "JustinGuitar Songs",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "OPu7AXEXSDM": {
+   "side": "train",
+   "why": "default",
+   "song": "tk:video:OPu7AXEXSDM",
+   "channel": "Three Kings of Blues",
+   "kind": "tutorial",
+   "source": "tk"
+  },
+  "OZQlUT5iCqo": {
+   "side": "train",
+   "why": "default",
+   "song": "californication-red-hot-chili-peppers",
+   "channel": "JustinGuitar Songs",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "ObXwOiyb7LY": {
+   "side": "train",
+   "why": "default",
+   "song": "jingle-bell-rock-bobby-helms",
+   "channel": "GuitarZero2Hero",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "OgvGrrmgKj4": {
+   "side": "train",
+   "why": "default",
+   "song": "manic-depression-jimi-hendrix",
+   "channel": "JustinGuitar Songs",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "PDLFoKwTtk4": {
+   "side": "train",
+   "why": "default",
+   "song": "old-love-live-eric-clapton",
+   "channel": "belinleelo",
+   "kind": "original",
+   "source": "manifest"
+  },
+  "PE9HvSdcaL4": {
+   "side": "test",
+   "why": "song closure: song crossroads-cream is test",
+   "song": "crossroads-cream",
+   "channel": "1951Fidel",
+   "kind": "original",
+   "source": "manifest"
+  },
+  "PG4ZXOeAPMc": {
+   "side": "train",
+   "why": "default",
+   "song": "tk:video:PG4ZXOeAPMc",
+   "channel": "Three Kings of Blues",
+   "kind": "tutorial",
+   "source": "tk"
+  },
+  "Pa9_5c8-kUw": {
+   "side": "train",
+   "why": "default",
+   "song": "tk:video:Pa9_5c8-kUw",
+   "channel": "Three Kings of Blues",
+   "kind": "tutorial",
+   "source": "tk"
+  },
+  "PeXA69Uh8fQ": {
+   "side": "test",
+   "why": "unseen channel (seeded pick of small channels): swiftlessons",
+   "song": "while-my-guitar-gently-weeps-the-beatles",
+   "channel": "swiftlessons",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "PkVkkr0jfH8": {
+   "side": "test",
+   "why": "Erik Eklund: real playing, unseen channel",
+   "song": "ee:video:PkVkkr0jfH8",
+   "channel": "Erik Eklund",
+   "kind": "tutorial",
+   "source": "ee"
+  },
+  "Q2L-fIrOIG4": {
+   "side": "train",
+   "why": "default",
+   "song": "tk:video:Q2L-fIrOIG4",
+   "channel": "Three Kings of Blues",
+   "kind": "tutorial",
+   "source": "tk"
+  },
+  "Q7-xQ2GBnIk": {
+   "side": "train",
+   "why": "default",
+   "song": "tk:video:Q7-xQ2GBnIk",
+   "channel": "Three Kings of Blues",
+   "kind": "tutorial",
+   "source": "tk"
+  },
+  "QDKlR-ZC3sA": {
+   "side": "train",
+   "why": "default",
+   "song": "riff-raff-ac-dc",
+   "channel": "JustinGuitar Songs",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "QH-Rks4jeQQ": {
+   "side": "test",
+   "why": "song closure: song sweet-home-chicago-eric-clapton is test",
+   "song": "sweet-home-chicago-eric-clapton",
+   "channel": "Jon MacLennan",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "QPd77WMAiZI": {
+   "side": "test",
+   "why": "Three Kings of Blues held-out song group (seeded)",
+   "song": "sweet-home-chicago-eric-clapton",
+   "channel": "Three Kings of Blues",
+   "kind": "tutorial",
+   "source": "tk"
+  },
+  "Q_L-0Ryhmic": {
+   "side": "test",
+   "why": "song closure: song layla-unplugged-eric-clapton is test",
+   "song": "layla-unplugged-eric-clapton",
+   "channel": "Dana Mihaela",
+   "kind": "original",
+   "source": "manifest"
+  },
+  "Qfh4GTmmo-I": {
+   "side": "train",
+   "why": "default",
+   "song": "the-reason-hoobastank",
+   "channel": "GuitarZero2Hero",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "QxT49MU8mj0": {
+   "side": "test",
+   "why": "Erik Eklund: real playing, unseen channel",
+   "song": "ee:video:QxT49MU8mj0",
+   "channel": "Erik Eklund",
+   "kind": "tutorial",
+   "source": "ee"
+  },
+  "RBMyVmrPPdY": {
+   "side": "train",
+   "why": "default",
+   "song": "tk:video:RBMyVmrPPdY",
+   "channel": "Three Kings of Blues",
+   "kind": "tutorial",
+   "source": "tk"
+  },
+  "RM0VQBK-8g8": {
+   "side": "train",
+   "why": "default",
+   "song": "seek-destroy-metallica",
+   "channel": "JustinGuitar Songs",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "RRAiMJqsf7M": {
+   "side": "train",
+   "why": "default",
+   "song": "tk:video:RRAiMJqsf7M",
+   "channel": "Three Kings of Blues",
+   "kind": "tutorial",
+   "source": "tk"
+  },
+  "RYLKmM84WjQ": {
+   "side": "test",
+   "why": "Three Kings of Blues held-out song group (seeded)",
+   "song": "tk:chains and things",
+   "channel": "Three Kings of Blues",
+   "kind": "tutorial",
+   "source": "tk"
+  },
+  "S1wjl5jjEyk": {
+   "side": "test",
+   "why": "song closure: song wonderful-tonight-eric-clapton is test",
+   "song": "wonderful-tonight-eric-clapton",
+   "channel": "Learn Guitar Favorites",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "S5nITwkg1II": {
+   "side": "test",
+   "why": "unseen channel (seeded pick of small channels): Andy Schatzberger Guitar",
+   "song": "give-me-one-reason-eric-clapton",
+   "channel": "Andy Schatzberger Guitar",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "S7650eKb1w8": {
+   "side": "test",
+   "why": "song closure: song lay-down-sally-eric-clapton is test",
+   "song": "lay-down-sally-eric-clapton",
+   "channel": "Jesper Lundborg",
+   "kind": "original",
+   "source": "manifest"
+  },
+  "Ssz3IhhVvKk": {
+   "side": "train",
+   "why": "default",
+   "song": "signe-eric-clapton",
+   "channel": "Teo Milicevic",
+   "kind": "original",
+   "source": "manifest"
+  },
+  "T8IWCuWKMj4": {
+   "side": "train",
+   "why": "default",
+   "song": "daughters-john-mayer",
+   "channel": "GuitarZero2Hero",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "TEoAa-PGogs": {
+   "side": "train",
+   "why": "default",
+   "song": "tk:video:TEoAa-PGogs",
+   "channel": "Three Kings of Blues",
+   "kind": "tutorial",
+   "source": "tk"
+  },
+  "TJIskQK0SpI": {
+   "side": "train",
+   "why": "default",
+   "song": "a-horse-with-no-name-america",
+   "channel": "GuitarZero2Hero",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "TQFo9TRajMY": {
+   "side": "dev",
+   "why": "song closure: song do-i-wanna-know-arctic-monkeys is dev",
+   "song": "do-i-wanna-know-arctic-monkeys",
+   "channel": "JustinGuitar Songs",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "TV1-xpB50-Q": {
+   "side": "train",
+   "why": "default",
+   "song": "she-talks-to-angels-the-black-crowes",
+   "channel": "JustinGuitar Songs",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "ThS_YAStoZ8": {
+   "side": "test",
+   "why": "unseen channel (seeded pick of small channels): Daniel Byrd Music",
+   "song": "driftin-blues-eric-clapton",
+   "channel": "Daniel Byrd Music",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "Thja3cvEJWY": {
+   "side": "train",
+   "why": "default",
+   "song": "tk:b.b. king masterclass",
+   "channel": "Three Kings of Blues",
+   "kind": "tutorial",
+   "source": "tk"
+  },
+  "TyN8BBO1910": {
+   "side": "train",
+   "why": "default",
+   "song": "tk:overall junction",
+   "channel": "Three Kings of Blues",
+   "kind": "tutorial",
+   "source": "tk"
+  },
+  "U1Ff_QW2v-M": {
+   "side": "train",
+   "why": "default",
+   "song": "the-core-eric-clapton",
+   "channel": "Jon MacLennan",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "U5ypE5kllOA": {
+   "side": "train",
+   "why": "default",
+   "song": "american-idiot-green-day",
+   "channel": "JustinGuitar Songs",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "UAUNxJXlOBs": {
+   "side": "test",
+   "why": "unseen channel (holds a gold/ref lesson): Jerry's Guitar Bar",
+   "song": "ramblin-on-my-mind-eric-clapton",
+   "channel": "Jerry's Guitar Bar",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "UIlVE1sJT88": {
+   "side": "test",
+   "why": "Erik Eklund: real playing, unseen channel",
+   "song": "ee:video:UIlVE1sJT88",
+   "channel": "Erik Eklund",
+   "kind": "tutorial",
+   "source": "ee"
+  },
+  "UUCAkMBt-PY": {
+   "side": "train",
+   "why": "default",
+   "song": "lego-house-ed-sheeran",
+   "channel": "GuitarZero2Hero",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "UZM9PnH8vN0": {
+   "side": "train",
+   "why": "default",
+   "song": "tk:video:UZM9PnH8vN0",
+   "channel": "Three Kings of Blues",
+   "kind": "tutorial",
+   "source": "tk"
+  },
+  "UbiMZlsF8nI": {
+   "side": "test",
+   "why": "unseen channel (seeded pick of small channels): GuitarForce.Com",
+   "song": "sweet-home-chicago-eric-clapton",
+   "channel": "GuitarForce.Com",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "UcGDD2ozuxU": {
+   "side": "test",
+   "why": "song closure: song crossroads-cream is test",
+   "song": "crossroads-cream",
+   "channel": "Jon MacLennan",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "Udr3yZ5Atm0": {
+   "side": "train",
+   "why": "default",
+   "song": "tk:video:Udr3yZ5Atm0",
+   "channel": "Three Kings of Blues",
+   "kind": "tutorial",
+   "source": "tk"
+  },
+  "Urv3pR5LhpU": {
+   "side": "train",
+   "why": "default",
+   "song": "tk:video:Urv3pR5LhpU",
+   "channel": "Three Kings of Blues",
+   "kind": "tutorial",
+   "source": "tk"
+  },
+  "VSAsFPjekws": {
+   "side": "train",
+   "why": "default",
+   "song": "stairway-to-heaven-led-zeppelin",
+   "channel": "JustinGuitar Songs",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "VftCc16_gGc": {
+   "side": "train",
+   "why": "default",
+   "song": "there-s-nothing-holding-me-back-shawn-mendes",
+   "channel": "GuitarZero2Hero",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "VhdtxoqM054": {
+   "side": "test",
+   "why": "gold/ref lesson (fixed)",
+   "song": "layla-unplugged-eric-clapton",
+   "channel": "GuitarLessons365Song",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "Vn4AhfRbPNo": {
+   "side": "test",
+   "why": "Erik Eklund: real playing, unseen channel",
+   "song": "ee:video:Vn4AhfRbPNo",
+   "channel": "Erik Eklund",
+   "kind": "tutorial",
+   "source": "ee"
+  },
+  "VnDwgsSz_ys": {
+   "side": "test",
+   "why": "Erik Eklund: real playing, unseen channel",
+   "song": "ee:video:VnDwgsSz_ys",
+   "channel": "Erik Eklund",
+   "kind": "tutorial",
+   "source": "ee"
+  },
+  "VneZ91MRCy0": {
+   "side": "test",
+   "why": "GuitarZero2Hero held-out song (seeded)",
+   "song": "come-as-you-are-nirvana",
+   "channel": "GuitarZero2Hero",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "VrqfnaAwC7Y": {
+   "side": "train",
+   "why": "default",
+   "song": "tk:video:VrqfnaAwC7Y",
+   "channel": "Three Kings of Blues",
+   "kind": "tutorial",
+   "source": "tk"
+  },
+  "WErWrmZo9mo": {
+   "side": "test",
+   "why": "song closure: song san-francisco-bay-blues-eric-clapton is test",
+   "song": "san-francisco-bay-blues-eric-clapton",
+   "channel": "Cide Effex",
+   "kind": "original",
+   "source": "manifest"
+  },
+  "WF_9-pFYbKI": {
+   "side": "train",
+   "why": "default",
+   "song": "tk:video:WF_9-pFYbKI",
+   "channel": "Three Kings of Blues",
+   "kind": "tutorial",
+   "source": "tk"
+  },
+  "WHujjJEnZpI": {
+   "side": "test",
+   "why": "song closure: song layla-unplugged-eric-clapton is test",
+   "song": "layla-unplugged-eric-clapton",
+   "channel": "GuitarZero2Hero",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "Wj5ePphNuVY": {
+   "side": "test",
+   "why": "Erik Eklund: real playing, unseen channel",
+   "song": "ee:video:Wj5ePphNuVY",
+   "channel": "Erik Eklund",
+   "kind": "tutorial",
+   "source": "ee"
+  },
+  "X0aZ2pY4T08": {
+   "side": "train",
+   "why": "default",
+   "song": "tk:video:X0aZ2pY4T08",
+   "channel": "Three Kings of Blues",
+   "kind": "tutorial",
+   "source": "tk"
+  },
+  "X7dy5r7evt4": {
+   "side": "train",
+   "why": "default",
+   "song": "tk:video:X7dy5r7evt4",
+   "channel": "Three Kings of Blues",
+   "kind": "tutorial",
+   "source": "tk"
+  },
+  "XGAFx3TTRh0": {
+   "side": "test",
+   "why": "Erik Eklund: real playing, unseen channel",
+   "song": "ee:video:XGAFx3TTRh0",
+   "channel": "Erik Eklund",
+   "kind": "tutorial",
+   "source": "ee"
+  },
+  "XTV6_A14Ox8": {
+   "side": "dev",
+   "why": "GuitarZero2Hero dev song (seeded)",
+   "song": "simple-man-lynyrd-skynyrd",
+   "channel": "GuitarZero2Hero",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "XU39DXnvx84": {
+   "side": "test",
+   "why": "Erik Eklund: real playing, unseen channel",
+   "song": "ee:video:XU39DXnvx84",
+   "channel": "Erik Eklund",
+   "kind": "tutorial",
+   "source": "ee"
+  },
+  "XX2KjCwTXD4": {
+   "side": "train",
+   "why": "default",
+   "song": "tk:b.b. king masterclass",
+   "channel": "Three Kings of Blues",
+   "kind": "tutorial",
+   "source": "tk"
+  },
+  "XbdPIi_7kF0": {
+   "side": "train",
+   "why": "default",
+   "song": "fade-to-black-metallica",
+   "channel": "JustinGuitar Songs",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "XsziH8E3r8A": {
+   "side": "train",
+   "why": "default",
+   "song": "lady-writer-dire-straits",
+   "channel": "JustinGuitar Songs",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "XxM_CCIN2Bc": {
+   "side": "test",
+   "why": "gold/ref lesson (fixed)",
+   "song": "san-francisco-bay-blues-eric-clapton",
+   "channel": "Jerry's Guitar Bar",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "Xy_U3kOXx_Y": {
+   "side": "train",
+   "why": "default",
+   "song": "tk:video:Xy_U3kOXx_Y",
+   "channel": "Three Kings of Blues",
+   "kind": "tutorial",
+   "source": "tk"
+  },
+  "Y2b3zRD8IjA": {
+   "side": "train",
+   "why": "default",
+   "song": "i-m-tore-down-eric-clapton",
+   "channel": "JustinGuitar Songs",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "Z3LzCJlSEfQ": {
+   "side": "train",
+   "why": "default",
+   "song": "shallow-lady-gaga-bradley-cooper",
+   "channel": "GuitarZero2Hero",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "Z3WEEhE-1VQ": {
+   "side": "train",
+   "why": "default",
+   "song": "tk:hide away",
+   "channel": "Three Kings of Blues",
+   "kind": "tutorial",
+   "source": "tk"
+  },
+  "ZOKH6xZtw0o": {
+   "side": "train",
+   "why": "default",
+   "song": "need-your-love-so-bad-peter-green",
+   "channel": "JustinGuitar Songs",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "Zc047e84ho8": {
+   "side": "train",
+   "why": "default",
+   "song": "black-hole-sun-soundgarden",
+   "channel": "GuitarZero2Hero",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "Zh0pgSox-mU": {
+   "side": "train",
+   "why": "default",
+   "song": "tk:video:Zh0pgSox-mU",
+   "channel": "Three Kings of Blues",
+   "kind": "tutorial",
+   "source": "tk"
+  },
+  "_2Ls6zyS5LA": {
+   "side": "train",
+   "why": "default",
+   "song": "chasing-cars-snow-patrol",
+   "channel": "GuitarZero2Hero",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "_6beZtpvVzc": {
+   "side": "train",
+   "why": "default",
+   "song": "the-core-eric-clapton",
+   "channel": "Gustavo A. Seluja",
+   "kind": "original",
+   "source": "manifest"
+  },
+  "_7SXL_bUlTU": {
+   "side": "train",
+   "why": "default",
+   "song": "tk:video:_7SXL_bUlTU",
+   "channel": "Three Kings of Blues",
+   "kind": "tutorial",
+   "source": "tk"
+  },
+  "_HF5jDEmBjk": {
+   "side": "test",
+   "why": "GuitarZero2Hero held-out song (seeded)",
+   "song": "stay-the-kid-laroi",
+   "channel": "GuitarZero2Hero",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "_S9OfGtjKeA": {
+   "side": "test",
+   "why": "song closure: song old-love-unplugged-eric-clapton is test",
+   "song": "old-love-unplugged-eric-clapton",
+   "channel": "GuitarLessons365Song",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "_SEwHfhoZ8U": {
+   "side": "train",
+   "why": "default",
+   "song": "tk:video:_SEwHfhoZ8U",
+   "channel": "Three Kings of Blues",
+   "kind": "tutorial",
+   "source": "tk"
+  },
+  "_VN10TO6IJA": {
+   "side": "dev",
+   "why": "GuitarZero2Hero dev song (seeded)",
+   "song": "the-a-team-ed-sheeran",
+   "channel": "GuitarZero2Hero",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "_eJkRxigMx4": {
+   "side": "train",
+   "why": "default",
+   "song": "tk:video:_eJkRxigMx4",
+   "channel": "Three Kings of Blues",
+   "kind": "tutorial",
+   "source": "tk"
+  },
+  "_u4wlBmXGmw": {
+   "side": "dev",
+   "why": "GuitarZero2Hero dev song (seeded)",
+   "song": "wake-me-up-avicii",
+   "channel": "GuitarZero2Hero",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "_wIjfICeQ2c": {
+   "side": "train",
+   "why": "default",
+   "song": "cocaine-eric-clapton",
+   "channel": "Jon MacLennan",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "a0yEj0ewROg": {
+   "side": "train",
+   "why": "default",
+   "song": "tk:video:a0yEj0ewROg",
+   "channel": "Three Kings of Blues",
+   "kind": "tutorial",
+   "source": "tk"
+  },
+  "aDP06oda3tI": {
+   "side": "train",
+   "why": "default",
+   "song": "bohemian-rhapsody-electric-queen",
+   "channel": "GuitarZero2Hero",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "aEop5yAw1wU": {
+   "side": "train",
+   "why": "default",
+   "song": "day-tripper-the-beatles",
+   "channel": "Marty Music",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "adck_WM04vo": {
+   "side": "train",
+   "why": "default",
+   "song": "smells-like-teen-spirit-nirvana",
+   "channel": "GuitarZero2Hero",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "b2xyl5g4tbI": {
+   "side": "test",
+   "why": "Three Kings of Blues held-out song group (seeded)",
+   "song": "tk:video:b2xyl5g4tbI",
+   "channel": "Three Kings of Blues",
+   "kind": "tutorial",
+   "source": "tk"
+  },
+  "b4fFEXJIq3k": {
+   "side": "train",
+   "why": "default",
+   "song": "tk:video:b4fFEXJIq3k",
+   "channel": "Three Kings of Blues",
+   "kind": "tutorial",
+   "source": "tk"
+  },
+  "bAgfHCujh1E": {
+   "side": "train",
+   "why": "default",
+   "song": "something-the-beatles",
+   "channel": "JustinGuitar Songs",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "baiG6PfeOZU": {
+   "side": "train",
+   "why": "default",
+   "song": "spoonful-cream",
+   "channel": "marslife01",
+   "kind": "original",
+   "source": "manifest"
+  },
+  "bbSywPRbfdM": {
+   "side": "test",
+   "why": "Three Kings of Blues held-out song group (seeded)",
+   "song": "tk:video:bbSywPRbfdM",
+   "channel": "Three Kings of Blues",
+   "kind": "tutorial",
+   "source": "tk"
+  },
+  "cFhIUV2Tlsc": {
+   "side": "train",
+   "why": "default",
+   "song": "tk:video:cFhIUV2Tlsc",
+   "channel": "Three Kings of Blues",
+   "kind": "tutorial",
+   "source": "tk"
+  },
+  "cHijleTVzKo": {
+   "side": "train",
+   "why": "default",
+   "song": "tk:video:cHijleTVzKo",
+   "channel": "Three Kings of Blues",
+   "kind": "tutorial",
+   "source": "tk"
+  },
+  "cVcrFRUwHhE": {
+   "side": "train",
+   "why": "default",
+   "song": "all-right-now-free",
+   "channel": "JustinGuitar Songs",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "d4_8TJaGBHo": {
+   "side": "test",
+   "why": "song closure: song wonderful-tonight-eric-clapton is test",
+   "song": "wonderful-tonight-eric-clapton",
+   "channel": "JustinGuitar Songs",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "d5BMMbEfg-o": {
+   "side": "dev",
+   "why": "GuitarZero2Hero dev song (seeded)",
+   "song": "crazy-little-thing-called-love-queen",
+   "channel": "GuitarZero2Hero",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "dGsN3dwUuXU": {
+   "side": "train",
+   "why": "default",
+   "song": "mary-had-a-little-lamb-stevie-ray-vaughan",
+   "channel": "JustinGuitar Songs",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "dQduWbSLU-c": {
+   "side": "train",
+   "why": "default",
+   "song": "tk:everyday i have the blues",
+   "channel": "Three Kings of Blues",
+   "kind": "tutorial",
+   "source": "tk"
+  },
+  "dRDJSC7wl3U": {
+   "side": "test",
+   "why": "song closure: song sunshine-of-your-love-cream is test",
+   "song": "sunshine-of-your-love-cream",
+   "channel": "GuitarLessons365Song",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "dawD-ahuSkE": {
+   "side": "train",
+   "why": "default",
+   "song": "old-love-live-eric-clapton",
+   "channel": "Henry Olsen",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "dggKGheBePc": {
+   "side": "test",
+   "why": "Erik Eklund: real playing, unseen channel",
+   "song": "ee:video:dggKGheBePc",
+   "channel": "Erik Eklund",
+   "kind": "tutorial",
+   "source": "ee"
+  },
+  "dpHCoZrgleI": {
+   "side": "train",
+   "why": "default",
+   "song": "the-wind-cries-mary-jimi-hendrix",
+   "channel": "JustinGuitar Songs",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "dzJraVHLOSM": {
+   "side": "train",
+   "why": "default",
+   "song": "parisienne-walkways-gary-moore",
+   "channel": "JustinGuitar Songs",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "eDoZDAuWy-Q": {
+   "side": "train",
+   "why": "default",
+   "song": "don-t-fear-the-reaper-blue-yster-cult",
+   "channel": "JustinGuitar Songs",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "eMGw9yIOWq8": {
+   "side": "train",
+   "why": "default",
+   "song": "father-son-cat-stevens",
+   "channel": "GuitarZero2Hero",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "eZ1NC2XGa8E": {
+   "side": "test",
+   "why": "Erik Eklund: real playing, unseen channel",
+   "song": "ee:video:eZ1NC2XGa8E",
+   "channel": "Erik Eklund",
+   "kind": "tutorial",
+   "source": "ee"
+  },
+  "ehmaUxA6GTY": {
+   "side": "test",
+   "why": "unseen channel (seeded pick of small channels): swiftlessons",
+   "song": "while-my-guitar-gently-weeps-the-beatles",
+   "channel": "swiftlessons",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "f4MCA1wBFnw": {
+   "side": "train",
+   "why": "default",
+   "song": "tk:video:f4MCA1wBFnw",
+   "channel": "Three Kings of Blues",
+   "kind": "tutorial",
+   "source": "tk"
+  },
+  "fFbDvmZ7XWo": {
+   "side": "train",
+   "why": "default",
+   "song": "numb-linkin-park",
+   "channel": "GuitarZero2Hero",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "fIOY4Or9wT0": {
+   "side": "test",
+   "why": "Three Kings of Blues held-out song group (seeded)",
+   "song": "tk:video:fIOY4Or9wT0",
+   "channel": "Three Kings of Blues",
+   "kind": "tutorial",
+   "source": "tk"
+  },
+  "fX_-yMTqD3g": {
+   "side": "train",
+   "why": "default",
+   "song": "tk:sweet little angel",
+   "channel": "Three Kings of Blues",
+   "kind": "tutorial",
+   "source": "tk"
+  },
+  "fYr_X8vVvRM": {
+   "side": "train",
+   "why": "default",
+   "song": "tk:video:fYr_X8vVvRM",
+   "channel": "Three Kings of Blues",
+   "kind": "tutorial",
+   "source": "tk"
+  },
+  "ffvsK3o9-oE": {
+   "side": "train",
+   "why": "default",
+   "song": "highway-to-hell-ac-dc",
+   "channel": "JustinGuitar Songs",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "fxAiUq8yn34": {
+   "side": "test",
+   "why": "song closure: song wonderful-tonight-eric-clapton is test",
+   "song": "wonderful-tonight-eric-clapton",
+   "channel": "(original)",
+   "kind": "original",
+   "source": "manifest"
+  },
+  "g6mrijCxmz0": {
+   "side": "train",
+   "why": "default",
+   "song": "tk:video:g6mrijCxmz0",
+   "channel": "Three Kings of Blues",
+   "kind": "tutorial",
+   "source": "tk"
+  },
+  "g6sSfVyRJqQ": {
+   "side": "test",
+   "why": "Erik Eklund: real playing, unseen channel",
+   "song": "ee:video:g6sSfVyRJqQ",
+   "channel": "Erik Eklund",
+   "kind": "tutorial",
+   "source": "ee"
+  },
+  "gLlLc6WAijM": {
+   "side": "dev",
+   "why": "song closure: song before-you-accuse-me-unplugged-eric-clapton is dev",
+   "song": "before-you-accuse-me-unplugged-eric-clapton",
+   "channel": "Cide Effex",
+   "kind": "original",
+   "source": "manifest"
+  },
+  "gaO-GMqqlL0": {
+   "side": "train",
+   "why": "default",
+   "song": "the-30th-billie-eilish",
+   "channel": "GuitarZero2Hero",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "hgz339VpxnI": {
+   "side": "test",
+   "why": "Erik Eklund: real playing, unseen channel",
+   "song": "ee:video:hgz339VpxnI",
+   "channel": "Erik Eklund",
+   "kind": "tutorial",
+   "source": "ee"
+  },
+  "i1HM5v9B_eU": {
+   "side": "train",
+   "why": "default",
+   "song": "substitute-the-who",
+   "channel": "JustinGuitar Songs",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "iH1YQ41yM5k": {
+   "side": "train",
+   "why": "default",
+   "song": "hey-there-delilah-plain-white-t-s",
+   "channel": "GuitarZero2Hero",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "iLA1ySv92H8": {
+   "side": "test",
+   "why": "gold/ref lesson (fixed)",
+   "song": "badge-cream",
+   "channel": "Damon Wood Guitar Lessons",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "iWtNwac9THc": {
+   "side": "train",
+   "why": "default",
+   "song": "money-pink-floyd",
+   "channel": "JustinGuitar Songs",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "i_x7dbbskeU": {
+   "side": "train",
+   "why": "default",
+   "song": "hey-joe-jimi-hendrix",
+   "channel": "JustinGuitar Songs",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "j2usScoyhfQ": {
+   "side": "train",
+   "why": "default",
+   "song": "no-time-to-die-billie-eilish",
+   "channel": "GuitarZero2Hero",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "jHgAZCW42BA": {
+   "side": "test",
+   "why": "GuitarZero2Hero held-out song (seeded)",
+   "song": "otherside-red-hot-chili-peppers",
+   "channel": "GuitarZero2Hero",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "jNTah4UFF_Q": {
+   "side": "train",
+   "why": "default",
+   "song": "when-you-say-nothing-at-all-ronan-keating",
+   "channel": "GuitarZero2Hero",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "jPh7Kr1hLvA": {
+   "side": "train",
+   "why": "default",
+   "song": "tk:video:jPh7Kr1hLvA",
+   "channel": "Three Kings of Blues",
+   "kind": "tutorial",
+   "source": "tk"
+  },
+  "jZGe67xqT1M": {
+   "side": "train",
+   "why": "default",
+   "song": "sweet-child-o-mine-guns-n-roses",
+   "channel": "JustinGuitar Songs",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "j_fK18I5g5g": {
+   "side": "test",
+   "why": "Erik Eklund: real playing, unseen channel",
+   "song": "ee:video:j_fK18I5g5g",
+   "channel": "Erik Eklund",
+   "kind": "tutorial",
+   "source": "ee"
+  },
+  "jf-5qbzEnYc": {
+   "side": "test",
+   "why": "Erik Eklund: real playing, unseen channel",
+   "song": "ee:video:jf-5qbzEnYc",
+   "channel": "Erik Eklund",
+   "kind": "tutorial",
+   "source": "ee"
+  },
+  "k5TO83U1oDo": {
+   "side": "train",
+   "why": "default",
+   "song": "tk:you know that you love me",
+   "channel": "Three Kings of Blues",
+   "kind": "tutorial",
+   "source": "tk"
+  },
+  "k9VPOrvDxuw": {
+   "side": "train",
+   "why": "default",
+   "song": "tk:video:k9VPOrvDxuw",
+   "channel": "Three Kings of Blues",
+   "kind": "tutorial",
+   "source": "tk"
+  },
+  "kGE2j5wVs0Q": {
+   "side": "train",
+   "why": "default",
+   "song": "jingle-bell-rock-bobby-helms",
+   "channel": "GuitarZero2Hero",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "lTvZYPF0SQw": {
+   "side": "test",
+   "why": "Erik Eklund: real playing, unseen channel",
+   "song": "ee:video:lTvZYPF0SQw",
+   "channel": "Erik Eklund",
+   "kind": "tutorial",
+   "source": "ee"
+  },
+  "lZ-IrqzCEw4": {
+   "side": "train",
+   "why": "default",
+   "song": "brothers-in-arms-dire-straits",
+   "channel": "JustinGuitar Songs",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "m8ige3ySvYA": {
+   "side": "train",
+   "why": "default",
+   "song": "ghost-justin-bieber",
+   "channel": "GuitarZero2Hero",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "m9MMBtVmx8Y": {
+   "side": "dev",
+   "why": "song closure: song shape-of-my-heart-sting is dev",
+   "song": "shape-of-my-heart-sting",
+   "channel": "JustinGuitar Songs",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "mEhnqdEc17s": {
+   "side": "train",
+   "why": "default",
+   "song": "tk:video:mEhnqdEc17s",
+   "channel": "Three Kings of Blues",
+   "kind": "tutorial",
+   "source": "tk"
+  },
+  "mJcmqkJpq3o": {
+   "side": "train",
+   "why": "default",
+   "song": "girls-like-you-maroon-5",
+   "channel": "GuitarZero2Hero",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "mLHQUDjQ23g": {
+   "side": "train",
+   "why": "default",
+   "song": "landslide-fleetwood-mac",
+   "channel": "GuitarZero2Hero",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "meTA94z56GE": {
+   "side": "train",
+   "why": "default",
+   "song": "gravity-john-mayer",
+   "channel": "GuitarZero2Hero",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "mrQcTSzGoVM": {
+   "side": "train",
+   "why": "default",
+   "song": "nothing-else-matters-metallica",
+   "channel": "JustinGuitar Songs",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "muONdp1S6Ec": {
+   "side": "train",
+   "why": "default",
+   "song": "save-your-tears-the-weeknd",
+   "channel": "GuitarZero2Hero",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "nN3na1YV1oc": {
+   "side": "train",
+   "why": "default",
+   "song": "paint-it-black-the-rolling-stones",
+   "channel": "JustinGuitar Songs",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "nPgy-U6pG9M": {
+   "side": "test",
+   "why": "gold/ref lesson (fixed)",
+   "song": "old-love-unplugged-eric-clapton",
+   "channel": "GuitarLessons365Song",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "nPzZ0FLyMJM": {
+   "side": "test",
+   "why": "unseen channel (holds a gold/ref lesson): Joes Guitar lessons",
+   "song": "hey-hey-unplugged-eric-clapton",
+   "channel": "Joes Guitar lessons",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "o1YqapOVAww": {
+   "side": "train",
+   "why": "default",
+   "song": "layla-electric-derek-and-the-dominos",
+   "channel": "GuitarLessons365Song",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "o6Kg4Ixw8V0": {
+   "side": "train",
+   "why": "default",
+   "song": "don-t-look-back-in-anger-oasis",
+   "channel": "GuitarZero2Hero",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "oC7yFGkELUw": {
+   "side": "test",
+   "why": "song closure: song hey-hey-unplugged-eric-clapton is test",
+   "song": "hey-hey-unplugged-eric-clapton",
+   "channel": "JustinGuitar Songs",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "oFiZcB5gcPk": {
+   "side": "train",
+   "why": "default",
+   "song": "little-wing-jimi-hendrix",
+   "channel": "Jon MacLennan",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "oGhxeyBCZKI": {
+   "side": "train",
+   "why": "default",
+   "song": "game-of-thrones-ramin-djawadi",
+   "channel": "GuitarZero2Hero",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "oPABg9AZbEg": {
+   "side": "train",
+   "why": "default",
+   "song": "sweet-caroline-neil-diamond",
+   "channel": "JustinGuitar Songs",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "ocMzlKbCRV4": {
+   "side": "train",
+   "why": "default",
+   "song": "let-her-go-passenger",
+   "channel": "JustinGuitar Songs",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "p8huO-ss6XI": {
+   "side": "train",
+   "why": "default",
+   "song": "your-body-is-a-wonderland-john-mayer",
+   "channel": "GuitarZero2Hero",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "pA2LLf0ODWA": {
+   "side": "train",
+   "why": "default",
+   "song": "this-charming-man-the-smiths",
+   "channel": "JustinGuitar Songs",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "pQ2z0J4a9sQ": {
+   "side": "train",
+   "why": "default",
+   "song": "sultans-of-swing-dire-straits",
+   "channel": "JustinGuitar Songs",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "pQ4ciXqKBVM": {
+   "side": "train",
+   "why": "default",
+   "song": "tk:video:pQ4ciXqKBVM",
+   "channel": "Three Kings of Blues",
+   "kind": "tutorial",
+   "source": "tk"
+  },
+  "pRbEJ32Bnts": {
+   "side": "train",
+   "why": "default",
+   "song": "nobody-knows-you-when-you-re-down-and-out-unplugged-eric-clapton",
+   "channel": "Mundo Blues",
+   "kind": "original",
+   "source": "manifest"
+  },
+  "pjzDr2cyeJs": {
+   "side": "test",
+   "why": "GuitarZero2Hero held-out song (seeded)",
+   "song": "no-surprises-radiohead",
+   "channel": "GuitarZero2Hero",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "py7SiGYVAaw": {
+   "side": "train",
+   "why": "default",
+   "song": "tk:video:py7SiGYVAaw",
+   "channel": "Three Kings of Blues",
+   "kind": "tutorial",
+   "source": "tk"
+  },
+  "q4u95s-fG-g": {
+   "side": "train",
+   "why": "default",
+   "song": "tk:video:q4u95s-fG-g",
+   "channel": "Three Kings of Blues",
+   "kind": "tutorial",
+   "source": "tk"
+  },
+  "qP1lI_EetGc": {
+   "side": "test",
+   "why": "unseen channel (seeded pick of small channels): Ryan Lendt",
+   "song": "change-the-world-eric-clapton",
+   "channel": "Ryan Lendt",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "qb9EnuSsE_8": {
+   "side": "train",
+   "why": "default",
+   "song": "tk:video:qb9EnuSsE_8",
+   "channel": "Three Kings of Blues",
+   "kind": "tutorial",
+   "source": "tk"
+  },
+  "qekD2xG5OaY": {
+   "side": "train",
+   "why": "default",
+   "song": "tk:video:qekD2xG5OaY",
+   "channel": "Three Kings of Blues",
+   "kind": "tutorial",
+   "source": "tk"
+  },
+  "qv63M6XXgGE": {
+   "side": "test",
+   "why": "song closure: song old-love-unplugged-eric-clapton is test",
+   "song": "old-love-unplugged-eric-clapton",
+   "channel": "MrPresidential32",
+   "kind": "original",
+   "source": "manifest"
+  },
+  "qvFraycGx74": {
+   "side": "train",
+   "why": "default",
+   "song": "tk:b.b. king masterclass",
+   "channel": "Three Kings of Blues",
+   "kind": "tutorial",
+   "source": "tk"
+  },
+  "s4FRBBJzBUo": {
+   "side": "train",
+   "why": "default",
+   "song": "how-would-you-feel-ed-sheeran",
+   "channel": "GuitarZero2Hero",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "s63w-DKuauM": {
+   "side": "train",
+   "why": "default",
+   "song": "starving-hailee-steinfeld",
+   "channel": "GuitarZero2Hero",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "s92nX185om4": {
+   "side": "train",
+   "why": "default",
+   "song": "tk:video:s92nX185om4",
+   "channel": "Three Kings of Blues",
+   "kind": "tutorial",
+   "source": "tk"
+  },
+  "sNwDGhkIlXk": {
+   "side": "train",
+   "why": "default",
+   "song": "sultans-of-swing-dire-straits",
+   "channel": "JustinGuitar Songs",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "sYUHQo7P9eY": {
+   "side": "train",
+   "why": "default",
+   "song": "tk:video:sYUHQo7P9eY",
+   "channel": "Three Kings of Blues",
+   "kind": "tutorial",
+   "source": "tk"
+  },
+  "sjvI8329Z5s": {
+   "side": "train",
+   "why": "default",
+   "song": "tk:overall junction",
+   "channel": "Three Kings of Blues",
+   "kind": "tutorial",
+   "source": "tk"
+  },
+  "skhBSqicXIM": {
+   "side": "dev",
+   "why": "song closure: song tears-in-heaven-unplugged-eric-clapton is dev",
+   "song": "tears-in-heaven-unplugged-eric-clapton",
+   "channel": "GuitarLessons365Song",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "svzR5_UEMTs": {
+   "side": "dev",
+   "why": "song closure: song tears-in-heaven-unplugged-eric-clapton is dev",
+   "song": "tears-in-heaven-unplugged-eric-clapton",
+   "channel": "(original)",
+   "kind": "original",
+   "source": "manifest"
+  },
+  "swpSb7w-Ftk": {
+   "side": "train",
+   "why": "default",
+   "song": "21-guns-green-day",
+   "channel": "GuitarZero2Hero",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "t3yol_zrt7g": {
+   "side": "train",
+   "why": "default",
+   "song": "sweet-child-o-mine-guns-n-roses",
+   "channel": "JustinGuitar Songs",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "tA0i2fYwqck": {
+   "side": "test",
+   "why": "Erik Eklund: real playing, unseen channel",
+   "song": "ee:video:tA0i2fYwqck",
+   "channel": "Erik Eklund",
+   "kind": "tutorial",
+   "source": "ee"
+  },
+  "tCtnn-Yy4Bk": {
+   "side": "dev",
+   "why": "unseen channel, dev (seeded pick of small channels): Feedback Guitar Academy",
+   "song": "before-you-accuse-me-unplugged-eric-clapton",
+   "channel": "Feedback Guitar Academy",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "tYs47MClSQQ": {
+   "side": "train",
+   "why": "default",
+   "song": "nobody-knows-you-when-you-re-down-and-out-unplugged-eric-clapton",
+   "channel": "GuitarZero2Hero",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "tiOmeXCpenw": {
+   "side": "test",
+   "why": "Three Kings of Blues held-out song group (seeded)",
+   "song": "tk:video:tiOmeXCpenw",
+   "channel": "Three Kings of Blues",
+   "kind": "tutorial",
+   "source": "tk"
+  },
+  "toiWa9XJLwo": {
+   "side": "train",
+   "why": "default",
+   "song": "tk:video:toiWa9XJLwo",
+   "channel": "Three Kings of Blues",
+   "kind": "tutorial",
+   "source": "tk"
+  },
+  "u6wUstWNeWU": {
+   "side": "dev",
+   "why": "song closure: song simple-man-lynyrd-skynyrd is dev",
+   "song": "simple-man-lynyrd-skynyrd",
+   "channel": "Marty Music",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "u8BGh_xGa2U": {
+   "side": "train",
+   "why": "default",
+   "song": "albatross-fleetwood-mac",
+   "channel": "JustinGuitar Songs",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "uIZkK8Ec38Q": {
+   "side": "train",
+   "why": "default",
+   "song": "tk:video:uIZkK8Ec38Q",
+   "channel": "Three Kings of Blues",
+   "kind": "tutorial",
+   "source": "tk"
+  },
+  "uPGDYzmUAow": {
+   "side": "train",
+   "why": "default",
+   "song": "little-wing-jimi-hendrix",
+   "channel": "JustinGuitar Songs",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "uSquiIVLhrQ": {
+   "side": "train",
+   "why": "default",
+   "song": "layla-electric-derek-and-the-dominos",
+   "channel": "80sclassicrocksongs",
+   "kind": "original",
+   "source": "manifest"
+  },
+  "uUzGD2YD_Vw": {
+   "side": "test",
+   "why": "song closure: song johnny-b-goode-chuck-berry is test",
+   "song": "johnny-b-goode-chuck-berry",
+   "channel": "JustinGuitar Songs",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "ubhvoGhyu_U": {
+   "side": "train",
+   "why": "default",
+   "song": "day-tripper-the-beatles",
+   "channel": "JustinGuitar Songs",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "ugDae9vbOZI": {
+   "side": "dev",
+   "why": "unseen channel, dev (seeded pick of small channels): Marin Music Center",
+   "song": "tears-in-heaven-unplugged-eric-clapton",
+   "channel": "Marin Music Center",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "urQvvgkPYuc": {
+   "side": "train",
+   "why": "default",
+   "song": "worried-life-blues-big-maceo-merriweather",
+   "channel": "Dan Guitar",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "vM_aJIt7FM0": {
+   "side": "train",
+   "why": "default",
+   "song": "wicked-game-chris-isaak",
+   "channel": "GuitarZero2Hero",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "vRcUufCKwOo": {
+   "side": "train",
+   "why": "default",
+   "song": "i-m-tore-down-eric-clapton",
+   "channel": "Guitar Tracks",
+   "kind": "original",
+   "source": "manifest"
+  },
+  "vmfJfzgK2bY": {
+   "side": "test",
+   "why": "Erik Eklund: real playing, unseen channel",
+   "song": "ee:video:vmfJfzgK2bY",
+   "channel": "Erik Eklund",
+   "kind": "tutorial",
+   "source": "ee"
+  },
+  "vxptvP9RLvg": {
+   "side": "test",
+   "why": "GuitarZero2Hero held-out song (seeded)",
+   "song": "all-too-well-taylor-swift",
+   "channel": "GuitarZero2Hero",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "vzolGUzk89s": {
+   "side": "train",
+   "why": "default",
+   "song": "tk:video:vzolGUzk89s",
+   "channel": "Three Kings of Blues",
+   "kind": "tutorial",
+   "source": "tk"
+  },
+  "w4W-NMu3dkc": {
+   "side": "train",
+   "why": "default",
+   "song": "let-it-be-the-beatles",
+   "channel": "GuitarZero2Hero",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "w7TwGnsiazA": {
+   "side": "train",
+   "why": "default",
+   "song": "tk:video:w7TwGnsiazA",
+   "channel": "Three Kings of Blues",
+   "kind": "tutorial",
+   "source": "tk"
+  },
+  "wAzlDMmFTrU": {
+   "side": "train",
+   "why": "default",
+   "song": "tk:video:wAzlDMmFTrU",
+   "channel": "Three Kings of Blues",
+   "kind": "tutorial",
+   "source": "tk"
+  },
+  "wrCPMLPMdpk": {
+   "side": "test",
+   "why": "song closure: song ramblin-on-my-mind-eric-clapton is test",
+   "song": "ramblin-on-my-mind-eric-clapton",
+   "channel": "1001 Albums Journey",
+   "kind": "original",
+   "source": "manifest"
+  },
+  "x11NA63gLDM": {
+   "side": "test",
+   "why": "song closure: song change-the-world-eric-clapton is test",
+   "song": "change-the-world-eric-clapton",
+   "channel": "Clark200666",
+   "kind": "original",
+   "source": "manifest"
+  },
+  "x9VN57t2IXs": {
+   "side": "train",
+   "why": "default",
+   "song": "killing-in-the-name-rage-against-the-machine",
+   "channel": "JustinGuitar Songs",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "xA-1b3RVchY": {
+   "side": "train",
+   "why": "default",
+   "song": "fade-to-black-metallica",
+   "channel": "Marty Music",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "xJ-94IMnDw4": {
+   "side": "test",
+   "why": "Erik Eklund: real playing, unseen channel",
+   "song": "ee:video:xJ-94IMnDw4",
+   "channel": "Erik Eklund",
+   "kind": "tutorial",
+   "source": "ee"
+  },
+  "xVFMSPlj3Nc": {
+   "side": "test",
+   "why": "gold/ref lesson (fixed)",
+   "song": "wonderful-tonight-eric-clapton",
+   "channel": "GuitarLessons365Song",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "xYnbfBKO8pI": {
+   "side": "test",
+   "why": "song closure: song layla-unplugged-eric-clapton is test",
+   "song": "layla-unplugged-eric-clapton",
+   "channel": "JustinGuitar Songs",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "xf0MpR3t0gI": {
+   "side": "train",
+   "why": "default",
+   "song": "numb-linkin-park",
+   "channel": "GuitarZero2Hero",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "ycLCPLQcuuE": {
+   "side": "train",
+   "why": "default",
+   "song": "spoonful-cream",
+   "channel": "(original)",
+   "kind": "original",
+   "source": "manifest"
+  },
+  "zOKGcEfSwnY": {
+   "side": "test",
+   "why": "song closure: song while-my-guitar-gently-weeps-the-beatles is test",
+   "song": "while-my-guitar-gently-weeps-the-beatles",
+   "channel": "The Beatles",
+   "kind": "original",
+   "source": "manifest"
+  },
+  "zQeIFLnFYOk": {
+   "side": "train",
+   "why": "default",
+   "song": "wherever-you-will-go-the-calling",
+   "channel": "GuitarZero2Hero",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "zSvM_qBfzNs": {
+   "side": "dev",
+   "why": "GuitarZero2Hero dev song (seeded)",
+   "song": "heartbeats-jos-gonz-lez",
+   "channel": "GuitarZero2Hero",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "zVOuRQPPdoo": {
+   "side": "train",
+   "why": "default",
+   "song": "cocaine-eric-clapton",
+   "channel": "Seán Fox",
+   "kind": "original",
+   "source": "manifest"
+  },
+  "zbuL0vJ2xho": {
+   "side": "train",
+   "why": "default",
+   "song": "enter-sandman-metallica",
+   "channel": "JustinGuitar Songs",
+   "kind": "tutorial",
+   "source": "manifest"
+  },
+  "zt51rITH3EA": {
+   "side": "test",
+   "why": "song closure: song sunshine-of-your-love-cream is test",
+   "song": "sunshine-of-your-love-cream",
+   "channel": "Rock s Músicas",
+   "kind": "original",
+   "source": "manifest"
+  }
+ },
+ "unseen_channels": {
+  "test": [
+   "Damon Wood Guitar Lessons",
+   "Jerry's Guitar Bar",
+   "Joes Guitar lessons",
+   "swiftlessons",
+   "Daniel Byrd Music",
+   "Andy Schatzberger Guitar",
+   "GuitarForce.Com",
+   "Ryan Lendt",
+   "Erik Eklund"
+  ],
+  "dev": [
+   "Feedback Guitar Academy",
+   "Let'sPlayGuitar!",
+   "Marin Music Center"
+  ]
+ },
+ "gz2h_songs": {
+  "test": [
+   "stay-the-kid-laroi",
+   "suga-suga-baby-bash",
+   "otherside-red-hot-chili-peppers",
+   "best-part-of-me-ed-sheeran-yebba",
+   "come-as-you-are-nirvana",
+   "no-surprises-radiohead",
+   "johnny-b-goode-chuck-berry",
+   "all-too-well-taylor-swift",
+   "bloom-the-paper-kites",
+   "wish-you-were-here-pink-floyd",
+   "cover-me-in-sunshine-p-nk",
+   "in-my-life-the-beatles"
+  ],
+  "dev": [
+   "simple-man-lynyrd-skynyrd",
+   "crazy-little-thing-called-love-queen",
+   "wake-me-up-avicii",
+   "heartbeats-jos-gonz-lez",
+   "the-a-team-ed-sheeran",
+   "shape-of-my-heart-sting",
+   "do-i-wanna-know-arctic-monkeys",
+   "big-jet-plane-angus-julia-stone"
+  ]
+ },
+ "tk_test_groups": [
+  "tk:video:Lx8xm-dyd6k",
+  "tk:video:MzLfNkHjWPE",
+  "tk:thrill is gone",
+  "tk:video:tiOmeXCpenw",
+  "tk:video:bbSywPRbfdM",
+  "sweet-home-chicago-eric-clapton",
+  "tk:chains and things",
+  "tk:video:b2xyl5g4tbI",
+  "tk:video:ABLFv2Hjpco",
+  "tk:video:D2n2akcAwwU",
+  "tk:video:Nf_KoJV-Rtk",
+  "tk:born under a bad sign",
+  "tk:video:NVsGibLBLQU",
+  "tk:video:fIOY4Or9wT0"
+ ],
+ "title_ties": [
+  {
+   "video": "QPd77WMAiZI",
+   "group": "tk:sweet home chicago",
+   "song_id": "sweet-home-chicago-eric-clapton"
+  }
+ ],
+ "counts_by_channel": {
+  "Three Kings of Blues": {
+   "test": 16,
+   "train": 86
+  },
+  "GuitarZero2Hero": {
+   "test": 14,
+   "dev": 8,
+   "train": 59
+  },
+  "JustinGuitar Songs": {
+   "test": 9,
+   "dev": 2,
+   "train": 62
+  },
+  "Erik Eklund": {
+   "test": 27
+  },
+  "Jon MacLennan": {
+   "test": 5,
+   "dev": 1,
+   "train": 5
+  },
+  "GuitarLessons365Song": {
+   "test": 6,
+   "dev": 1,
+   "train": 4
+  },
+  "Marty Music": {
+   "test": 1,
+   "dev": 1,
+   "train": 6
+  },
+  "(original)": {
+   "test": 1,
+   "dev": 1,
+   "train": 2
+  },
+  "Joes Guitar lessons": {
+   "test": 2
+  },
+  "Jerry's Guitar Bar": {
+   "test": 2
+  },
+  "swiftlessons": {
+   "test": 2
+  },
+  "Feedback Guitar Academy": {
+   "dev": 1,
+   "test": 1
+  },
+  "Cide Effex": {
+   "test": 1,
+   "dev": 1
+  },
+  "Damon Wood Guitar Lessons": {
+   "test": 1
+  },
+  "Daniel Byrd Music": {
+   "test": 1
+  },
+  "Andy Schatzberger Guitar": {
+   "test": 1
+  },
+  "GuitarForce.Com": {
+   "test": 1
+  },
+  "Ryan Lendt": {
+   "test": 1
+  },
+  "Let'sPlayGuitar!": {
+   "dev": 1
+  },
+  "Marin Music Center": {
+   "dev": 1
+  },
+  "Mark Zabel": {
+   "test": 1
+  },
+  "Learn Guitar Favorites": {
+   "test": 1
+  },
+  "DrWinston Boogie": {
+   "test": 1
+  },
+  "Dimitris 004 & daughter - Plus channel ": {
+   "test": 1
+  },
+  "Clark200666": {
+   "test": 1
+  },
+  "1951Fidel": {
+   "test": 1
+  },
+  "Theodore Lotis": {
+   "test": 1
+  },
+  "Jesper Lundborg": {
+   "test": 1
+  },
+  "Dana Mihaela": {
+   "test": 1
+  },
+  "MrPresidential32": {
+   "test": 1
+  },
+  "1001 Albums Journey": {
+   "test": 1
+  },
+  "Rock s Músicas": {
+   "test": 1
+  },
+  "The Beatles": {
+   "test": 1
+  },
+  "Henry Olsen": {
+   "train": 1
+  },
+  "Six String Fingerpicking": {
+   "train": 1
+  },
+  "Dan Guitar": {
+   "train": 1
+  },
+  "Seán Fox": {
+   "train": 1
+  },
+  "Stratman '78": {
+   "train": 1
+  },
+  "Guitar Tracks": {
+   "train": 1
+  },
+  "80sclassicrocksongs": {
+   "train": 1
+  },
+  "Mundo Blues": {
+   "train": 1
+  },
+  "belinleelo": {
+   "train": 1
+  },
+  "Teo Milicevic": {
+   "train": 1
+  },
+  "marslife01": {
+   "train": 1
+  },
+  "Gustavo A. Seluja": {
+   "train": 1
+  },
+  "Cream - Band and 2 more": {
+   "train": 1
+  }
+ },
+ "counts": {
+  "test": 105,
+  "dev": 18,
+  "train": 237
+ },
+ "checkpoints": {
+  "gta-features/models/string_cnn.pt": {
+   "what": "audio string CNN v1 (results/rq3-string.json, 57.5% on the 266 notes); same file as gta-video/models/string_cnn.pt",
+   "trained_on": "silver fewshot labels (spoken positions verified by pitch), all silver lessons (10% of songs used for checkpoint selection)",
+   "n_videos": 108
+  },
+  "gta-video/models/string_cnn-A-s{0,1,2}.pt": {
+   "what": "silver only, 3 seeds",
+   "trained_on": "silver",
+   "n_videos": 108
+  },
+  "gta-video/models/string_cnn-B-s{0,1,2}.pt": {
+   "what": "silver + kept video labels (67.3% mean)",
+   "trained_on": "silver + data/video_labels keep",
+   "n_videos": 108
+  },
+  "gta-video/models/string_cnn-C-s0.pt": {
+   "what": "kept video labels only (silver used for validation)",
+   "trained_on": "video_labels keep; silver for checkpoint selection",
+   "n_videos": 108
+  },
+  "gta-video/models/string_cnn-D-s0.pt": {
+   "what": "silver + video labels conf >= 0.4 at weight 0.5",
+   "trained_on": "silver + video_labels conf>=0.4",
+   "n_videos": 108
+  },
+  "basic_pitch (pretrained, Spotify)": {
+   "what": "note detector",
+   "trained_on": "external data; none of ours",
+   "n_videos": 0
+  }
+ },
+ "contamination": {
+  "gta-features/models/string_cnn.pt": {
+   "test": [
+    "-XNEbLNsUBs",
+    "0EVHt__Ktnw",
+    "5KkMehl9chg",
+    "6dlXTSBW67U",
+    "91Fknxuc54o",
+    "AiaeBD93oaI",
+    "Li4urYsFbHQ",
+    "N2zGDXSWba0",
+    "NYDVxdSt6qI",
+    "PeXA69Uh8fQ",
+    "QH-Rks4jeQQ",
+    "S1wjl5jjEyk",
+    "UAUNxJXlOBs",
+    "UcGDD2ozuxU",
+    "_HF5jDEmBjk",
+    "d4_8TJaGBHo",
+    "dRDJSC7wl3U",
+    "ehmaUxA6GTY",
+    "oC7yFGkELUw",
+    "pjzDr2cyeJs",
+    "qP1lI_EetGc"
+   ],
+   "dev": [
+    "-PWu3Ristmc",
+    "6BO6RYQl1FE",
+    "NfNivadHJvs",
+    "TQFo9TRajMY",
+    "_VN10TO6IJA",
+    "_u4wlBmXGmw",
+    "m9MMBtVmx8Y",
+    "skhBSqicXIM",
+    "tCtnn-Yy4Bk",
+    "u6wUstWNeWU",
+    "ugDae9vbOZI",
+    "zSvM_qBfzNs"
+   ]
+  },
+  "gta-video/models/string_cnn-A-s{0,1,2}.pt": {
+   "test": [
+    "-XNEbLNsUBs",
+    "0EVHt__Ktnw",
+    "5KkMehl9chg",
+    "6dlXTSBW67U",
+    "91Fknxuc54o",
+    "AiaeBD93oaI",
+    "Li4urYsFbHQ",
+    "N2zGDXSWba0",
+    "NYDVxdSt6qI",
+    "PeXA69Uh8fQ",
+    "QH-Rks4jeQQ",
+    "S1wjl5jjEyk",
+    "UAUNxJXlOBs",
+    "UcGDD2ozuxU",
+    "_HF5jDEmBjk",
+    "d4_8TJaGBHo",
+    "dRDJSC7wl3U",
+    "ehmaUxA6GTY",
+    "oC7yFGkELUw",
+    "pjzDr2cyeJs",
+    "qP1lI_EetGc"
+   ],
+   "dev": [
+    "-PWu3Ristmc",
+    "6BO6RYQl1FE",
+    "NfNivadHJvs",
+    "TQFo9TRajMY",
+    "_VN10TO6IJA",
+    "_u4wlBmXGmw",
+    "m9MMBtVmx8Y",
+    "skhBSqicXIM",
+    "tCtnn-Yy4Bk",
+    "u6wUstWNeWU",
+    "ugDae9vbOZI",
+    "zSvM_qBfzNs"
+   ]
+  },
+  "gta-video/models/string_cnn-B-s{0,1,2}.pt": {
+   "test": [
+    "-XNEbLNsUBs",
+    "0EVHt__Ktnw",
+    "5KkMehl9chg",
+    "6dlXTSBW67U",
+    "91Fknxuc54o",
+    "AiaeBD93oaI",
+    "Li4urYsFbHQ",
+    "N2zGDXSWba0",
+    "NYDVxdSt6qI",
+    "PeXA69Uh8fQ",
+    "QH-Rks4jeQQ",
+    "S1wjl5jjEyk",
+    "UAUNxJXlOBs",
+    "UcGDD2ozuxU",
+    "_HF5jDEmBjk",
+    "d4_8TJaGBHo",
+    "dRDJSC7wl3U",
+    "ehmaUxA6GTY",
+    "oC7yFGkELUw",
+    "pjzDr2cyeJs",
+    "qP1lI_EetGc"
+   ],
+   "dev": [
+    "-PWu3Ristmc",
+    "6BO6RYQl1FE",
+    "NfNivadHJvs",
+    "TQFo9TRajMY",
+    "_VN10TO6IJA",
+    "_u4wlBmXGmw",
+    "m9MMBtVmx8Y",
+    "skhBSqicXIM",
+    "tCtnn-Yy4Bk",
+    "u6wUstWNeWU",
+    "ugDae9vbOZI",
+    "zSvM_qBfzNs"
+   ]
+  },
+  "gta-video/models/string_cnn-C-s0.pt": {
+   "test": [
+    "-XNEbLNsUBs",
+    "0EVHt__Ktnw",
+    "5KkMehl9chg",
+    "6dlXTSBW67U",
+    "91Fknxuc54o",
+    "AiaeBD93oaI",
+    "Li4urYsFbHQ",
+    "N2zGDXSWba0",
+    "NYDVxdSt6qI",
+    "PeXA69Uh8fQ",
+    "QH-Rks4jeQQ",
+    "S1wjl5jjEyk",
+    "UAUNxJXlOBs",
+    "UcGDD2ozuxU",
+    "_HF5jDEmBjk",
+    "d4_8TJaGBHo",
+    "dRDJSC7wl3U",
+    "ehmaUxA6GTY",
+    "oC7yFGkELUw",
+    "pjzDr2cyeJs",
+    "qP1lI_EetGc"
+   ],
+   "dev": [
+    "-PWu3Ristmc",
+    "6BO6RYQl1FE",
+    "NfNivadHJvs",
+    "TQFo9TRajMY",
+    "_VN10TO6IJA",
+    "_u4wlBmXGmw",
+    "m9MMBtVmx8Y",
+    "skhBSqicXIM",
+    "tCtnn-Yy4Bk",
+    "u6wUstWNeWU",
+    "ugDae9vbOZI",
+    "zSvM_qBfzNs"
+   ]
+  },
+  "gta-video/models/string_cnn-D-s0.pt": {
+   "test": [
+    "-XNEbLNsUBs",
+    "0EVHt__Ktnw",
+    "5KkMehl9chg",
+    "6dlXTSBW67U",
+    "91Fknxuc54o",
+    "AiaeBD93oaI",
+    "Li4urYsFbHQ",
+    "N2zGDXSWba0",
+    "NYDVxdSt6qI",
+    "PeXA69Uh8fQ",
+    "QH-Rks4jeQQ",
+    "S1wjl5jjEyk",
+    "UAUNxJXlOBs",
+    "UcGDD2ozuxU",
+    "_HF5jDEmBjk",
+    "d4_8TJaGBHo",
+    "dRDJSC7wl3U",
+    "ehmaUxA6GTY",
+    "oC7yFGkELUw",
+    "pjzDr2cyeJs",
+    "qP1lI_EetGc"
+   ],
+   "dev": [
+    "-PWu3Ristmc",
+    "6BO6RYQl1FE",
+    "NfNivadHJvs",
+    "TQFo9TRajMY",
+    "_VN10TO6IJA",
+    "_u4wlBmXGmw",
+    "m9MMBtVmx8Y",
+    "skhBSqicXIM",
+    "tCtnn-Yy4Bk",
+    "u6wUstWNeWU",
+    "ugDae9vbOZI",
+    "zSvM_qBfzNs"
+   ]
+  },
+  "basic_pitch (pretrained, Spotify)": {
+   "test": [],
+   "dev": []
+  }
+ },
+ "notes": [
+  "Splits apply to models trained from now on. Checkpoints listed under contamination saw those test/dev videos during training; scores of those checkpoints on those videos are not clean.",
+  "EE and TK videos have no song ids; TK songs are grouped by the title rule, EE videos are all test anyway.",
+  "The manifest 'split' column (gold/ref/silver/fewshot) is for RQ1/RQ2 and is unchanged; this file is the split for tab-transcription models (RQ3 and later)."
+ ]
+}
